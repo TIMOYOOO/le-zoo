@@ -1,0 +1,13 @@
+name = "Born In Configuration"
+filename = "borninconfig-FORGE.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "882cdbfc6917d61a9ab25ec91f0004471a8a72c5"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9088933
+project-id = 1019091

@@ -1,0 +1,118 @@
+
+[detection]
+	#Master switch. Off = vanilla Champions behavior untouched.
+	enabled = true
+	#STRICT: only MONSTER category.
+	#BALANCED: MONSTER or has attack damage (default).
+	#PERMISSIVE: balanced + deep class scan.
+	#Allowed Values: STRICT, BALANCED, PERMISSIVE
+	mode = "BALANCED"
+	#Let the observed class hierarchy admit a mob the other signals missed.
+	#PERMISSIVE only. Off by default.
+	#
+	#The class hierarchy of an entity type is learned by watching real instances of
+	#it (see entitySignalProbe's history in CHANGELOG: an earlier version built one
+	#instead, and crashed). While this is on, a type whose class is an Enemy, a
+	#Monster or a Mob may be admitted on that basis alone -- which is very broad,
+	#so it stays behind PERMISSIVE and off by default.
+	deepScan = false
+	#Force-include these namespaces. '*' = all (careful, includes passive).
+	nsInclude = []
+	#Never touch these namespaces.
+	nsExclude = []
+	#Never make these champion.
+	#
+	#The defaults are all things that declare MAX_HEALTH but are not mobs, so the
+	#living-entity guard does not reject them by itself: an armour stand, a
+	#painting, an item frame, a leash knot.
+	#
+	#minecraft:player is here for the same reason and a sharper one. A player is a
+	#LivingEntity that also declares ATTACK_DAMAGE, so the attack-damage heuristic
+	#admits it -- and that answer overrides Champions' own, after which the host
+	#gives a player a rank, affixes and growth attribute modifiers when it joins a
+	#world. The not-a-mob rule refuses that on the spawn path whether or not this
+	#list names the player; naming it here is what keeps the registry scan, the
+	#synced set and /championsoptimization why correct from the first tick, before
+	#any player entity exists to be observed.
+	#
+	#Removing it re-opens the hole unless you also disable the attack-damage rule,
+	#which is not separately switchable. Use mobInclude to force one back in.
+	mobExclude = ["minecraft:armor_stand", "minecraft:painting", "minecraft:item_frame", "minecraft:leash_knot", "minecraft:player"]
+	#Always make these champion, overriding detection.
+	mobInclude = []
+	#Honour this addon's entity tags: championsoptimization:deny_champions and championsoptimization:force_champions.
+	#One switch for both directions of the tag tier -- the key keeps its old
+	#name, but a pack that could deny and not force had no way to reach a
+	#modded mob the heuristics cannot see. Off means neither tag is read.
+	useDenyTag = true
+	#Also treat FOLLOW_RANGE as a hostility signal. Default false.
+	#FOLLOW_RANGE drives avoidance AI as well as targeting, so enabling it
+	#also admits passive mobs: vanilla villagers declare FOLLOW_RANGE with no
+	#ATTACK_DAMAGE. Turn it on only if you have a modded combat mob that
+	#pursues the player but deals damage outside the ATTACK_DAMAGE attribute.
+	#It is applied last, so it can only ever add eligibile mobs.
+	useFollowRangeSignal = false
+	#Make EVERY living entity a champion, whatever the rules below would say.
+	#Off by default.
+	#
+	#This is the escape hatch: it admits passive mobs, modded mobs the heuristics
+	#would have missed, and mobs an exclusion list names. It still refuses things
+	#that are not mobs -- paintings, boats, and also armour stands and players,
+	#which are LivingEntity and do declare MAX_HEALTH but are not Mob. That last
+	#part is a class signal, so it is known once a mob's type has been observed;
+	#until then this switch is as permissive as it can be.
+	#
+	#While it is on, the mode, the include/exclude lists and the deny tag have no
+	#effect; /championsoptimization why reports 'all-mobs' as the reason.
+	allMobs = false
+
+[persistence]
+	#Where the in-game editor writes entity and rank configuration.
+	#TOML     - rewrite serverconfig/champions-entities.toml and champions-ranks.toml,
+	#           taking a timestamped backup first. Same files Champions reads.
+	#DATAPACK - write a datapack under the world's datapacks/ folder and apply it on
+	#           load. Diffable and portable, and composes with the TOML file.
+	#Allowed Values: TOML, DATAPACK
+	persistMode = "TOML"
+	#Also record every edit in config/championsoptimization/ so that worlds created
+	#LATER inherit it. On by default.
+	#
+	#Champions declares these two files as server configs, which Forge scopes to a
+	#single world. Without this, an edit applied to the world it was made in and to
+	#no other: a new world, or a new world on the same server, began again from
+	#Champions' own defaults.
+	#
+	#This is not defaultconfigs/. That directory is not a Forge mechanism in 1.20.1 --
+	#the name appears in no Forge class, and the only writer is Champions itself,
+	#seeding a template out of its own jar. The propagation is done by this mod
+	#instead, by merging the stored entries into a world's config when it starts.
+	#
+	#The merge is entry-level and never clears a file: a world keeps every entry it
+	#already had, and stored entries are added or updated on top. Ranks are a whole
+	#table, so the stored table replaces the world's.
+	applyGlobally = true
+
+[boss]
+	#Cap boss tier so they don't roll 5 affixes.
+	bossCapEnabled = true
+	#Range: 0 ~ 5
+	bossCap = 2
+	#Boss entity ids. Also reads championsoptimization:bosses tag.
+	#e.g. ["cataclysm:ender_golem", "mowziesmobs:frostmaw"]
+	bossList = ["minecraft:ender_dragon", "minecraft:wither", "minecraft:elder_guardian", "minecraft:warden"]
+
+[editor]
+	#Restrict the in-game editor to operators (permission level 2). On by default.
+	#
+	#While on, a player without that permission cannot open the editor screen at
+	#all, and every edit packet they send is refused by the server with a message.
+	#While off, the owner of a single-player world may also edit it -- which is what
+	#a world created without cheats would otherwise lose, because vanilla derives
+	#the owner's permission level from the op list and never adds them to it.
+	#
+	#This gates the in-game editor only. The config file, the commands and a
+	#datapack remain available to whoever administers the instance, so this cannot
+	#lock anyone out of their own configuration -- it decides who is offered the
+	#GUI.
+	opOnlyEditor = true
+

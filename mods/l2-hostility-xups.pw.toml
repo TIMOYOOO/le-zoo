@@ -1,0 +1,13 @@
+name = "L2 Hostility Xups"
+filename = "L2HostilityXups-1.0.4+1.20.1-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "a6d9b400c79b337b81fb7f2cb0f30fc79811dbf3"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8506940
+project-id = 1389149

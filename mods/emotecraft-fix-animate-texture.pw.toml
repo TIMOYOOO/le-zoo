@@ -1,0 +1,13 @@
+name = "emotecraft fix animate texture"
+filename = "emotecraft_fix_animate_texture-1.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "7db2723e388648bcb4736b62b387925c0fe1e8a4"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 7814386
+project-id = 1495668

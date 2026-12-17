@@ -1,0 +1,27 @@
+{
+  "name": "Exemple",
+  "base": "futuristic",
+  "colors": {
+    "background": "#EE050B12",
+    "panel": "#990A1A2E",
+    "panelSolid": "#EE0A1A2E",
+    "line": "#FF3FD8FF",
+    "lineSoft": "#AA3FD8FF",
+    "lineFaint": "#663FD8FF",
+    "lineHover": "#FF7FE9FF",
+    "hover": "#303FD8FF",
+    "select": "#553FD8FF",
+    "highlight": "#993FD8FF",
+    "buttonHover": "#CC1A4A6E",
+    "text": "#FFBFF4FF",
+    "textMuted": "#FFA0C8D8",
+    "textDisabled": "#FF5A7A8A",
+    "textStrong": "#FFFFFFFF",
+    "danger": "#FFFF4D5E",
+    "warning": "#FFFFD34D"
+  },
+  "corner": "square",
+  "border": 1,
+  "glow": true,
+  "wheel": "holo"
+}

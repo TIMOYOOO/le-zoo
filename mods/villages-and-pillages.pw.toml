@@ -1,0 +1,13 @@
+name = "Villages&Pillages"
+filename = "villagesandpillages-forge-2.0.0+mc1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "8b6ec8b25faea25fb07f578acf722d1dadfbf4fa"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9027998
+project-id = 915531

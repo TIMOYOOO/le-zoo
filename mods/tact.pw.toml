@@ -1,0 +1,13 @@
+name = "TACT - Tiny Alex's Caves Tweaks"
+filename = "TACT-1.6.0-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "92a60a4824d99ae710a35d438bcf31a3e2f5f7e5"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9515476
+project-id = 926263

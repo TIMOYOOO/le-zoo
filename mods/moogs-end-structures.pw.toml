@@ -1,0 +1,13 @@
+name = "MES - Moog's End Structures"
+filename = "MoogsEndStructures-universal-1.20-2.2.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "f34f71768bf7fa8ab48904f1d7710d643e73e635"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10063432
+project-id = 892382

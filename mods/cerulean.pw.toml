@@ -1,0 +1,13 @@
+name = "Cerulean"
+filename = "cerulean-2.0.0-1.20.1-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "c8ea63cf2e7bfa240060ecd99eb0bd7a99b79c1a"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10148793
+project-id = 1204890

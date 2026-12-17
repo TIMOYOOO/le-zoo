@@ -1,0 +1,13 @@
+name = "Superior Allies"
+filename = "superior_allies-0.1.6.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "1a4bcd2d04abea860018efa59dfdd19262f7a4bf"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10252469
+project-id = 1560093

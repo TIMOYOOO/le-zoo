@@ -1,0 +1,13 @@
+name = "MSS - Moog's Soaring Structures"
+filename = "MoogsSoaringStructures-universal-1.20-2.3.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "d4aed721e3eee454e196f38a71a3c5f8cac30718"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10063010
+project-id = 1040210

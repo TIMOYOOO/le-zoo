@@ -1,0 +1,13 @@
+name = "Particle Rain"
+filename = "particlerain-4.0.4-1.20.1-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "169991ef853e7f1da22af1bd873fc512770d4406"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9707381
+project-id = 421897

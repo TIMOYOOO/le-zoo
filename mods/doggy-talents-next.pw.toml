@@ -1,0 +1,13 @@
+name = "Doggy Talents Next"
+filename = "DoggyTalentsNext-1.20.1-1.19.3.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "77e2b8a0bb3f73b3927e89da462e45ffdb979a51"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9916666
+project-id = 694492

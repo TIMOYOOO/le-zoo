@@ -1,0 +1,13 @@
+name = "Dungeon Conquest API"
+filename = "dungeon_conquest_api-2.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "9b4ea8fd21a84fab8dc22efe5f7080ce27a49592"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9507937
+project-id = 1621429

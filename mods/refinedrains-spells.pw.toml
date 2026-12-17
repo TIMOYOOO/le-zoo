@@ -1,0 +1,13 @@
+name = "RefinedRain's Spells"
+filename = "refined_mod-1.20.1-1.1.6.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "3240193ae32f975eeb9064a04721f92ccf22eee2"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8432967
+project-id = 1213424

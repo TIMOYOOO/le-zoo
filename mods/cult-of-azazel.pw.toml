@@ -1,0 +1,13 @@
+name = "Cult of Azazel"
+filename = "cultofazazelforge-1.1.4.12.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "2c21ceefe222246999ba9c1f3fa328e5a7f6ec44"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8655335
+project-id = 1571005

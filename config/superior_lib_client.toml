@@ -1,0 +1,43 @@
+
+[visuals]
+	#Superior UI default accent as a 24-bit RGB integer. -1 uses the resource-pack accent.
+	#Range: -1 ~ 16777215
+	uiAccentOverride = -1
+	#Log at most twelve spell-particle summaries, five seconds apart. Toggle off then on to rearm.
+	spellParticleDiagnostics = false
+	#If true, enable reusable client swing trails. False keeps swing-trail profile matching, pose capture, cleanup, rendering, and particles off.
+	enableSwingTrails = false
+	#If true, register the built-in Epic Fight-style default swing-trail profile when swing trails are enabled. Data/API profiles do not require this.
+	enableDefaultSwingTrailProfile = false
+	#Scales camera impulse movement without hiding world telegraphs. 0 disables camera movement; 1 uses authored intensity.
+	#Range: 0.0 ~ 1.0
+	cameraImpulseScale = 1.0
+
+[impactFrames]
+	enabled = true
+	footsteps = false
+	reducedEffects = false
+	words = true
+	audio = true
+	camera = true
+	zoom = true
+	#Depth silhouettes are disabled automatically with Oculus/Iris; lite art remains available.
+	depthOutlines = true
+	rays = true
+	rings = true
+	halftone = true
+	chromaticSeparation = true
+	letterbox = true
+	inversion = true
+	#Range: 0.0 ~ 1.0
+	intensityScale = 1.0
+	#Range: 0.0 ~ 1.0
+	audioScale = 1.0
+	#Maximum scheduled negative-image milliseconds admitted in a rolling second; previews share this budget.
+	#Range: 0.0 ~ 500.0
+	inversionBudgetMs = 500.0
+
+[messages]
+	#Visual effects mode for Structure Credit popups. Supported values: full, reduced, off.
+	structureCreditEffectsMode = "reduced"
+

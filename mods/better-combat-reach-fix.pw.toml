@@ -1,0 +1,13 @@
+name = "Better Combat Reach Fix"
+filename = "better_combat_reach_fix-1.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "1908485d9e5397e1c87cca6c07f450b161480582"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8096496
+project-id = 1543560

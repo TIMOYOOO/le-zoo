@@ -1,0 +1,13 @@
+name = "Champions Optimization"
+filename = "championsoptimization-forge-1.20.1-3.5.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "4b6fa61a5d37e7f8dd981b6132c692f1ee65c1a7"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9218502
+project-id = 1603847

@@ -1,0 +1,13 @@
+name = "Blood Bits"
+filename = "bloodbits-2.1.7-forge-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "a01bcfb02add7a5213d362203ed8c1a1daa459eb"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8930348
+project-id = 984445

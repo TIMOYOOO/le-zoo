@@ -1,0 +1,24 @@
+{
+  "hostiles": {
+    "earlyMinimumCoins": 4.0,
+    "referenceHealth": 20.0,
+    "earlyCoinsPerHp": 0.47,
+    "healthPerCoin": 5.0,
+    "linearPower": 3.6,
+    "quadraticPower": 0.47,
+    "healthExponent": 0.35
+  },
+  "bosses": {
+    "progressionHealth": 0.06,
+    "flatHealthPerPower": 25.0,
+    "coinsPerHp": 1.83,
+    "healthOffset": 18.0,
+    "minimumPricedHealth": 4.0,
+    "coinsPerPower": 2.29,
+    "powerOffset": 2.5,
+    "healthWeights": {
+      "irons_spellbooks:archevoker": 0.16666666666666666
+    }
+  },
+  "otherHealthPerCoin": 10.0
+}

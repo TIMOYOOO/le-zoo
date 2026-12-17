@@ -1,0 +1,13 @@
+name = "Arcane Framework - Library for the Almanac Mods"
+filename = "arcane_framework-1.20.1-0.0.5.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "f0048480be192322b4378d69b7c8cb1dc1c910db"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9972374
+project-id = 1809936

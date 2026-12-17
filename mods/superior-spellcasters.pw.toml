@@ -1,0 +1,13 @@
+name = "Superior Spellcasters"
+filename = "superior_spellcasting-0.1.5.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "9bc9976f8a7d837ee53c4d108c0a65f09072f95a"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8402018
+project-id = 1480046

@@ -1,0 +1,9 @@
+{
+  "currencies": [
+    {
+      "id": "internal:coins",
+      "labelKey": "Coins",
+      "symbol": ""
+    }
+  ]
+}

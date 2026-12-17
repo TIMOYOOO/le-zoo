@@ -1,0 +1,28 @@
+
+[hud]
+	enabled = true
+	hide_when_empty = false
+	#Hide the mana bar and its numbers while the pool is full and not in use.
+	hide_when_full = false
+	#Seconds a full pool must stay unchanged before the bar is hidden (hide_when_full).
+	#Range: 0 ~ 60
+	hide_when_full_delay_seconds = 3
+	hide_native_mana_bars = true
+	show_numeric_value = true
+	#Range: -4000 ~ 4000
+	offset_x = 0
+	#Range: -4000 ~ 4000
+	offset_y = 0
+	#Where the 'current / max UMP' readout is drawn: RIGHT of the bar (default),
+	#or LEFT of the bar. Use numeric_extra_x/y to fine-tune.
+	#Allowed Values: RIGHT, LEFT
+	numeric_placement = "RIGHT"
+	#Range: -200 ~ 200
+	numeric_extra_x = 0
+	#Range: -100 ~ 100
+	numeric_extra_y = 0
+	#Range: -20 ~ 20
+	vanilla_status_offset_y = -4
+	#Range: -20 ~ 20
+	health_food_extra_offset_y = -2
+

@@ -1,0 +1,13 @@
+name = "Magic Circles - ISAS Addon"
+filename = "magiccircles-1.2.2-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "cf7d8d202a668541045ed0351032850fdabc74c5"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8226781
+project-id = 1389289

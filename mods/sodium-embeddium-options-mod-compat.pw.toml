@@ -1,0 +1,13 @@
+name = "Sodium/Embeddium Options Mod Compat"
+filename = "sodium_options_mod_compat-2.0.0-1.20.1-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "434258143d2075b8ab23211ba4b5c4fbd9ced2b8"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10148990
+project-id = 1146393

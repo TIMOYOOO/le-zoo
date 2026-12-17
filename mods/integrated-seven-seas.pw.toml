@@ -1,0 +1,13 @@
+name = "Integrated  Seven Seas"
+filename = "ISS_v1.2.0-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "809962967cbf7014bb929f9ccdf3286ff9ef26ad"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9860681
+project-id = 1482366

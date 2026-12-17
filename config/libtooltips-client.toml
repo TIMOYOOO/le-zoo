@@ -1,0 +1,8 @@
+enable_tooltips = true
+show_shift_hint = true
+line_before = false
+line_after = false
+default_color = "777777"
+#Range: 0 ~ 10
+spaces_before_tooltip = 2
+

@@ -1,0 +1,13 @@
+name = "MatLib"
+filename = "matlib-1.0.2-1.20-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "68643bbf4d972dd8b25e2a1c2cfc5c98dd3684c3"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9957987
+project-id = 1681583

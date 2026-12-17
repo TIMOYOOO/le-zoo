@@ -1,0 +1,13 @@
+name = "Ice and Fire: Dragon Fix"
+filename = "iaf_dragons-1.0.7a.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "c063a6d12520350a4a31591e68bc1a8c490ab586"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8847434
+project-id = 1344291

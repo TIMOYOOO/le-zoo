@@ -1,0 +1,13 @@
+name = "Mowzie's Mobs Respawner"
+filename = "mowzie_respawner-1.1.0-forge-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "2d0ffabfc0fd1e0b3e12ca143bd3f458fc808d05"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 6273168
+project-id = 1153108

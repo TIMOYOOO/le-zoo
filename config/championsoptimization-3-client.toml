@@ -1,0 +1,18 @@
+
+[editor]
+	#Turn the model previews in the editor.
+	#On by default. The mob editor's portrait and every card in the mob grid
+	#are live entity renders; turning this off freezes them at one angle, which
+	#is easier on the eye and slightly cheaper.
+	#
+	#Client setting. Nothing about the world or the server changes.
+	rotatePreviews = true
+	#Draw an entity model on every card in the mob grid.
+	#On by default, and the first thing to turn off if the mob list feels
+	#heavy: the grid draws one model per visible card, so a large window is
+	#many entity renders a frame. With it off the cards keep their frames,
+	#names and status capsules and show a plain panel where the portrait was.
+	#
+	#Client setting.
+	gridPreviews = true
+

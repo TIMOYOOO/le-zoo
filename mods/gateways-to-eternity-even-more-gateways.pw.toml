@@ -1,0 +1,13 @@
+name = "Gateways to Eternity - Even More Gateways"
+filename = "even_more_gateways-1.0.0-forge-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "0c94b07930fc205723e2fab8a70585348a6686d0"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 6510192
+project-id = 1261635

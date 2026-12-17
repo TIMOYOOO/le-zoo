@@ -1,0 +1,13 @@
+name = "CuisineCore"
+filename = "cuisinecore-1.0.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "e05661a45b73ef6aa83cf559b38e8da5b6cc89bc"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9412996
+project-id = 1715565

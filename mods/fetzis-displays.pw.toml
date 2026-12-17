@@ -1,0 +1,13 @@
+name = "Fetzi's Displays"
+filename = "fetzisdisplays-forge-1.2.0-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "ef480a794d9507f44b65e3d5f4e4ccba285619b4"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10094346
+project-id = 1257994

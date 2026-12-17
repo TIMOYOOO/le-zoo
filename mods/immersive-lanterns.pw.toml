@@ -1,0 +1,13 @@
+name = "Olive's Immersive Lanterns"
+filename = "immersivelanterns-2.0.0-1.20.1-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "543d40af2db56008089f9c8f5f7b5afa6e7da45d"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10148898
+project-id = 1116812

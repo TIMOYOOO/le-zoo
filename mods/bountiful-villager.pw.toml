@@ -1,0 +1,13 @@
+name = "Bountiful Villager"
+filename = "bountiful_npc-forge-1.20.1-1.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "df0f3b5d8545ac3852dae1972c2f5694bfdbdc00"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9959199
+project-id = 1373610

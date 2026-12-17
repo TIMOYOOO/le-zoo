@@ -1,0 +1,13 @@
+name = "Skin Layers 3D"
+filename = "skinlayers3d-forge-1.12.0-mc1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "c4e288fe487d15404be1584b5922e16bcec1d169"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10172927
+project-id = 521480

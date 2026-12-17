@@ -1,0 +1,13 @@
+name = "Apprentice's Codex/Remnants of Cruel World BUG FIX"
+filename = "app_roacw_fix-1.0.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "92f46057ff1af1182f7a6416ebfb2d64494dee6d"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9487745
+project-id = 1671867

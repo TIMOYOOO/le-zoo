@@ -1,0 +1,50 @@
+[
+  {
+    "key": "class:de.cheaterpaul.fallingleaves.particle.FallingLeafParticle",
+    "name": "Falling Leaf Particle",
+    "mod": "fallingleaves",
+    "class": "de.cheaterpaul.fallingleaves.particle.FallingLeafParticle"
+  },
+  {
+    "key": "weather:particlerain/fog",
+    "name": "Fog",
+    "mod": "particlerain",
+    "class": "pigcart.particlerain.config.ParticleData.id\u003dfog"
+  },
+  {
+    "key": "weather:particlerain/vertical_fog",
+    "name": "Vertical fog",
+    "mod": "particlerain",
+    "class": "pigcart.particlerain.config.ParticleData.id\u003dvertical_fog"
+  },
+  {
+    "key": "class:streamsreflowing.proprietary.ProprietaryNiceJohn_008",
+    "name": "Proprietary Nice John 008",
+    "mod": "streamsreflowing",
+    "class": "streamsreflowing.proprietary.ProprietaryNiceJohn_008"
+  },
+  {
+    "key": "class:net.minecraft.client.particle.TerrainParticle",
+    "name": "Terrain Particle",
+    "mod": "minecraft",
+    "class": "net.minecraft.client.particle.TerrainParticle"
+  },
+  {
+    "key": "class:net.minecraft.client.particle.FireworkParticles$Starter",
+    "name": "Starter",
+    "mod": "minecraft",
+    "class": "net.minecraft.client.particle.FireworkParticles$Starter"
+  },
+  {
+    "key": "class:net.minecraft.client.particle.FireworkParticles$SparkParticle",
+    "name": "Spark Particle",
+    "mod": "minecraft",
+    "class": "net.minecraft.client.particle.FireworkParticles$SparkParticle"
+  },
+  {
+    "key": "class:net.minecraft.client.particle.ItemPickupParticle",
+    "name": "Item Pickup Particle",
+    "mod": "minecraft",
+    "class": "net.minecraft.client.particle.ItemPickupParticle"
+  }
+]

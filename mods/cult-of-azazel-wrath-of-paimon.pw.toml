@@ -1,0 +1,13 @@
+name = "Cult of Azazel: Wrath of Paimon"
+filename = "wrathofpaimon-0.0.3.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "1a9915505f907b85f2892b24ce3f3cd2a5809fd1"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9670595
+project-id = 1748042

@@ -1,0 +1,13 @@
+name = "DAPEXO (Data Attributes + PlayerEX + OwO Forge Fixes)"
+filename = "dapexo-forge-fixes-1.5.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "9fece32f0247e189968d95a349cef9ab045b5d9b"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8645269
+project-id = 1651880

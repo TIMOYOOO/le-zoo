@@ -1,0 +1,13 @@
+name = "Emotecraft Upgrade Addon"
+filename = "emotecraft-upgrade-addon-forge-1.20.1-1.0.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "2157ada585b675485f33aed2645d4e66ccf0482d"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10064582
+project-id = 1853924

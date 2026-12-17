@@ -1,0 +1,159 @@
+
+[impactFeedback]
+	enabled = false
+
+	[impactFeedback.attack]
+		enabled = false
+		#Optional namespaced profile override; empty uses event-sensitive defaults.
+		profile = ""
+
+	[impactFeedback.crit]
+		enabled = false
+		#Optional namespaced profile override; empty uses event-sensitive defaults.
+		profile = ""
+
+	[impactFeedback.plunge]
+		enabled = false
+		#Optional namespaced profile override; empty uses event-sensitive defaults.
+		profile = ""
+
+	[impactFeedback.damage]
+		enabled = false
+		#Optional namespaced profile override; empty uses event-sensitive defaults.
+		profile = ""
+
+	[impactFeedback.kill]
+		enabled = false
+		#Optional namespaced profile override; empty uses event-sensitive defaults.
+		profile = ""
+
+	[impactFeedback.land]
+		enabled = false
+		#Optional namespaced profile override; empty uses event-sensitive defaults.
+		profile = ""
+
+	[impactFeedback.explosion]
+		enabled = false
+		#Optional namespaced profile override; empty uses event-sensitive defaults.
+		profile = ""
+
+	[impactFeedback.break]
+		enabled = false
+		#Optional namespaced profile override; empty uses event-sensitive defaults.
+		profile = ""
+
+	[impactFeedback.place]
+		enabled = false
+		#Optional namespaced profile override; empty uses event-sensitive defaults.
+		profile = ""
+
+	[impactFeedback.nearbySlowdown]
+		#Optional server gameplay effect for automatic Heavy/Smash feedback. Client visual preferences never control it.
+		enabled = false
+		#Range: 0.1 ~ 16.0
+		radius = 2.0
+		#Range: 0.0 ~ 20.0
+		ticksPerSecond = 2.0
+		#Range: 1 ~ 20
+		durationServerTicks = 3
+
+[combat]
+	#If true, log critical hit publication and resolution decisions on the server.
+	debugCritResolution = false
+	#If true, log combat effect application, replacement, and Bloodripper effect checks on the server.
+	debugEffectResolution = false
+
+	[combat.projectile]
+		#If true, log projectile debug profile application and inheritance decisions on the server.
+		debugProjectileProfile = false
+		#If true, log projectile transit interception and continuation decisions on the server.
+		debugProjectileTransit = false
+		#If true, log projectile accepted-hit and pierce continuation decisions on the server.
+		debugProjectilePierce = false
+		#If true, log projectile ricochet and lodged-arrow bounce decisions on the server.
+		debugProjectileBounce = false
+		#If true, log projectile homing acquisition and steering decisions on the server.
+		debugProjectileHoming = false
+		#If true, log projectile ricochet selection and spawn decisions on the server.
+		debugProjectileRicochet = false
+		#If true, log projectile emitter scheduling and spawn decisions on the server.
+		debugProjectileEmitter = false
+		#If true, log projectile lineage gate decisions on the server.
+		debugProjectileLineage = false
+
+	[combat.ammo]
+		#If true, log arrow ammo policy grant, restriction, and resolution decisions on the server.
+		debugArrowAmmoPolicy = false
+		#List of arrow item ids that should not receive free-ammo behavior from the built-in infinity ammo policy.
+		infinityAmmoItemBlacklist = []
+		#List of tipped-arrow Potion tag ids that should not receive free-ammo behavior from the built-in infinity ammo policy.
+		infinityAmmoPotionBlacklist = []
+
+	[combat.fall_protection]
+		#If true, log fall protection arm, airborne, landing, and damage-cancel decisions on the server.
+		debugFallProtection = false
+
+	[combat.guard]
+		#Guard raise timing mode. Supported values: vanilla, fixed.
+		raiseMode = "fixed"
+		#Required use ticks before a guard becomes active when raiseMode=fixed.
+		#Range: 0 ~ 20
+		raiseFixedTicks = 0
+
+		[combat.guard.reaction]
+			#If true, releasing a short guard hold will arm a quick parry reaction window.
+			enableQuickParry = true
+			#Maximum hold duration that still counts as a quick parry release.
+			#Range: 0 ~ 20
+			quickParryMaxHoldTicks = 4
+			#Active parry window granted by a quick guard release.
+			#Range: 1 ~ 40
+			quickParryWindowTicks = 10
+			#Cooldown applied after a quick guard release parry.
+			#Range: 0 ~ 200
+			quickParryCooldownTicks = 10
+
+		[combat.guard.projectile]
+			#If true, guarded arrows can be deflected by the guard runtime.
+			enableProjectileDeflect = true
+			#If true, projectile deflection requires an active guard reaction window instead of any active guard.
+			projectileDeflectRequiresReaction = true
+			#Velocity multiplier applied to deflected arrows.
+			#Range: 0.1 ~ 5.0
+			projectileDeflectVelocity = 1.1
+
+		[combat.guard.impact]
+			#If true, primary attack while actively guarding with a shield can perform a shield slam.
+			enableShieldSlam = true
+			#If true, shield slam may only be used while grounded.
+			shieldSlamRequiresGrounded = true
+			#Item cooldown applied after a successful shield slam.
+			#Range: 0 ~ 200
+			shieldSlamCooldownTicks = 24
+			#Forward burst strength for shield slam.
+			#Range: 0.0 ~ 5.0
+			shieldSlamBurstHorizontal = 1.28
+			#Vertical burst added during shield slam.
+			#Range: -2.0 ~ 2.0
+			shieldSlamBurstVertical = 0.08
+			#Impact radius for shield slam.
+			#Range: 0.25 ~ 8.0
+			shieldSlamRadius = 2.35
+			#Direct damage dealt by shield slam.
+			#Range: 0.0 ~ 40.0
+			shieldSlamDamage = 5.0
+			#Horizontal knockback force applied by shield slam.
+			#Range: 0.0 ~ 5.0
+			shieldSlamForceHorizontal = 0.85
+			#Vertical knockback force applied by shield slam.
+			#Range: 0.0 ~ 2.0
+			shieldSlamForceVertical = 0.16
+			#Optional status effect applied by shield slam. Leave blank to disable.
+			shieldSlamStatusEffectId = "minecraft:slowness"
+			#Duration of the optional shield slam status effect.
+			#Range: 0 ~ 1200
+			shieldSlamStatusDurationTicks = 40
+			#Amplifier of the optional shield slam status effect.
+			#Range: 0 ~ 10
+			shieldSlamStatusAmplifier = 0
+

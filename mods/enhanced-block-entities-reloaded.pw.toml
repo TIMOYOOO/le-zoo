@@ -1,0 +1,13 @@
+name = "Enhanced Block Entities Reloaded"
+filename = "enhancedblockentities-0.13.3+1.20-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "25a8fb8dcba956c893b5219e76aa455fdee69f0a"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9290791
+project-id = 1620400

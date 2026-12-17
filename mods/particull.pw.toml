@@ -1,0 +1,13 @@
+name = "PartiCull"
+filename = "PartiCull-forge-1.20.1-v2.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "77aa7bdebd29c67f9fee6ee2642cade3bfcb84c9"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9437515
+project-id = 1280903

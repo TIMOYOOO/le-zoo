@@ -1,0 +1,13 @@
+name = "Royal Variations"
+filename = "royal-variations-Forge-_1.20.1_2.0.5.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "28f174834b4b2e855688ed57b18948164bac9868"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9374587
+project-id = 989611

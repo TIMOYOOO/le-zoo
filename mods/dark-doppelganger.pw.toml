@@ -1,0 +1,13 @@
+name = "Dark Doppelganger : Iron's Spells and Spellbooks Addon"
+filename = "darkdoppelganger-10.1.0-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "992cea968a75aa60c4172dfbb03deaba02cf75e2"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9676801
+project-id = 1110803

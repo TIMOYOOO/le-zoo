@@ -1,0 +1,91 @@
+
+[debug]
+	#Enable extra debug logging for superior_allies decisions.
+	enableDebugLogging = false
+
+[controlled_mobs]
+	#Enable the shared Superior AI control layer for summoned and tamed mobs.
+	enableControlledMobCore = true
+	#Block damage and targeting between allies by ownership, party, team, explicit alliance and duel side.
+	blockFriendlyAlliedDamage = true
+	#Block target changes and damage between Superior-controlled allies.
+	blockFriendlyControlledDamage = true
+	#Enable the global alliance bridge that teaches foreign AI paths about Superior allies.
+	enableGlobalAllianceBridge = true
+	#Collapse controlled owners to their root controller so chained summons inherit canonical player ownership.
+	enableHierarchicalOwnership = true
+	#Default aggro radius for Superior-controlled summons.
+	#Range: 4.0 ~ 128.0
+	defaultSummonAggroRadius = 24.0
+	#Default aggro radius for Superior-controlled tamed creatures.
+	#Range: 4.0 ~ 128.0
+	defaultTamedAggroRadius = 18.0
+	#How long an explicit focus target remains active before expiring.
+	#Range: 20 ~ 72000
+	focusTargetTimeoutTicks = 200
+	#Navigation speed used while Superior-controlled mobs follow their owner.
+	#Range: 0.1 ~ 4.0
+	controlledFollowSpeed = 1.15
+	#Distance at which Superior-controlled mobs start following their owner.
+	#Range: 1.0 ~ 64.0
+	controlledFollowStartDistance = 10.0
+	#Distance at which Superior-controlled mobs stop following their owner.
+	#Range: 0.0 ~ 32.0
+	controlledFollowStopDistance = 3.0
+	#Same-dimension distance at which Superior-controlled mobs attempt to teleport near owner.
+	#Range: 4.0 ~ 256.0
+	controlledTeleportDistance = 50.0
+	#Allow Superior-controlled mobs to recall directly to their owner across dimensions.
+	enableCrossDimensionRecall = true
+	#Cooldown in ticks between owner recall attempts for the same pet.
+	#Range: 0 ~ 1200
+	petRecallCooldownTicks = 40
+	#How often in ticks pet stat multipliers refresh from the owner's player attributes.
+	#Range: 1 ~ 1200
+	petStatRefreshIntervalTicks = 20
+	#How often (ticks) controlled mobs scan nearby enemies while idle.
+	#Range: 1 ~ 200
+	controlledNearbyRetargetInterval = 10
+	#Enable owner-assist targeting that focuses pets when their owner attacks, is attacked, or is targeted.
+	enableOwnerAssistTargeting = true
+	#Focus pets on enemies damaged by their owner.
+	ownerAssistOnOwnerAttack = true
+	#Focus pets on enemies that damage their owner.
+	ownerAssistOnOwnerHurt = true
+	#Focus pets on enemies that target their owner.
+	ownerAssistOnOwnerTargeted = true
+	#Maximum owner distance in blocks for pets to receive owner-assist focus.
+	#Range: 4.0 ~ 128.0
+	ownerAssistRange = 48.0
+	#Maximum pets to focus per owner-assist trigger. 0 means all eligible pets.
+	#Range: 0 ~ 64
+	ownerAssistMaxPets = 0
+	#How long owner-assist focus remains active.
+	#Range: 20 ~ 72000
+	ownerAssistFocusTicks = 200
+	#Cooldown per owner, target, and trigger to suppress repeated owner-assist focus writes.
+	#Range: 0 ~ 1200
+	ownerAssistCooldownTicks = 20
+	#Allow summoned companions to receive owner-assist focus.
+	ownerAssistIncludeSummoned = true
+	#Allow tamed companions to receive owner-assist focus.
+	ownerAssistIncludeTamed = true
+
+[beastmaster]
+	#Enable the native Superior Allies Beastmaster runtime.
+	enableBeastmasterCore = true
+	#Enable optional Superior HUD Beastmaster slot integration when superior_hud is present.
+	enableBeastmasterHudCompat = true
+	#Number of Beastmaster hotkey slots exposed to the client and HUD bridge.
+	#Range: 1 ~ 9
+	beastmasterSlotCount = 3
+	#How long a Beastmaster slot key must be held before opening the radial.
+	#Range: 1 ~ 200
+	beastmasterLongHoldTicks = 14
+	#Cooldown in ticks after recalling Beastmaster pets.
+	#Range: 0 ~ 72000
+	beastmasterRecallCooldownTicks = 60
+	#Radius around the owner used to search for a safe Beastmaster recall arrival position.
+	#Range: 1.0 ~ 12.0
+	beastmasterRecallArrivalRadius = 3.0
+

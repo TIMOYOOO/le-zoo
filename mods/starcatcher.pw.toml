@@ -1,0 +1,13 @@
+name = "Starcatcher"
+filename = "starcatcher-5.0-FORGE-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "476b2382bcff473988f3c4b2cdd91ba04a1d3e22"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10265816
+project-id = 1357603

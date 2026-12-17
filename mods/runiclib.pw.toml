@@ -1,0 +1,13 @@
+name = "RunicLib"
+filename = "forge-runiclib-1.20.1-4.3.11.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "e335b99c1322e2f067e6fa09642a46f21162600d"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8604991
+project-id = 880879

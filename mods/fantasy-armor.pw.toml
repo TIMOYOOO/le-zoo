@@ -1,0 +1,13 @@
+name = "Fantasy Armor (Medieval Series)"
+filename = "fantasy-armor-1.3.1-1.20.1-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "270d1b008faf53015a4223923671d9e375e9ff81"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9407921
+project-id = 1083998

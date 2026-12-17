@@ -1,0 +1,13 @@
+name = "Eldritch Artifice"
+filename = "eldritchartifice-0.12.4-alpha.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "bf940dddf88b6d5ef8dbd76ae5a2a27f812ca10d"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9217382
+project-id = 1717201

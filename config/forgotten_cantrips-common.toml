@@ -1,0 +1,9 @@
+
+[Illumination]
+	#Radius extension of the illumination light cylinder (0-1)
+	#Range: 0 ~ 1
+	radius_ext = 0
+	#How many ticks between light refreshes (1-10, 10 = 0.5 seconds)
+	#Range: 1 ~ 10
+	tick_period = 5
+

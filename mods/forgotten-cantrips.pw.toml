@@ -1,0 +1,13 @@
+name = "Forgotten Cantrips - Mana and Artifice addon"
+filename = "forgotten_cantrips-1.0.3-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "6e72fcae4524680d77837cafe445267d6179d344"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8571071
+project-id = 1575372

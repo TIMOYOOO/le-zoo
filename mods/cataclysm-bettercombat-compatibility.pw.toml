@@ -1,0 +1,13 @@
+name = "Cataclysm & BetterCombat - Compatibility"
+filename = "cataclysm_compat-1.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "e8bd7a0cc59715029d9b42f2c27b851431bab52e"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10058202
+project-id = 1335102

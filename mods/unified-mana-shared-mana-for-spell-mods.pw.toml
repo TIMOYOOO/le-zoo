@@ -1,0 +1,13 @@
+name = "Unified Mana - One Mana Bar for All Magic Mods"
+filename = "unifiedmana-1.20.1-multiloader-0.4.0-0.2.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "341e85acf0dbcae517eb99b759aae20d9b8b997d"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10051344
+project-id = 1793502

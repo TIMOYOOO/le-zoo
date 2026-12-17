@@ -1,0 +1,13 @@
+name = "Foolproof"
+filename = "foolproof-2.0.0-1.20.1-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "10e9b5950160550857a7cd3ff5edf589fc52e468"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10148865
+project-id = 1332365

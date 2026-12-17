@@ -1,0 +1,13 @@
+name = "Entropy Lib/Cosmic Entropy"
+filename = "cosmicentropy-forge-1.20.1-0.0.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "e1462d72951f41076cb83da449af8d2c0309afd9"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9653174
+project-id = 1713298

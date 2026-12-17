@@ -1,0 +1,13 @@
+name = "Farmer's Delight Addon Fixes"
+filename = "mndfix-1.12.0-all.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "9705ebc2ec82ca3469f5bcd7d9b2fe336e6737f5"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8618637
+project-id = 1542689

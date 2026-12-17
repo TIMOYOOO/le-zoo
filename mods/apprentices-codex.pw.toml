@@ -1,0 +1,13 @@
+name = "Apprentice's Codex"
+filename = "apprentice_codex-1.0.1.1-mc1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "75f8070f18ec1567b6c9534f15d89af56496266e"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9773370
+project-id = 1450885

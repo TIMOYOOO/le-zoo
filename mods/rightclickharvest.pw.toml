@@ -1,0 +1,13 @@
+name = "RightClickHarvest"
+filename = "rightclickharvest-forge-4.7.2-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "df3a22916b37a8c641f39cc1d778d67f18ea8359"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9751003
+project-id = 452834

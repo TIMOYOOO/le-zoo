@@ -1,0 +1,16 @@
+#Show the Almanac button in the survival inventory, next to the recipe book.
+#Turned off, the Almanac still opens from its item and its key (Options > Controls, unbound by default).
+inventoryButton = true
+#Moves the inventory button sideways from its usual spot, in GUI pixels (negative = left).
+#Use it when another mod's button sits in the same place.
+#Range: -1000 ~ 1000
+inventoryButtonOffsetX = 0
+#Moves the inventory button up or down from its usual spot, in GUI pixels (negative = up).
+#Range: -1000 ~ 1000
+inventoryButtonOffsetY = 0
+#Show the mana cell slot in the survival inventory (above or in place of the spellbook slot).
+#Turned off, the cell stays in its Curios slot (the Curios button of the inventory opens it).
+inventoryManaCellSlot = true
+#Show mods that are not installed on the Mods page of the Almanac (greyed out, with how much they would add).
+showMissingMods = false
+

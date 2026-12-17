@@ -1,0 +1,14 @@
+/*
+!/.gitignore
+!/.packwizignore
+!/.gitattributes
+!/pack.toml
+!/index.toml
+!/config/
+!/defaultconfigs/
+!/kubejs/
+/kubejs/probe/
+!/resourcepacks/
+!/mods/
+/mods/*
+!/mods/*.pw.toml

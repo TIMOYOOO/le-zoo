@@ -1,0 +1,13 @@
+name = "Integrated Patches"
+filename = "integrated_patches-v1.3.0-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "04ca7d521e237c9ffb1217021f75ff50a7c9a73c"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9841494
+project-id = 1690092

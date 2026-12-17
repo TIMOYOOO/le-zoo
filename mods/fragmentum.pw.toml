@@ -1,0 +1,13 @@
+name = "Fragmentum 🧩 Forge"
+filename = "fragmentum-5.6.0-1.20.1-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "805bfa2440af5efd09bdb5396da3002f780a5e52"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10076908
+project-id = 1123970

@@ -1,0 +1,13 @@
+name = "Camerapture"
+filename = "Camerapture-1.10.12+mc1.20.1-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "32be993335016cd0ed02573c580b8f094240b311"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 7519087
+project-id = 1051342

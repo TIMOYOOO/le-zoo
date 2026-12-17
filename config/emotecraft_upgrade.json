@@ -1,0 +1,23 @@
+{
+  "theme": "futuristic",
+  "holoWheel": true,
+  "groupRange": 16,
+  "emoteListCellSize": 32,
+  "fastmenu": {},
+  "wheelSlots": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+  ],
+  "emoteGroups": [],
+  "favoriteEmotes": [],
+  "recentEmotes": [],
+  "emoteLinks": []
+}

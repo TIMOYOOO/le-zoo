@@ -1,0 +1,13 @@
+name = "Ancient Remnants: Monoliths"
+filename = "ancient_remnants-1.5.2+1.20.1-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "21616de30c5f25bbeec6a448fc0aefe4950ed592"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9084400
+project-id = 1668579

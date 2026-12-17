@@ -1,0 +1,13 @@
+name = "Emojiful"
+filename = "Emojiful-Forge-1.20.1-4.2.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "fd9aafc8d04d264d670cba304862a7a1783da991"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9818313
+project-id = 284324

@@ -1,0 +1,13 @@
+name = "Tax Free Levels"
+filename = "TaxFreeLevels-1.4.26-forge-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "b9c6498e60e6c10643f89ed946ed2d5471790cce"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9351995
+project-id = 462128

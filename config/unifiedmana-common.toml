@@ -1,0 +1,139 @@
+
+[general]
+	#Maximum unified mana capacity available to one player, in UMP.
+	#Range: 0.0 ~ 1.0E9
+	global_mana_cap = 5000.0
+	#Minimum change from the last synchronized mana value, as a percent of maximum capacity.
+	#Range: 0.0 ~ 100.0
+	sync_threshold_percent = 1.5
+
+[regeneration]
+	#Whether the unified pool may gain mana. When false, every positive change is rejected,
+	#including potions, items and refunds, because native regeneration of the bridged
+	#mods cannot yet be told apart from other restores.
+	enabled = true
+	#Safety cap for time passed into regeneration calculations, in seconds.
+	#Range: 0.0 ~ 1.0
+	max_tick_delta_seconds = 0.25
+
+[integrations]
+	#Capacity conversion for Ars Nouveau personal mana. Source values are normalized to the shared pool.
+	#Range: 0.0 ~ 1000.0
+	ars_nouveau_capacity_multiplier = 1.5
+	#Capacity conversion for Iron's Spells mana. Source values are normalized to the shared pool.
+	#Range: 0.0 ~ 1000.0
+	irons_spellbooks_capacity_multiplier = 2.0
+	#UMP per point of Mahou Tsukai personal mana. Not calibrated against spell costs yet.
+	#Range: 0.0 ~ 1000.0
+	mahoutsukai_capacity_multiplier = 1.0
+	#Adapter switches. A disabled adapter leaves that mod's mana fully native.
+	#They and the multipliers can be changed in game (pause menu, operators only) and apply at once;
+	#turning an adapter off or lowering a multiplier loses UMP above the new maximum, and the native
+	#and the shared balance are not merged.
+	ars_nouveau_enabled = true
+	irons_spellbooks_enabled = true
+	mahoutsukai_enabled = true
+	#UMP per point of Confluence mana (20 per star, up to 10 stars, plus accessories).
+	#Not calibrated against spell costs yet.
+	#Range: 0.0 ~ 1000.0
+	confluence_capacity_multiplier = 1.0
+	#Confluence: Otherworld personal mana joins the shared pool. If Confluence's own
+	#convertArsNouveauMana / convertIronsSpellMana options are on, this bridge stays idle.
+	confluence_enabled = true
+	#UMP per point of Arcanum Unbound personal mana. Not calibrated against spell costs yet.
+	#Range: 0.0 ~ 1000.0
+	arcanum_unbound_capacity_multiplier = 1.0
+	#Arcanum Unbound personal mana joins the shared pool from the moment the player has
+	#generated a mana profile. Instability, corruption and sigil data stay native, and
+	#Arcanum's own mana overlay stays visible (it shows the shared value).
+	arcanum_unbound_enabled = true
+	#UMP per point of Dragon Survival mana. Dragon mana is small (about 1 to 20 points), so the
+	#default is 10. Not calibrated against ability costs yet.
+	#Range: 0.0 ~ 1000.0
+	dragonsurvival_capacity_multiplier = 10.0
+	#Dragon Survival: the mana of dragon players joins the shared pool. Experience-as-mana,
+	#reserved mana and the Source of Magic stay native.
+	dragonsurvival_enabled = true
+	#UMP per point of Spells & Shields mana. Its default maximum is 20 points, so the default is 5
+	#(a default player adds 100 UMP). Not calibrated against spell costs yet.
+	#Range: 0.0 ~ 1000.0
+	spells_and_shields_capacity_multiplier = 5.0
+	#Spells & Shields: its personal mana joins the shared pool. The extra mana of its potion effects
+	#stays native.
+	spells_and_shields_enabled = true
+	#UMP per point of Player System mana. An awakened player starts with 20 points, so the default is 5
+	#(100 UMP at the start). Not calibrated against skill costs yet.
+	#Range: 0.0 ~ 1000.0
+	player_system_capacity_multiplier = 5.0
+	#Player System: the mana of awakened players joins the shared pool. Its own Mana Link list
+	#(manaSources with ars/irons) would count the pool several times: remove those entries from its config.
+	player_system_enabled = true
+	#UMP per point of Solo Leveling: Reawakening mana (MP). Not calibrated against skill costs yet.
+	#Range: 0.0 ~ 1000.0
+	sololeveling_capacity_multiplier = 1.0
+	#Solo Leveling: Reawakening: the mana of players who have the System joins the shared pool.
+	#Its own mana bars on the HUD are hidden (option hide_native_mana_bars of the client config).
+	sololeveling_enabled = true
+	#UMP per point of Tensura: Reincarnated magicule. Magicule values are large, so the default is 0.04
+	#(25 magicule per UMP). It matches the Tensura Compat: Iron's Spells 'n Spellbooks mod, where one
+	#Iron's mana costs 50 magicule and Unified Mana gives 2 UMP per Iron's mana.
+	#Range: 0.0 ~ 1000.0
+	tensura_capacity_multiplier = 0.04
+	#Tensura: Reincarnated: the magicule of players joins the shared pool. Aura, existence points (EP),
+	#spiritual health, area magicule and magicule poison stay native. Tensura sees at most its own
+	#maximum of the pool; its own regeneration keeps filling the pool while the pool has room.
+	tensura_enabled = true
+	#UMP per point of Roots Classic mana. Its maximum is 40 points, so the default is 2.5 (100 UMP).
+	#Not calibrated against staff costs yet.
+	#Range: 0.0 ~ 1000.0
+	rootsclassic_capacity_multiplier = 2.5
+	#Roots Classic: its personal mana joins the shared pool. Roots sees at most its own maximum of the
+	#pool; its regeneration keeps filling the pool while the pool has room.
+	rootsclassic_enabled = true
+	#UMP per point of the player's Forbidden & Arcanus Aureal (default limit 100, so 100 UMP).
+	#Range: 0.0 ~ 1000.0
+	forbidden_arcanus_capacity_multiplier = 1.0
+	#Forbidden & Arcanus: the player's Aureal joins the shared pool. Corruption and the essences
+	#stored in items and blocks stay native.
+	forbidden_arcanus_enabled = true
+	#UMP per point of Eidolon: Repraised magic. A player has no magic before the first prayer, which
+	#gives a maximum of about 20 points, so the default is 5 (about 100 UMP). Not calibrated yet.
+	#Range: 0.0 ~ 1000.0
+	eidolon_capacity_multiplier = 5.0
+	#Eidolon: Repraised: its magic joins the shared pool. Prayers and offerings restore the pool;
+	#regeneration from other mods fills it too. Soul hearts stay native.
+	eidolon_enabled = true
+	#UMP per point of Psi energy. Psi values are large (5000 by default), so the default is 0.02
+	#(100 UMP). Not calibrated against spell costs yet.
+	#Range: 0.0 ~ 1000.0
+	psi_capacity_multiplier = 0.02
+	#Psi: the player's Psi energy joins the shared pool. A cast the pool cannot pay drains the CAD
+	#battery and then hurts the player, as in Psi. Psi's regeneration goes into the pool while it has
+	#room and keeps Psi's cooldown after a cast. CAD batteries stay native.
+	psi_enabled = true
+	#UMP per point of Runeborn FP. A new character has 80 FP, so the default is 1.25 (100 UMP).
+	#Range: 0.0 ~ 1000.0
+	runeborn_capacity_multiplier = 1.25
+	#Runeborn: the FP of players joins the shared pool. HP, stamina, runes and flasks stay native.
+	runeborn_enabled = true
+	#UMP per point of Mana and Artifice mana. Not calibrated against spell costs yet.
+	#Range: 0.0 ~ 1000.0
+	manaandartifice_capacity_multiplier = 1.0
+	manaandartifice_enabled = true
+	#UMP per point of SPMovesets Energy. Not calibrated against ability costs yet.
+	#Range: 0.0 ~ 1000.0
+	spmovesets_capacity_multiplier = 1.0
+	spmovesets_enabled = true
+	#Botania Revived has no personal mana pool. When enabled, Botania tools and rings that run
+	#out of mana in tablets and baubles spend the shared pool. The pool adds no capacity and
+	#is never used to charge Botania items.
+	botania_enabled = true
+	#Botania mana per 1 UMP. The default matches Botania's own Ars Nouveau bridge
+	#(4 Botania mana per Ars Nouveau point, and 1.5 UMP per Ars point): 4 / 1.5.
+	#Range: 1.0E-4 ~ 1000000.0
+	botania_mana_per_ump = 2.6666666666666665
+	#Botania's own Ars Nouveau bridge already lets Botania items spend the shared pool when the
+	#Ars Nouveau adapter is active. Leave this false so the pool is not offered twice; set it true
+	#to use this direct source (with botania_mana_per_ump) as well.
+	botania_direct_source_with_ars = false
+

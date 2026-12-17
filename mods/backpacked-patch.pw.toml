@@ -1,0 +1,13 @@
+name = "Backpacked Patch"
+filename = "backpackedpatch-0.1-1.20.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "5dbc6df11b7374d70edcd3572cc983a949ab4576"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 5178627
+project-id = 986539

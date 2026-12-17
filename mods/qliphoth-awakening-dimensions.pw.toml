@@ -1,0 +1,13 @@
+name = "Qliphoth Awakening Dimensions"
+filename = "qliphoth_awakening_dimensions-forge1.20.1-1.1.1-mc1.20.1-forge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "878c6dcbc242cdec7c459a51907fedb950753fce"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 7549759
+project-id = 1380154

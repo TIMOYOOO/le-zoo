@@ -1,0 +1,13 @@
+name = "Ice and Fire Dragons X Better Combat"
+filename = "iceandfirebettercombat1.20.1-1.0.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "9d86ead08f3b829d2e02655422c885a9a065bb61"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 6250758
+project-id = 1105606

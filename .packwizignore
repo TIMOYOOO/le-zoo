@@ -1,0 +1,16 @@
+# Only declared pack content is indexed; jars come from mods/*.pw.toml
+*
+!config/
+!config/**
+!defaultconfigs/
+!defaultconfigs/**
+!kubejs/
+!kubejs/**
+kubejs/probe/
+!resourcepacks/
+!resourcepacks/**
+!mods/
+!mods/**
+mods/*.jar
+mods/*.disabled
+mods/.connector/
