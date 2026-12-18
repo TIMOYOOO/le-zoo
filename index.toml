@@ -3423,7 +3423,7 @@ metafile = true
 
 [[files]]
 file = "mods/fwa.pw.toml"
-hash = "4dc3308a1dc6a3fa2dbcd1df2afe9e85b23196e3a4e21078ba84f4e030323fe3"
+hash = "64a1bd02f3ecc7cf434bac31dd9d89b92c24190687f0fed4c8b7bff67af42d92"
 metafile = true
 
 [[files]]

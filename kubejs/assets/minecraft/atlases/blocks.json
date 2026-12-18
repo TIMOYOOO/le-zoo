@@ -1,0 +1,4 @@
+{"sources":[
+ {"type":"filter","pattern":{"namespace":"^(saintsdragons|traveloptics|alexscaves|doggytalents|cataclysm|alexsmobs|netherman|companions|eeeabsmobs)$","path":"^entity/"}},
+ {"type":"filter","pattern":{"namespace":"^block_factorys_bosses$","path":"^entity/(?!crate$)"}}
+]}

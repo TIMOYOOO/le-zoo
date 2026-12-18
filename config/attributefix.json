@@ -209,17 +209,6 @@
         "value": 100
       }
     },
-    "iss_magicfromtheeast:symmetry_spell_power": {
-      "enabled": false,
-      "min": {
-        "default": -100,
-        "value": -100
-      },
-      "max": {
-        "default": 100,
-        "value": 100
-      }
-    },
     "superior_allies:beastmaster.unlock.anaconda": {
       "enabled": false,
       "min": {
@@ -229,6 +218,17 @@
       "max": {
         "default": 1,
         "value": 1
+      }
+    },
+    "iss_magicfromtheeast:symmetry_spell_power": {
+      "enabled": false,
+      "min": {
+        "default": -100,
+        "value": -100
+      },
+      "max": {
+        "default": 100,
+        "value": 100
       }
     },
     "mna_attributes:spell_duration_multiplier": {

@@ -46,5 +46,71 @@
     "name": "Item Pickup Particle",
     "mod": "minecraft",
     "class": "net.minecraft.client.particle.ItemPickupParticle"
+  },
+  {
+    "key": "class:com.github.alexthe666.iceandfire.client.particle.ParticleSirenMusic",
+    "name": "Particle Siren Music",
+    "mod": "iceandfire",
+    "class": "com.github.alexthe666.iceandfire.client.particle.ParticleSirenMusic"
+  },
+  {
+    "key": "class:com.github.alexthe666.iceandfire.client.particle.ParticlePixieDust",
+    "name": "Particle Pixie Dust",
+    "mod": "iceandfire",
+    "class": "com.github.alexthe666.iceandfire.client.particle.ParticlePixieDust"
+  },
+  {
+    "key": "class:com.github.alexthe666.iceandfire.client.particle.ParticleDragonFlame",
+    "name": "Particle Dragon Flame",
+    "mod": "iceandfire",
+    "class": "com.github.alexthe666.iceandfire.client.particle.ParticleDragonFlame"
+  },
+  {
+    "key": "class:com.leclowndu93150.particular.particles.TumbleweedParticle",
+    "name": "Tumbleweed Particle",
+    "mod": "particular",
+    "class": "com.leclowndu93150.particular.particles.TumbleweedParticle"
+  },
+  {
+    "key": "weather:particlerain/rain",
+    "name": "Rain",
+    "mod": "particlerain",
+    "class": "pigcart.particlerain.config.ParticleData.id\u003drain"
+  },
+  {
+    "key": "weather:particlerain/splatter",
+    "name": "Splatter",
+    "mod": "particlerain",
+    "class": "pigcart.particlerain.config.ParticleData.id\u003dsplatter"
+  },
+  {
+    "key": "weather:particlerain/ripple",
+    "name": "Ripple",
+    "mod": "particlerain",
+    "class": "pigcart.particlerain.config.ParticleData.id\u003dripple"
+  },
+  {
+    "key": "weather:particlerain/smoke",
+    "name": "Smoke",
+    "mod": "particlerain",
+    "class": "pigcart.particlerain.config.ParticleData.id\u003dsmoke"
+  },
+  {
+    "key": "weather:particlerain/fog_after_rain",
+    "name": "Fog after rain",
+    "mod": "particlerain",
+    "class": "pigcart.particlerain.config.ParticleData.id\u003dfog_after_rain"
+  },
+  {
+    "key": "weather:particlerain/vertical_fog_after_rain",
+    "name": "Vertical fog after rain",
+    "mod": "particlerain",
+    "class": "pigcart.particlerain.config.ParticleData.id\u003dvertical_fog_after_rain"
+  },
+  {
+    "key": "class:com.github.alexthe666.iceandfire.client.particle.ParticleDragonFrost",
+    "name": "Particle Dragon Frost",
+    "mod": "iceandfire",
+    "class": "com.github.alexthe666.iceandfire.client.particle.ParticleDragonFrost"
   }
 ]

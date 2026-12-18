@@ -19,11 +19,11 @@
 			disable_view_center_rotation = false
 			#Specifies the max distance at which a Space Region can render
 			#Range: 1 ~ 12
-			space_region_render_distance = 8
+			space_region_render_distance = 4
 			#Enables gravitational lensing effects
-			gravitational_lensing = true
+			gravitational_lensing = false
 			#Enables dust cloud rendering
-			dust_clouds = true
+			dust_clouds = false
 			#Removes Stars
 			disable_stars = false
 			#Enables the use of textures for stars
