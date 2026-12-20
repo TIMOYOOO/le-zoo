@@ -11,6 +11,7 @@
 !/kubejs/
 /kubejs/probe/
 !/resourcepacks/
+!/updater/
 !/mods/
 /mods/*
 !/mods/*.pw.toml
