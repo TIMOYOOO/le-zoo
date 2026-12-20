@@ -938,7 +938,7 @@ hash = "24778eafab43d7a4d742572aee3e1b85ee04b5c3fdd88cd713139b3ca7e82760"
 
 [[files]]
 file = "config/fabric/indigo-renderer.properties"
-hash = "59b40e0244d0732c89605abbf1afe11c635de786cca9fed64c022adcfb3cb206"
+hash = "406127a78555536b173bd8daa9a5b012a8b0ba23800ec5db434b0134c8d574b6"
 
 [[files]]
 file = "config/fallingleaves-client.toml"
@@ -3918,7 +3918,7 @@ hash = "de5d747fc322102367211d8ad7f3db3de79e884e92fafff71e1867ef5406b9f1"
 
 [[files]]
 file = "config/oculus.properties"
-hash = "d57b8a3a2aa99e2e13f04c6272902c7610074915245fac4ae59a172485247f88"
+hash = "a034bc0212c848ace529a3ca9454b08a63374ce3723bbf659003f71608882b11"
 
 [[files]]
 file = "config/overflowingbars-client.toml"
@@ -3926,7 +3926,7 @@ hash = "95eff954328b6ce0d67ab9a0f6e6893f89c4b7784484ea49633a5b6231d846fa"
 
 [[files]]
 file = "config/packetfixer.properties"
-hash = "cae7483f9dcf5ace784ed5dfd926b2f0ca204938af0aeeaeb6a816b4aee3d619"
+hash = "be9ea9cf3e6c2cb628ec66fd1443bbcdb14ca8935c9d7b36e9562b834f524375"
 
 [[files]]
 file = "config/paraglider-common.toml"
@@ -5963,6 +5963,16 @@ hash = "eb5f5a1cd55bf1ca276911c033b7d84989302e81aae996278546fd13982c61fb"
 metafile = true
 
 [[files]]
+file = "mods/lezoofixes.pw.toml"
+hash = "d36a3ff00a2805c11e7c5e0fb138c5bafd8610d4e7314b55bf2226d657222daa"
+metafile = true
+
+[[files]]
+file = "mods/lezoospells.pw.toml"
+hash = "18d680d2a598f2e764817c930ce6ff213cd78a1542c6804ed1977af33be8155c"
+metafile = true
+
+[[files]]
 file = "mods/libtooltips.pw.toml"
 hash = "cec7e2ab0125eab644e1d8561dd4c766e9a09bd98d6843fc9fcf414acd35fee3"
 metafile = true
@@ -6005,11 +6015,6 @@ metafile = true
 [[files]]
 file = "mods/magic-circles-isas-addon.pw.toml"
 hash = "eb7459f2003669480107b148f6c8c57a31b962b7ece000a3a7abd96fedee4c28"
-metafile = true
-
-[[files]]
-file = "mods/magic-from-the-east.pw.toml"
-hash = "3db4b1d3c18a80e35496c918200ced5b48ea39fa66996091e10b44d3760e7dd2"
 metafile = true
 
 [[files]]
@@ -6549,7 +6554,7 @@ metafile = true
 
 [[files]]
 file = "mods/superior-lib.pw.toml"
-hash = "52a8d380f16d16833479bcd7ec919c09a8d77056c816e24764e9b8a24f5072b1"
+hash = "dfe86d2067f50a660fa6ab46ce28dad972932d2039ee6659f2ad9c54508d3f67"
 metafile = true
 
 [[files]]

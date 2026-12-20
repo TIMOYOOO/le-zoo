@@ -1,0 +1,8 @@
+name = "Le ZOO Fixes"
+filename = "lezoofixes-1.0.8.jar"
+side = "both"
+
+[download]
+url = "https://github.com/TIMOYOOO/le-zoo/releases/download/jars/lezoofixes-1.0.8.jar"
+hash-format = "sha1"
+hash = "01bbb765abffd45fb740bb91d88b012208401120"
