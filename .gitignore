@@ -15,4 +15,4 @@
 !/mods/
 /mods/*
 !/mods/*.pw.toml
-/updater/*.jar
+/updater/*.exe
