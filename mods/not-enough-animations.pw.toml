@@ -7,7 +7,3 @@ hash-format = "sha1"
 hash = "2fbb5816449fa3762d9e0f47801f6e147201d257"
 url = "https://mediafilez.forgecdn.net/files/10158/108/notenoughanimations-forge-1.12.8-mc1.20.1.jar"
 
-[update]
-[update.curseforge]
-file-id = 10158108
-project-id = 433760

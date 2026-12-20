@@ -7,7 +7,3 @@ hash-format = "sha1"
 hash = "47eb5a14e912eca35817c3de7f9877a59c4712d9"
 url = "https://mediafilez.forgecdn.net/files/9040/438/Armor%20of%20the%20Ages-forge-1.20.1-1.3.16.jar"
 
-[update]
-[update.curseforge]
-file-id = 9040438
-project-id = 975288

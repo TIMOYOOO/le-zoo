@@ -7,7 +7,3 @@ hash-format = "sha1"
 hash = "77b1896694b184ba444a0b4aa19c72cd75f05fc4"
 url = "https://mediafilez.forgecdn.net/files/7771/412/anvilcore-10.1%20Release-forge-1.20.1.jar"
 
-[update]
-[update.curseforge]
-file-id = 7771412
-project-id = 1470821

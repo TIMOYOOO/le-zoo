@@ -7,7 +7,3 @@ hash-format = "sha1"
 hash = "f48f4debeb8fadadee63999256fde117b0c7727f"
 url = "https://mediafilez.forgecdn.net/files/7329/997/mods_optimizer-forge-1.20.1-4.3.0.jar"
 
-[update]
-[update.curseforge]
-file-id = 7329997
-project-id = 947247

@@ -7,7 +7,3 @@ hash-format = "sha1"
 hash = "04ca7d521e237c9ffb1217021f75ff50a7c9a73c"
 url = "https://mediafilez.forgecdn.net/files/9841/494/integrated_patches-v1.3.0-1.20.1.jar"
 
-[update]
-[update.curseforge]
-file-id = 9841494
-project-id = 1690092

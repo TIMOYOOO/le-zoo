@@ -7,7 +7,3 @@ hash-format = "sha1"
 hash = "1908485d9e5397e1c87cca6c07f450b161480582"
 url = "https://mediafilez.forgecdn.net/files/8096/496/better_combat_reach_fix-1.1.0.jar"
 
-[update]
-[update.curseforge]
-file-id = 8096496
-project-id = 1543560

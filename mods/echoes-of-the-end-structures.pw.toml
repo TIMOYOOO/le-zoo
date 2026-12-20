@@ -7,7 +7,3 @@ hash-format = "sha1"
 hash = "0fdd5f50be8006f214be445e8f320078431fff43"
 url = "https://mediafilez.forgecdn.net/files/8083/837/echoes_of_the_end__structures%20Forge%20Fabric%201.20.1%20-12.00.13.jar"
 
-[update]
-[update.curseforge]
-file-id = 8083837
-project-id = 1218690

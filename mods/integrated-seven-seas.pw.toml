@@ -7,7 +7,3 @@ hash-format = "sha1"
 hash = "809962967cbf7014bb929f9ccdf3286ff9ef26ad"
 url = "https://mediafilez.forgecdn.net/files/9860/681/ISS_v1.2.0-1.20.1.jar"
 
-[update]
-[update.curseforge]
-file-id = 9860681
-project-id = 1482366

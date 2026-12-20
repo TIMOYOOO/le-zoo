@@ -7,7 +7,3 @@ hash-format = "sha1"
 hash = "8acff774d42debede03a04d62f54239f14cc823a"
 url = "https://mediafilez.forgecdn.net/files/10299/783/sodium_dynamic_lights-2.0.1-1.20.1-forge.jar"
 
-[update]
-[update.curseforge]
-file-id = 10299783
-project-id = 551736

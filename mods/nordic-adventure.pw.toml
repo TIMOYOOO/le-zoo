@@ -7,7 +7,3 @@ hash-format = "sha1"
 hash = "07c378c1a62ca2b865aead28ce1ee53debd096fe"
 url = "https://mediafilez.forgecdn.net/files/5792/2/nordic_structures-1.6.9-forge-1.20.1.jar"
 
-[update]
-[update.curseforge]
-file-id = 5792002
-project-id = 1006963

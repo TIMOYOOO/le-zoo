@@ -7,7 +7,3 @@ hash-format = "sha1"
 hash = "7080787d027fa723fe50cc9e619e3c9c055c6f64"
 url = "https://mediafilez.forgecdn.net/files/6878/260/eco_stack_manager-forge-1.20.1-1.4.1.jar"
 
-[update]
-[update.curseforge]
-file-id = 6878260
-project-id = 1067929

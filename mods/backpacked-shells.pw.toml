@@ -7,7 +7,3 @@ hash-format = "sha1"
 hash = "b0f86dab13807ebff19ab081e8bf76c9945803bf"
 url = "https://mediafilez.forgecdn.net/files/8014/240/backpacked-shells-1.0.1.jar"
 
-[update]
-[update.curseforge]
-file-id = 8014240
-project-id = 1442204

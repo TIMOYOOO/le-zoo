@@ -7,7 +7,3 @@ hash-format = "sha1"
 hash = "f445a901fa308582dc7d3b0ea0de90343add355d"
 url = "https://mediafilez.forgecdn.net/files/10148/758/sodium_options_api-2.0.0-1.20.1-forge.jar"
 
-[update]
-[update.curseforge]
-file-id = 10148758
-project-id = 1103431
