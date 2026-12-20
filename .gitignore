@@ -15,3 +15,5 @@
 !/mods/
 /mods/*
 !/mods/*.pw.toml
+/updater/instance.txt
+/updater/*.jar
