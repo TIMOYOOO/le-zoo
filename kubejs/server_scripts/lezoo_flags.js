@@ -1,5 +1,6 @@
 // Le ZOO : signalement des objets dupliqués et des gains anormaux (serveur seulement).
-// Signale, ne sanctionne pas : chaque alerte va dans logs/kubejs/server.log (préfixe [FLAG]) et dans le chat des ops en ligne.
+// Signale, ne sanctionne pas : chaque alerte va dans logs/kubejs/server.log (préfixe [FLAG]), dans le chat des ops en ligne
+// et sur Discord si le serveur a mods/lezooflags-*.jar et l'URL d'un webhook dans lezoo_webhook.txt (racine du serveur).
 //
 // 1. Duplication : chaque objet non empilable porte un identifiant unique (NBT lezoo_uid), posé la première fois qu'il passe
 //    dans un inventaire de joueur. Le même identifiant vu à deux endroits en même temps (inventaires, coffres de l'Ender,
@@ -8,6 +9,7 @@
 //    Un joueur qui vide son propre stockage peut déclencher l'alerte : à vérifier avant de conclure.
 // Joueurs en créatif ou spectateur ignorés. Contenu des sacs et shulkers non lu (NBT imbriqué).
 
+// Rhino (KubeJS 6) garde la valeur du premier tour pour un const déclaré dans une boucle : let partout hors du niveau racine.
 const SCAN_TICKS = 100   // un passage toutes les 5 s
 const FENETRE_S = 600    // fenêtre de gain : 10 min
 const GAINS = {          // gain net maximal sur la fenêtre, à recaler selon les retours
@@ -32,9 +34,13 @@ const historique = {}  // uuid joueur -> [{t, n: {id: quantité}}]
 const dejaSignale = {} // clé -> t de la dernière alerte (évite de répéter la même toutes les 5 s)
 const plancher = {}    // uuid joueur -> {t, n} : quantités avant la mort, pour ne pas compter la tombe récupérée comme un gain
 
+// KubeJS bloque java.net : l'envoi passe par la bibliothèque lezooflags (D:\Tools\le-zoo-flags).
+let discord = null
+try { discord = Java.loadClass('fr.timoyo.lezooflags.Discord') } catch (err) { console.info('[FLAG] lezooflags absent, pas d\'envoi Discord') }
+
 PlayerEvents.respawned(e => {
-  const uuid = String(e.player.getStringUUID())
-  const h = historique[uuid]
+  let uuid = String(e.player.getGameProfile().getId())
+  let h = historique[uuid]
   if (h && h.length) plancher[uuid] = { t: Math.floor(Date.now() / 1000), n: h[h.length - 1].n }
 })
 
@@ -43,6 +49,7 @@ function signaler(server, cle, t, msg) {
   dejaSignale[cle] = t
   console.warn('[FLAG] ' + msg)
   server.players.forEach(p => { if (p.hasPermissions(2)) p.tell('§c[FLAG]§r ' + msg) })
+  if (discord) discord.post('🚩 ' + msg)
 }
 
 function nouvelUid() {
@@ -52,69 +59,69 @@ function nouvelUid() {
 // Parcourt un conteneur ; lieu(i) nomme l'emplacement. tamponner : pose l'identifiant sur les objets non empilables.
 function lire(cont, lieu, vus, comptes, tamponner) {
   for (let i = 0; i < cont.getContainerSize(); i++) {
-    const s = cont.getItem(i)
+    let s = cont.getItem(i)
     if (s.isEmpty()) continue
     if (comptes) {
-      const id = String(s.id)
+      let id = String(s.id)
       if (GAINS[id] !== undefined) comptes[id] = (comptes[id] || 0) + s.getCount()
     }
     if (s.getMaxStackSize() !== 1) continue
-    let tag = s.getTag()
+    let tag = s.getNbt() // KubeJS renomme ItemStack.getTag en getNbt (@RemapForJS) : getTag n'existe pas côté script
     if (!tag || !tag.contains(UID)) {
       if (!tamponner) continue
       tag = s.getOrCreateTag()
       tag.putString(UID, nouvelUid())
     }
-    const uid = String(tag.getString(UID))
-    const ou = lieu(i)
+    let uid = String(tag.getString(UID))
+    let ou = lieu(i)
     if (!vus[uid]) vus[uid] = { id: String(s.id), lieux: {} }
     vus[uid].lieux[ou] = true
   }
 }
 
 ServerEvents.tick(e => {
-  const server = e.server
+  let server = e.server
   if (server.tickCount % SCAN_TICKS !== 0) return
-  const t = Math.floor(Date.now() / 1000)
-  const vus = {}
+  let t = Math.floor(Date.now() / 1000)
+  let vus = {}
 
   server.players.forEach(p => {
     if (p.isCreative() || p.isSpectator()) return
-    const nom = String(p.getGameProfile().getName())
-    const uuid = String(p.getStringUUID())
-    const inv = p.getInventory()
-    const ender = p.getEnderChestInventory()
-    const comptes = {}
+    let nom = String(p.getGameProfile().getName())
+    let uuid = String(p.getGameProfile().getId())
+    let inv = p.getInventory()
+    let ender = p.getEnderChestInventory()
+    let comptes = {}
     lire(inv, i => nom + ' inventaire#' + i, vus, comptes, true)
     lire(ender, i => nom + ' ender#' + i, vus, comptes, false)
 
     // Conteneur ouvert (coffre, machine, stockage de mod) : ses cases hors inventaire et coffre de l'Ender.
     // La clé String(conteneur) est la même pour deux joueurs qui regardent le même coffre.
-    const menu = p.containerMenu
+    let menu = p.containerMenu
     if (menu !== p.inventoryMenu) {
-      const slots = menu.slots
+      let slots = menu.slots
       for (let k = 0; k < slots.size(); k++) {
-        const sl = slots.get(k)
+        let sl = slots.get(k)
         if (sl.container == inv || sl.container == ender) continue
-        const s = sl.getItem()
+        let s = sl.getItem()
         if (s.isEmpty() || s.getMaxStackSize() !== 1) continue
-        const tag = s.getTag()
+        let tag = s.getNbt()
         if (!tag || !tag.contains(UID)) continue
-        const uid = String(tag.getString(UID))
+        let uid = String(tag.getString(UID))
         if (!vus[uid]) vus[uid] = { id: String(s.id), lieux: {} }
         vus[uid].lieux['conteneur ' + String(sl.container) + '#' + sl.getContainerSlot()] = true
       }
     }
 
     // Gains : quantité actuelle moins le minimum vu dans la fenêtre.
-    const h = (historique[uuid] = (historique[uuid] || []).filter(x => t - x.t <= FENETRE_S))
+    let h = (historique[uuid] = (historique[uuid] || []).filter(x => t - x.t <= FENETRE_S))
     h.push({ t: t, n: comptes })
-    const pl = plancher[uuid] && t - plancher[uuid].t <= FENETRE_S ? plancher[uuid] : null
+    let pl = plancher[uuid] && t - plancher[uuid].t <= FENETRE_S ? plancher[uuid] : null
     Object.keys(GAINS).forEach(id => {
-      const now = comptes[id] || 0
+      let now = comptes[id] || 0
       let min = now
       h.forEach(x => {
-        const n = x.n[id] || 0
+        let n = x.n[id] || 0
         min = Math.min(min, pl && x.t >= pl.t ? Math.max(n, pl.n[id] || 0) : n)
       })
       if (now - min > GAINS[id])
@@ -124,7 +131,7 @@ ServerEvents.tick(e => {
   })
 
   Object.keys(vus).forEach(uid => {
-    const lieux = Object.keys(vus[uid].lieux)
+    let lieux = Object.keys(vus[uid].lieux)
     if (lieux.length > 1)
       signaler(server, 'dup:' + uid, t, 'objet dupliqué ' + vus[uid].id + ' (' + uid + ') vu à ' + lieux.length + ' endroits : ' + lieux.join(', '))
   })

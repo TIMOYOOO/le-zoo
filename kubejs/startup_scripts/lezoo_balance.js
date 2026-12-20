@@ -102,7 +102,7 @@ const POWER = {
 function rewrite(e, attr, f) {
   const old = e.getModifiers().get(attr).toArray()
   for (let i = 0; i < old.length; i++) {
-    const m = old[i]
+    let m = old[i]
     e.removeModifier(attr, m)
     e.addModifier(attr, new $AttributeModifier(m.getId(), m.getName(), f(m), m.getOperation()))
   }
@@ -120,7 +120,7 @@ function applyPower(e, id) {
   const spec = POWER[id]
   if (spec === undefined) return
   for (const attrId in spec) {
-    const attr = $ForgeRegistries.ATTRIBUTES.getValue(new $ResourceLocation(attrId))
+    let attr = $ForgeRegistries.ATTRIBUTES.getValue(new $ResourceLocation(attrId))
     rewrite(e, attr, () => spec[attrId])
   }
 }

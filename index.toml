@@ -878,7 +878,7 @@ hash = "b2fefce8b997851759990d1ec0c71d4be631e435857eb7b19516e4806986ac34"
 
 [[files]]
 file = "config/emi_loot_config.toml"
-hash = "c234dbe2aaa3c87d45ed4596d60a8fb931324890d57646dae1b8459c5e032048"
+hash = "aa53ee1c536ad64a934f638c2e7778b27077ef526df666fef0932d428ac7d163"
 
 [[files]]
 file = "config/emojiful-client.toml"
@@ -938,7 +938,7 @@ hash = "24778eafab43d7a4d742572aee3e1b85ee04b5c3fdd88cd713139b3ca7e82760"
 
 [[files]]
 file = "config/fabric/indigo-renderer.properties"
-hash = "ff40fd0ce9bf8a184e6ad25ab6a9c18a7f02880b1f769e19994a8af552e37ac9"
+hash = "59b40e0244d0732c89605abbf1afe11c635de786cca9fed64c022adcfb3cb206"
 
 [[files]]
 file = "config/fallingleaves-client.toml"
@@ -3918,7 +3918,7 @@ hash = "de5d747fc322102367211d8ad7f3db3de79e884e92fafff71e1867ef5406b9f1"
 
 [[files]]
 file = "config/oculus.properties"
-hash = "1eb26b2fd70de8fca1cee19d25dfd739e8e75bccf13cec411920f125a5626b7a"
+hash = "d57b8a3a2aa99e2e13f04c6272902c7610074915245fac4ae59a172485247f88"
 
 [[files]]
 file = "config/overflowingbars-client.toml"
@@ -3926,7 +3926,7 @@ hash = "95eff954328b6ce0d67ab9a0f6e6893f89c4b7784484ea49633a5b6231d846fa"
 
 [[files]]
 file = "config/packetfixer.properties"
-hash = "7e04028ad08cecb317f43a1e728b13f8bf101affe1429283cc89605fac05a662"
+hash = "cae7483f9dcf5ace784ed5dfd926b2f0ca204938af0aeeaeb6a816b4aee3d619"
 
 [[files]]
 file = "config/paraglider-common.toml"
@@ -4413,6 +4413,10 @@ file = "config/subtle_effects/items.toml"
 hash = "b0a6699162f305c8af88e9826f3f34fd11b2f88245be57cce0911097dab8746e"
 
 [[files]]
+file = "config/superior_allies.toml"
+hash = "bb6fb7c9a4a6cfb741e715b4f356bf8873aa929c8af31f957deefaa0f19e6208"
+
+[[files]]
 file = "config/superior_ambience-client.json"
 hash = "8aca8e0e53e39ae6f43ebc6666d8a068933e4c74545c87bce6683736c447993f"
 
@@ -4774,7 +4778,7 @@ hash = "77fc32eb2f60a29352569301151b56f9cf298ce3604a0524d664ee8cf286e39b"
 
 [[files]]
 file = "kubejs/server_scripts/lezoo_flags.js"
-hash = "fe79698e670d39ac82e3268673f07bc2c3adf2ca5a32a128a9f37aa82b3aa614"
+hash = "8f9747cabfac4ed3bb399bcd903d559c7cc71406437d92dfd9a84e672faf63ed"
 
 [[files]]
 file = "kubejs/startup_scripts/example.js"
@@ -4786,7 +4790,7 @@ hash = "a9e6912b8515be242dd76c6c9a536a8d7c73f6b8b949787f538436ebeafbb7ee"
 
 [[files]]
 file = "kubejs/startup_scripts/lezoo_balance.js"
-hash = "c82e924c7645f3851aa1e4c5bd352638b0a56ac195fc99b5908523a3e4fd39b7"
+hash = "d8ead17f2e6d5ab7c50d5d3f5bd4f839a3ed442f1c812e64c2c9d36fd36eb2ff"
 
 [[files]]
 file = "mods/accessories.pw.toml"
@@ -6531,6 +6535,11 @@ metafile = true
 [[files]]
 file = "mods/subtle-effects.pw.toml"
 hash = "acf288f04d7a0b38254861b0f85353e3b4840ea2f259015535460d6e61d5fa32"
+metafile = true
+
+[[files]]
+file = "mods/superior-allies.pw.toml"
+hash = "a0b9a32384ed01b15000ba2698c658229be1c9f84f7e6818299bd887cfa40124"
 metafile = true
 
 [[files]]
