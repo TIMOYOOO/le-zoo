@@ -5,7 +5,7 @@ side = "both"
 [download]
 hash-format = "sha1"
 hash = "73af53e39a6426c793ce81cde2dae42dd6692fe2"
-mode = "metadata:curseforge"
+url = "https://mediafilez.forgecdn.net/files/10148/956/sodium_extras-2.0.0-1.20.1-forge.jar"
 
 [update]
 [update.curseforge]

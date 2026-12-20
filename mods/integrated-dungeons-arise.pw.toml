@@ -5,7 +5,7 @@ side = "both"
 [download]
 hash-format = "sha1"
 hash = "6c6611c198840d09c8704dcff7cdbbec38b36327"
-mode = "metadata:curseforge"
+url = "https://mediafilez.forgecdn.net/files/9024/710/IDA_v2.1.3-1.20.1.jar"
 
 [update]
 [update.curseforge]

@@ -5,7 +5,7 @@ side = "both"
 [download]
 hash-format = "sha1"
 hash = "d342bc751be9e1ea992de3bf502f5cbc12129ad1"
-mode = "metadata:curseforge"
+url = "https://mediafilez.forgecdn.net/files/9412/991/alexscuisine-1.2.1.jar"
 
 [update]
 [update.curseforge]

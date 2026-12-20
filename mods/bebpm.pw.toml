@@ -5,7 +5,7 @@ side = "both"
 [download]
 hash-format = "sha1"
 hash = "ea7a26d5de5bdb689f909a6d80d2ff4567043e28"
-mode = "metadata:curseforge"
+url = "https://mediafilez.forgecdn.net/files/9355/341/bebpm-forge-1.0.0-1.20.1.jar"
 
 [update]
 [update.curseforge]

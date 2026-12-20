@@ -5,7 +5,7 @@ side = "both"
 [download]
 hash-format = "sha1"
 hash = "b0f86dab13807ebff19ab081e8bf76c9945803bf"
-mode = "metadata:curseforge"
+url = "https://mediafilez.forgecdn.net/files/8014/240/backpacked-shells-1.0.1.jar"
 
 [update]
 [update.curseforge]

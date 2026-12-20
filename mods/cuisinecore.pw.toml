@@ -5,7 +5,7 @@ side = "both"
 [download]
 hash-format = "sha1"
 hash = "e05661a45b73ef6aa83cf559b38e8da5b6cc89bc"
-mode = "metadata:curseforge"
+url = "https://mediafilez.forgecdn.net/files/9412/996/cuisinecore-1.0.0.jar"
 
 [update]
 [update.curseforge]

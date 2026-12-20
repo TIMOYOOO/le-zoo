@@ -5,7 +5,7 @@ side = "both"
 [download]
 hash-format = "sha1"
 hash = "286676ec243d3befda0e5992da3e00f92c899511"
-mode = "metadata:curseforge"
+url = "https://mediafilez.forgecdn.net/files/6731/285/realmrpg_imps_and_demons_0.9.1_forge_1.20.1.jar"
 
 [update]
 [update.curseforge]

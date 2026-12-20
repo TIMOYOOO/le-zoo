@@ -5,7 +5,7 @@ side = "both"
 [download]
 hash-format = "sha1"
 hash = "f48f4debeb8fadadee63999256fde117b0c7727f"
-mode = "metadata:curseforge"
+url = "https://mediafilez.forgecdn.net/files/7329/997/mods_optimizer-forge-1.20.1-4.3.0.jar"
 
 [update]
 [update.curseforge]

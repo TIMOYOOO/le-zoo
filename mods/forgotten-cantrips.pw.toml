@@ -5,7 +5,7 @@ side = "both"
 [download]
 hash-format = "sha1"
 hash = "6e72fcae4524680d77837cafe445267d6179d344"
-mode = "metadata:curseforge"
+url = "https://mediafilez.forgecdn.net/files/8571/71/forgotten_cantrips-1.0.3-1.20.1.jar"
 
 [update]
 [update.curseforge]

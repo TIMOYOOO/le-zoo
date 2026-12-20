@@ -5,7 +5,7 @@ side = "both"
 [download]
 hash-format = "sha1"
 hash = "07642eb0a0ad168c1299bf33ca41a8f044d9f42e"
-mode = "metadata:curseforge"
+url = "https://mediafilez.forgecdn.net/files/10144/385/entityculling-forge-1.12.3-mc1.20.1.jar"
 
 [update]
 [update.curseforge]
