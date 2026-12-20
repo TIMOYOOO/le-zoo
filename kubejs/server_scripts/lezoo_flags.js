@@ -5,29 +5,49 @@
 // 1. Duplication : chaque objet non empilable porte un identifiant unique (NBT lezoo_uid), posé la première fois qu'il passe
 //    dans un inventaire de joueur. Le même identifiant vu à deux endroits en même temps (inventaires, coffres de l'Ender,
 //    conteneurs ouverts par un joueur) = copie.
-// 2. Quantité : pour les objets de valeur de GAINS, gain net (inventaire + coffre de l'Ender) sur FENETRE_S secondes au-delà du seuil.
+// 2. Quantité : pour les familles de valeur de GAINS, gain net (inventaire + coffre de l'Ender) sur FENETRE_S secondes au-delà du seuil.
 //    Un joueur qui vide son propre stockage peut déclencher l'alerte : à vérifier avant de conclure.
 // Joueurs en créatif ou spectateur ignorés. Contenu des sacs et shulkers non lu (NBT imbriqué).
 
 // Rhino (KubeJS 6) garde la valeur du premier tour pour un const déclaré dans une boucle : let partout hors du niveau racine.
 const SCAN_TICKS = 100   // un passage toutes les 5 s
 const FENETRE_S = 600    // fenêtre de gain : 10 min
-const GAINS = {          // gain net maximal sur la fenêtre, à recaler selon les retours
-  'minecraft:diamond': 64,
-  'minecraft:diamond_block': 8,
-  'minecraft:emerald': 128,
-  'minecraft:emerald_block': 16,
-  'minecraft:ancient_debris': 16,
-  'minecraft:netherite_scrap': 16,
-  'minecraft:netherite_ingot': 8,
-  'minecraft:netherite_block': 2,
-  'minecraft:golden_apple': 32,
-  'minecraft:enchanted_golden_apple': 4,
-  'minecraft:totem_of_undying': 4,
-  'minecraft:nether_star': 3,
-  'minecraft:elytra': 2,
-  'minecraft:experience_bottle': 256
+// Gain net maximal sur la fenêtre, par famille, compté en unités de la famille (poids = valeur d'un objet) :
+// lingots, blocs, pépites, brut et minerai pris à la soie s'additionnent, donc démonter un bloc ou fondre du brut ne compte pas.
+// Poids d'un minerai = rendement moyen en Fortune IV (tome ancien de Quark) avec les butins de Spelunkery.
+// Seuils minerais = maximum théorique d'un tunnel 1x2 au sprint (3360 m en 10 min) à la meilleure couche,
+// centile 99,9 sur les chunks du serveur (.tmp/flags/tunnel2.py, 20/12). Netherite : estimation, Nether pas encore généré.
+const F4 = 3
+const GAINS = {
+  diamant: { seuil: 500, objets: { // brut moyen 221, p99,9 436 (y -58)
+    'minecraft:diamond': 1, 'minecraft:diamond_block': 9, 'spelunkery:rough_diamond': 1,
+    'spelunkery:rough_diamond_block': 9, 'spelunkery:rough_diamond_shard': 1 / 9,
+    'minecraft:diamond_ore': F4, 'minecraft:deepslate_diamond_ore': F4, 'spelunkery:andesite_diamond_ore': F4,
+    'spelunkery:diorite_diamond_ore': F4, 'spelunkery:granite_diamond_ore': F4, 'spelunkery:tuff_diamond_ore': F4,
+    'spelunkery:smooth_basalt_diamond_ore': F4 } },
+  emeraude: { seuil: 500, objets: { // montagnes : moyen 334, p99,9 467 (le commerce villageois n'est pas compté)
+    'minecraft:emerald': 1, 'minecraft:emerald_block': 9, 'spelunkery:rough_emerald': 1,
+    'spelunkery:rough_emerald_block': 9, 'spelunkery:rough_emerald_shard': 1 / 9,
+    'minecraft:emerald_ore': F4, 'minecraft:deepslate_emerald_ore': F4, 'spelunkery:andesite_emerald_ore': F4,
+    'spelunkery:diorite_emerald_ore': F4, 'spelunkery:granite_emerald_ore': F4, 'spelunkery:tuff_emerald_ore': F4 } },
+  or: { seuil: 1300, objets: { // badlands : moyen 746, p99,9 1208 (y 39) ; veines d'or du Nether (Spelunkery) non mesurées
+    'minecraft:gold_ingot': 1, 'minecraft:gold_block': 9, 'minecraft:gold_nugget': 1 / 9,
+    'minecraft:raw_gold': 1, 'minecraft:raw_gold_block': 9, 'spelunkery:raw_gold_nugget': 1 / 9,
+    'minecraft:gold_ore': F4, 'minecraft:deepslate_gold_ore': F4, 'minecraft:nether_gold_ore': 1.2,
+    'spelunkery:andesite_gold_ore': F4, 'spelunkery:diorite_gold_ore': F4, 'spelunkery:granite_gold_ore': F4,
+    'spelunkery:tuff_gold_ore': F4 } },
+  netherite: { seuil: 100, objets: { // en débris : estimation minage TNT/lits, Incendium double les petits filons
+    'minecraft:ancient_debris': 1, 'minecraft:netherite_scrap': 1, 'minecraft:netherite_ingot': 4,
+    'minecraft:netherite_block': 36 } },
+  pomme_doree: { seuil: 32, objets: { 'minecraft:golden_apple': 1 } },
+  pomme_doree_enchantee: { seuil: 4, objets: { 'minecraft:enchanted_golden_apple': 1 } },
+  totem: { seuil: 4, objets: { 'minecraft:totem_of_undying': 1 } },
+  etoile_du_nether: { seuil: 3, objets: { 'minecraft:nether_star': 1 } },
+  elytres: { seuil: 2, objets: { 'minecraft:elytra': 1 } },
+  fiole_xp: { seuil: 256, objets: { 'minecraft:experience_bottle': 1 } }
 }
+const FAMILLE = {} // id d'objet -> [famille, poids]
+Object.keys(GAINS).forEach(f => Object.keys(GAINS[f].objets).forEach(id => { FAMILLE[id] = [f, GAINS[f].objets[id]] }))
 
 const UID = 'lezoo_uid'
 const historique = {}  // uuid joueur -> [{t, n: {id: quantité}}]
@@ -62,8 +82,8 @@ function lire(cont, lieu, vus, comptes, tamponner) {
     let s = cont.getItem(i)
     if (s.isEmpty()) continue
     if (comptes) {
-      let id = String(s.id)
-      if (GAINS[id] !== undefined) comptes[id] = (comptes[id] || 0) + s.getCount()
+      let fp = FAMILLE[String(s.id)]
+      if (fp) comptes[fp[0]] = (comptes[fp[0]] || 0) + s.getCount() * fp[1]
     }
     if (s.getMaxStackSize() !== 1) continue
     let tag = s.getNbt() // KubeJS renomme ItemStack.getTag en getNbt (@RemapForJS) : getTag n'existe pas côté script
@@ -117,16 +137,16 @@ ServerEvents.tick(e => {
     let h = (historique[uuid] = (historique[uuid] || []).filter(x => t - x.t <= FENETRE_S))
     h.push({ t: t, n: comptes })
     let pl = plancher[uuid] && t - plancher[uuid].t <= FENETRE_S ? plancher[uuid] : null
-    Object.keys(GAINS).forEach(id => {
-      let now = comptes[id] || 0
+    Object.keys(GAINS).forEach(f => {
+      let now = comptes[f] || 0
       let min = now
       h.forEach(x => {
-        let n = x.n[id] || 0
-        min = Math.min(min, pl && x.t >= pl.t ? Math.max(n, pl.n[id] || 0) : n)
+        let n = x.n[f] || 0
+        min = Math.min(min, pl && x.t >= pl.t ? Math.max(n, pl.n[f] || 0) : n)
       })
-      if (now - min > GAINS[id])
-        signaler(server, 'gain:' + uuid + ':' + id, t,
-          nom + ' a gagné ' + (now - min) + ' ' + id + ' en moins de ' + FENETRE_S / 60 + ' min (seuil ' + GAINS[id] + ')')
+      if (now - min > GAINS[f].seuil)
+        signaler(server, 'gain:' + uuid + ':' + f, t,
+          nom + ' a gagné ' + Math.round(now - min) + ' ' + f + ' en moins de ' + FENETRE_S / 60 + ' min (seuil ' + GAINS[f].seuil + ')')
     })
   })
 
