@@ -48,7 +48,7 @@
 			"Enable Destroy Block" = false
 			#Set this entity attack damage
 			#Range: 1.0 ~ 3.4028234663852886E38
-			"Attack Damage" = 5.0
+			"Attack Damage" = 10.0
 
 		[Items.Weapon."Buster Gauntlet"]
 			#Range: 1.0 ~ 3.4028234663852886E38

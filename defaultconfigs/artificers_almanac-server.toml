@@ -1,0 +1,399 @@
+
+[modules]
+	#Overcast: cast without mana and go into mana debt.
+	overcast = true
+	#Spell Siphon: catch enemy spells and cast them back.
+	siphon = true
+	#Contingency charms: spells that cast themselves in danger.
+	contingency = true
+	#Manasteel gear uses mana instead of durability.
+	manaforged = true
+	#Arcane seals and sealed vaults.
+	seals = true
+	#Loot chests can be sealed when first opened.
+	sealedCache = true
+	#Unidentified scrolls.
+	unidentifiedScrolls = true
+	#Legendary staffs in loot.
+	legendaryDrops = true
+	#Villager and wandering trader trades.
+	trades = true
+
+[scrolls]
+	#How unidentified scrolls relate to the normal scrolls of Iron's Spells and its addons (needs unidentifiedScrolls).
+	#ADD: unidentified scrolls are added to loot next to the normal ones.
+	#REPLACE: every normal scroll found in loot (chests, mobs, vaults) becomes an unidentified scroll with the same spell and level,
+	#so nothing can be read before it is identified. Scrolls from crafting, trades and quest rewards are not touched.
+	#Allowed Values: ADD, REPLACE
+	scrollMode = "ADD"
+	#Scrolls REPLACE leaves alone: item ids or #tags.
+	keepScrolls = []
+	#Mana to identify a scroll.
+	#Range: 0 ~ 100000
+	identifyMana = 50
+	#XP levels to identify a scroll.
+	#Range: 0 ~ 100
+	identifyXpLevels = 2
+	#Failed blind read: min damage.
+	#Range: 0 ~ 1000
+	blindReadDamageMin = 2
+	#Failed blind read: max damage.
+	#Range: 0 ~ 1000
+	blindReadDamageMax = 5
+	#Failed blind read: mana sickness ticks.
+	#Range: 0 ~ 72000
+	blindReadSickness = 200
+
+[staffs]
+	#Extra spell power per Cataclysmic part (0.1 = +10%).
+	#Range: 0.0 ~ 10.0
+	cataclysmicMultiplier = 0.1
+	#Chance to lose one part when salvaging a staff.
+	#Range: 0.0 ~ 1.0
+	partLossChance = 0.33
+	#Legendary staffs can be salvaged.
+	salvageLegendaries = true
+	#More items to treat as staffs: item ids or #tags.
+	extraStaffs = []
+	#Items never treated as staffs: item ids or #tags.
+	excludedStaffs = []
+	#Arcane Dust to reroll affixes.
+	#Range: 0 ~ 64
+	rerollCost = 2
+	#School power of a core forged with a school focus (0.05 = +5%).
+	#Range: 0.0 ~ 10.0
+	schoolCorePower = 0.05
+
+[saddles]
+	#Manalite Saddle (tier II): the largest max health of a hostile mob it takes.
+	#Range: 1 ~ 100000
+	saddleTier2MaxHealth = 40
+	#Entity ids that can never be saddled.
+	saddleBlocked = []
+	#Extra entity ids treated as bosses (need the Mythic Saddle, drop boss relics).
+	saddleBosses = []
+
+#Spell Glyphs and Arcane Wards; fuel is a sealed Manalite Cell.
+[glyphsAndWards]
+	#Mana taken from the fuel cell per cast, as a multiple of the spell's own mana cost.
+	#Range: 0.0 ~ 100.0
+	glyphCostMultiplier = 1.5
+	#Ticks between two casts of one glyph.
+	#Range: 0 ~ 72000
+	glyphCooldownTicks = 60
+	#Ticks between casts of a glyph in timer mode.
+	#Range: 20 ~ 72000
+	glyphTimerTicks = 100
+	#Blocks around a glyph in which it looks for a target (timer and redstone modes).
+	#Range: 1 ~ 64
+	glyphRange = 12
+	#Nullstone: no casting inside this radius (blocks).
+	#Range: 1 ~ 64
+	nullstoneRadius = 12
+	#Wellspring: radius in blocks.
+	#Range: 1 ~ 64
+	wellspringRadius = 10
+	#Aegis: radius in blocks.
+	#Range: 1 ~ 64
+	aegisRadius = 10
+	#Wellspring: mana restored to each player in range every second.
+	#Range: 0 ~ 1000
+	wellspringRegen = 4
+	#Fuel mana a Nullstone or Wellspring uses per second.
+	#Range: 0 ~ 1000
+	wardCostPerSecond = 1
+	#Aegis: share of incoming spell damage removed (0.35 = 35%).
+	#Range: 0.0 ~ 1.0
+	aegisReduction = 0.35
+	#Fuel mana an Aegis uses per absorbed hit.
+	#Range: 0 ~ 1000
+	aegisHitCost = 2
+
+#Lists by rarity: common, uncommon, rare, epic, legendary, mythic, cataclysmic (a list with 6 entries from 0.x is read without mythic).
+[rarity]
+	#Part stat multiplier.
+	statMultiplier = [1.0, 1.25, 1.5, 1.85, 2.25, 2.6, 3.0]
+	#Max affixes on a part.
+	affixSlots = [0, 1, 1, 2, 3, 3, 3]
+	#Arcane Dust you get for studying Artificer's Notes the table already knows: Adept, Master, Archmage.
+	notesStudyDust = [4, 10, 24]
+	#Arcane Dust from salvaging a part; also the cost to upgrade to this rarity.
+	dust = [1, 2, 4, 7, 12, 16, 20]
+	#Loot weight of each rarity (higher = more common).
+	lootWeight = [50, 30, 14, 5, 2, 1, 1]
+	#Max level of a spell imbued into a core.
+	imbueMaxLevel = [2, 3, 5, 7, 9, 10, 10]
+
+[overcast]
+	#Max mana debt, as a part of max mana.
+	#Range: 0.0 ~ 5.0
+	maxDebt = 0.5
+	#Multiplier of the backlash chance.
+	#Range: 0.0 ~ 10.0
+	riskMultiplier = 1.0
+	#Backlash chance at full debt.
+	#Range: 0.0 ~ 1.0
+	baseRisk = 0.5
+	#Backlash damage.
+	#Range: 0.0 ~ 1000.0
+	backlashDamage = 2.0
+	#Extra backlash damage at full debt.
+	#Range: 0.0 ~ 1000.0
+	backlashDamageAtFullDebt = 8.0
+	#Backlash silence, in ticks.
+	#Range: 0 ~ 72000
+	silenceTicks = 100
+	#Extra silence at full debt, in ticks.
+	#Range: 0 ~ 72000
+	silenceTicksAtFullDebt = 200
+	#Part of the debt a Clarity Tonic removes.
+	#Range: 0.0 ~ 1.0
+	clarityTonicDebtCut = 0.5
+	#Extra max debt per rank of the Overcast Discipline perk.
+	#Range: 0.0 ~ 10.0
+	debtPerDisciplineRank = 0.1
+
+[siphon]
+	#Mana per caught spell = spell cost x this x siphon tier.
+	#Range: 0.0 ~ 100.0
+	costMultiplier = 1.0
+	#Cooldown after an overload, in ticks.
+	#Range: 0 ~ 72000
+	overloadCooldown = 200
+	#Range in blocks to catch area spells.
+	#Range: 0 ~ 64
+	areaRange = 4
+
+[affixes]
+	#Backfire damage.
+	#Range: 0.0 ~ 1000.0
+	backfireDamage = 2.0
+	#Extra backfire damage per mana of the spell.
+	#Range: 0.0 ~ 100.0
+	backfireDamagePerMana = 0.05
+	#Unstable: max teleport distance in blocks.
+	#Range: 0 ~ 64
+	unstableRange = 3
+	#Damage when an echo scroll backfires.
+	#Range: 0.0 ~ 1000.0
+	echoBackfireDamage = 3.0
+
+[manaforged]
+	#Mana paid instead of 1 durability.
+	#Range: 0 ~ 1000
+	manaPerDurability = 2
+	#Light level around the player per worn armour piece (max 15).
+	#Range: 0 ~ 15
+	lightPerPiece = 3
+	#Full armour set: a glowing aura around the player.
+	setAura = true
+	#Starsteel: colour of the runes and the full-set aura (RGB, e.g. 0x74ABFF = 7646207).
+	#Range: 0 ~ 16777215
+	starsteelColour = 7646207
+	#Armour piece with a staff core: power of the core's school, by core rarity (common ... cataclysmic; mythic uses the legendary entry).
+	corePower = [0.02, 0.025, 0.03, 0.035, 0.045, 0.06]
+	#Armour piece with a core: school resistance, as a part of its power bonus.
+	#Range: 0.0 ~ 10.0
+	coreResistShare = 0.5
+	#Four pieces with cores of one school: extra power of that school.
+	#Range: 0.0 ~ 10.0
+	coreSetPower = 0.05
+	#Four pieces with cores of one school: cooldown reduction.
+	#Range: 0.0 ~ 0.9
+	coreSetCooldown = 0.03
+	#Leggings: mana per second of sprint speed.
+	#Range: 0.0 ~ 1000.0
+	sprintMana = 1.0
+	#Boots: mana per double jump.
+	#Range: 0.0 ~ 1000.0
+	doubleJumpMana = 15.0
+	#Chestplate: part of the damage the mana shield takes.
+	#Range: 0.0 ~ 1.0
+	shieldAbsorb = 0.25
+	#Chestplate: mana per point of damage taken by the shield.
+	#Range: 0.0 ~ 100.0
+	shieldManaPerDamage = 2.0
+
+[infusion]
+	#Mana infusion at the Artificer's Table.
+	enabled = true
+	#Multiplier of all charge bonuses.
+	#Range: 0.0 ~ 10.0
+	bonusMultiplier = 1.0
+	#Staff charge capacity by crystal rarity.
+	staffCapacity = [200, 300, 450, 650, 1000, 1250, 1500]
+	#Charge capacity of a manasteel armour piece.
+	#Range: 0 ~ 1000000
+	armorCapacity = 400
+	#Charge capacity of a manasteel tool.
+	#Range: 0 ~ 1000000
+	toolCapacity = 300
+	#Part of each spell's cost taken from the staff's charge.
+	#Range: 0.0 ~ 10.0
+	staffDrain = 0.25
+	#Neutral staff: spell cost cut.
+	#Range: 0.0 ~ 0.9
+	neutralCostCut = 0.15
+	#Neutral staff: spell power.
+	#Range: 0.0 ~ 10.0
+	neutralPower = 0.05
+	#School staff: power of that school.
+	#Range: 0.0 ~ 10.0
+	aspectPower = 0.15
+	#School staff: spell cost cut.
+	#Range: 0.0 ~ 0.9
+	aspectCostCut = 0.05
+	#Charged chestplate: part of the damage the shield takes.
+	#Range: 0.0 ~ 1.0
+	chargedShieldAbsorb = 0.35
+	#Charged chestplate: mana per point of damage.
+	#Range: 0.0 ~ 100.0
+	chargedShieldManaPerDamage = 1.5
+	#Charged armour piece: max mana.
+	#Range: 0.0 ~ 10000.0
+	armorMaxMana = 15.0
+	#Charged tool: mana cost cut.
+	#Range: 0.0 ~ 0.9
+	toolCostCut = 0.3
+	#Charged tool: mining speed.
+	#Range: 0.0 ~ 10.0
+	toolSpeed = 0.15
+	#With Spell Atlas: extra bonus when the aspect is your main affinity school.
+	#Range: 0.0 ~ 10.0
+	atlasAffinityBonus = 0.25
+	#Used charge needed for resonance I to V.
+	resonanceXp = [1000, 2500, 5000, 10000, 20000]
+	#Per resonance level, staff: spell power.
+	#Range: 0.0 ~ 10.0
+	resonanceStaffPower = 0.02
+	#Per resonance level, staff: max mana.
+	#Range: 0.0 ~ 10000.0
+	resonanceStaffMana = 10.0
+	#Per resonance level, armour piece: armour.
+	#Range: 0.0 ~ 100.0
+	resonanceArmor = 0.2
+	#Per resonance level, armour piece: ability cost cut.
+	#Range: 0.0 ~ 0.18
+	resonanceAbilityCostCut = 0.05
+	#Per resonance level, tool: mana cost cut.
+	#Range: 0.0 ~ 0.18
+	resonanceToolCostCut = 0.05
+	#Resonance ritual I to V: manalite shards.
+	ritualShards = [4, 8, 0, 0, 0]
+	#Resonance ritual I to V: manalite blocks.
+	ritualBlocks = [0, 0, 1, 2, 4]
+	#Resonance ritual I to V: Arcane Dust.
+	ritualDust = [2, 4, 8, 16, 32]
+
+[cells]
+	#Mana from the shards: cell, reinforced, resonant.
+	shardMana = [100, 300, 900]
+	#Max mana with your own: cell, reinforced, resonant.
+	maxMana = [300, 800, 2000]
+	#Mana poured per click in the Mana Condenser.
+	#Range: 1 ~ 100000
+	pourStep = 50
+	#Cells in a Cell Pouch.
+	#Range: 1 ~ 64
+	pouchSize = 4
+	#Cells in a Reinforced Cell Pouch.
+	#Range: 1 ~ 64
+	reinforcedPouchSize = 9
+
+[pvp]
+	#Spell damage to players when cast with a modular staff.
+	#Range: 0.0 ~ 10.0
+	spellDamage = 1.0
+	#Siphon cost multiplier in PvP.
+	#Range: 0.0 ~ 10.0
+	siphonCost = 1.5
+	#Overcast risk multiplier in PvP.
+	#Range: 0.0 ~ 10.0
+	overcastRisk = 1.5
+	#Curse drawback multiplier in PvP.
+	#Range: 0.0 ~ 10.0
+	curse = 1.0
+	#Ticks after hitting a player that still count as PvP.
+	#Range: 0 ~ 72000
+	combatWindow = 200
+	#Max spell power counted in PvP (0 = no cap).
+	#Range: 0.0 ~ 100.0
+	duelCap = 2.0
+	#Spell Atlas "Equal power" duels: max spell power for both.
+	#Range: 0.1 ~ 100.0
+	equalPowerCap = 1.5
+
+[atlas]
+	#Extra spell damage when the staff core is your main affinity school.
+	#Range: 0.0 ~ 10.0
+	affinityMain = 0.08
+	#The same for your 2nd and 3rd affinity.
+	#Range: 0.0 ~ 10.0
+	affinityOther = 0.05
+	#Extra mastery casts for the spell imbued in the core.
+	#Range: 0 ~ 10
+	imbuedMastery = 1
+
+[contingency]
+	#Ticks between danger checks.
+	#Range: 1 ~ 200
+	checkTicks = 5
+	#Besieged: range in blocks to count enemies.
+	#Range: 1 ~ 64
+	besiegedRange = 6
+
+[seals]
+	#Multiplier of sealed chest chances.
+	#Range: 0.0 ~ 100.0
+	cacheChanceMultiplier = 1.0
+	#Lootr chests can be sealed too. false: only normal loot chests are sealed (needs sealedCache).
+	sealedCacheLootr = true
+	#A lone online player can solve harmonic seals.
+	harmonicSolo = true
+	#Harmonic seals: ticks the casts must fit in.
+	#Range: 1 ~ 72000
+	harmonicWindow = 100
+	#Players within this range share a solved seal's reward.
+	#Range: 0 ~ 512
+	shareRange = 48
+	#Runic bricks near a seal cannot be broken within this range.
+	#Range: 0 ~ 64
+	protectRange = 10
+
+[loot]
+	#How many Almanac items (Arcane Dust, manalite, manasteel, parts, scrolls, notes) loot chests get.
+	#1 = the default amount, 0.5 = half, 2 = double, 0 = none. Seal and vault rewards are not affected.
+	#Range: 0.0 ~ 10.0
+	chestLootMultiplier = 1.0
+	#The same for the dust, manalite and scrolls mobs drop when killed by a player.
+	#Range: 0.0 ~ 10.0
+	mobLootMultiplier = 1.0
+
+[compat]
+	#Write an Almanac chapter for FTB Quests when it is missing.
+	ftbQuestsAutoExport = true
+
+[titles]
+	#What each title needs (title=count).
+	goals = ["tinkerer=1", "salvager=25", "artificer=2", "sealbreaker=50", "vault_delver=10", "scroll_sage=50", "siphoner=100", "cursebearer=1", "cataclysm=1", "resonant=5", "archartificer=1", "forgemaster=50", "fateweaver=25", "ascendant=10", "overcaster=50", "guardian=10", "gambler=15", "polymath=9", "questmaster=20"]
+	#Bonus of each worn title (title=amount, 0.05 = +5%).
+	bonuses = ["tinkerer=0.05", "salvager=0.05", "artificer=0.03", "sealbreaker=0.05", "vault_delver=0.05", "scroll_sage=0.05", "siphoner=0.1", "cursebearer=0.05", "cataclysm=0.08", "resonant=0.08", "archartificer=0.1", "forgemaster=0.05", "fateweaver=0.04", "ascendant=0.04", "overcaster=0.08", "guardian=0.05", "gambler=0.03", "polymath=0.05", "questmaster=0.06"]
+
+[quests]
+	#How many times each quest must be done (quest=count).
+	goals = ["forge_part=1", "assemble_staff=1", "school_core=1", "salvage_staff=1", "practice_3=3", "materials_5=5", "adept_table=2", "reroll_5=5", "upgrade_3=3", "imbue_1=1", "infuse_1=1", "seals_3=3", "identify_3=3", "cores_3=3", "master_table=3", "overcast_20=20", "contingency_3=3", "vaults_2=2", "blind_5=5", "resonance_3=3", "materials_30=30", "archmage_table=4", "legendary_1=1", "sets_3=3", "cores_9=9", "materials_60=60", "resonance_5=5", "glyph_bound=1", "glyph_casts_5=5", "wards_3=3", "saddle_1=1", "saddle_hostile_3=3", "saddle_boss=1", "atlas_discover_30=30", "atlas_mastery_10=10", "atlas_reactions_8=8"]
+
+[perks]
+	#Without Spell Atlas: Arcane Dust per Arcane Point of a perk cost.
+	#Range: 0 ~ 1000
+	dustPerPoint = 3
+	#Arcane Points for each rank (perk=rank1,rank2,...).
+	costs = ["thrifty_salvager=3,6,10", "dust_sifter=3,6", "efficient_forge=4,8", "frugal_reroll=5", "master_forger=6,12", "overcast_discipline=4,6,9", "scroll_scholar=3,6", "seal_warden=3,6", "manaforged_efficiency=3,6"]
+	#Effect per rank (perk=amount, 0.2 = 20%).
+	values = ["thrifty_salvager=0.2", "dust_sifter=1", "efficient_forge=1", "frugal_reroll=1", "master_forger=0.08", "overcast_discipline=0.15", "scroll_scholar=0.25", "seal_warden=0.3", "manaforged_efficiency=0.2"]
+
+[trades]
+	#Multiplier of emerald prices.
+	#Range: 0.1 ~ 10.0
+	priceMultiplier = 1.0
+

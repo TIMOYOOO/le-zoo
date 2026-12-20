@@ -69,14 +69,14 @@
 	[tools_and_abilities.bulwark_of_the_flame]
 		#Bulwark Of The Flame Cooldown
 		#Range: 0 ~ 1000
-		bulwark_of_the_flame_cooldown = 80
+		bulwark_of_the_flame_cooldown = 40
 
 	[tools_and_abilities.gauntlet_of_guard]
 
 		[tools_and_abilities.gauntlet_of_guard.tool_config]
 			#Tool attack damage
 			#Range: 0.0 ~ 1000000.0
-			attack_damage = 11.0
+			attack_damage = 12.0
 			#Tool attack speed
 			#Range: 0.0 ~ 1000000.0
 			attack_speed = 1.6
@@ -89,7 +89,7 @@
 		[tools_and_abilities.gauntlet_of_bulwark.tool_config]
 			#Tool attack damage
 			#Range: 0.0 ~ 1000000.0
-			attack_damage = 11.0
+			attack_damage = 12.0
 			#Tool attack speed
 			#Range: 0.0 ~ 1000000.0
 			attack_speed = 1.6
@@ -102,7 +102,7 @@
 		[tools_and_abilities.gauntlet_of_maelstrom.tool_config]
 			#Tool attack damage
 			#Range: 0.0 ~ 1000000.0
-			attack_damage = 11.0
+			attack_damage = 12.0
 			#Tool attack speed
 			#Range: 0.0 ~ 1000000.0
 			attack_speed = 1.6
@@ -115,7 +115,7 @@
 		[tools_and_abilities.infernal_forge.tool_config]
 			#Tool attack damage
 			#Range: 0.0 ~ 1000000.0
-			attack_damage = 13.0
+			attack_damage = 20.0
 			#Tool attack speed
 			#Range: 0.0 ~ 1000000.0
 			attack_speed = 1.0
@@ -131,7 +131,7 @@
 		[tools_and_abilities.void_forge.tool_config]
 			#Tool attack damage
 			#Range: 0.0 ~ 1000000.0
-			attack_damage = 13.0
+			attack_damage = 15.0
 			#Tool attack speed
 			#Range: 0.0 ~ 1000000.0
 			attack_speed = 1.0
@@ -147,7 +147,7 @@
 		[tools_and_abilities.brontes.tool_config]
 			#Tool attack damage
 			#Range: 0.0 ~ 1000000.0
-			attack_damage = 13.0
+			attack_damage = 15.0
 			#Tool attack speed
 			#Range: 0.0 ~ 1000000.0
 			attack_speed = 1.0
@@ -158,7 +158,7 @@
 		missile_cooldown = 40
 		#Missile Damage
 		#Range: 0.0 ~ 100000.0
-		missile_damage = 16.0
+		missile_damage = 30.0
 		#Howitzer Cooldown
 		#Range: 0 ~ 1000
 		howitzer_cooldown = 100
@@ -195,7 +195,7 @@
 		[tools_and_abilities.soul_render.tool_config]
 			#Tool attack damage
 			#Range: 0.0 ~ 1000000.0
-			attack_damage = 15.0
+			attack_damage = 18.0
 			#Tool attack speed
 			#Range: 0.0 ~ 1000000.0
 			attack_speed = 1.05
@@ -208,7 +208,7 @@
 		[tools_and_abilities.immolator.tool_config]
 			#Tool attack damage
 			#Range: 0.0 ~ 1000000.0
-			attack_damage = 8.5
+			attack_damage = 12.0
 			#Tool attack speed
 			#Range: 0.0 ~ 1000000.0
 			attack_speed = 1.6
@@ -218,7 +218,7 @@
 		[tools_and_abilities.tidal_claws.tool_config]
 			#Tool attack damage
 			#Range: 0.0 ~ 1000000.0
-			attack_damage = 8.0
+			attack_damage = 12.0
 			#Tool attack speed
 			#Range: 0.0 ~ 1000000.0
 			attack_speed = 1.6
@@ -234,7 +234,7 @@
 		[tools_and_abilities.ceraunus.tool_config]
 			#Tool attack damage
 			#Range: 0.0 ~ 1000000.0
-			attack_damage = 16.0
+			attack_damage = 22.5
 			#Tool attack speed
 			#Range: 0.0 ~ 1000000.0
 			attack_speed = 0.7
@@ -253,7 +253,7 @@
 		[tools_and_abilities.astrape.tool_config]
 			#Tool attack damage
 			#Range: 0.0 ~ 1000000.0
-			attack_damage = 10.5
+			attack_damage = 14.0
 			#Tool attack speed
 			#Range: 0.0 ~ 1000000.0
 			attack_speed = 1.4
@@ -273,7 +273,7 @@
 		[tools_and_abilities.annihilator.tool_config]
 			#Tool attack damage
 			#Range: 0.0 ~ 1000000.0
-			attack_damage = 8.5
+			attack_damage = 12.0
 			#Tool attack speed
 			#Range: 0.0 ~ 1000000.0
 			attack_speed = 1.6
@@ -301,7 +301,7 @@
 		[tools_and_abilities.ancient_spear.tool_config]
 			#Tool attack damage
 			#Range: 0.0 ~ 1000000.0
-			attack_damage = 9.5
+			attack_damage = 11.0
 			#Tool attack speed
 			#Range: 0.0 ~ 1000000.0
 			attack_speed = 1.4

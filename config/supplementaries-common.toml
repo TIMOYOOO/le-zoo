@@ -186,9 +186,9 @@
 
 		#This is a map of special blocks that can be cleaned with soap
 		[functional.soap.special_blocks]
+			"quark:dirty_glass_pane" = "minecraft:glass_pane"
 			"quark:dirty_glass" = "minecraft:glass"
 			"#alexscaves:cave_paintings" = "alexscaves:smooth_limestone"
-			"quark:dirty_glass_pane" = "minecraft:glass_pane"
 
 	[functional.cannon]
 		enabled = true
@@ -450,7 +450,7 @@
 			feather_falling_prevents_breaking = true
 
 	[tools.wrench]
-		enabled = true
+		enabled = false
 		#Allows wrenches to bypass a block interaction action prioritizing their own when on said hand
 		#Allowed Values: MAIN_HAND, OFF_HAND, BOTH, NONE
 		bypass_when_on = "MAIN_HAND"
@@ -479,7 +479,7 @@
 		explosion_radius = 2.0
 		#Do bombs break blocks like tnt?
 		#Allowed Values: ALL, WEAK, NONE
-		break_blocks = "WEAK"
+		break_blocks = "NONE"
 		#Put here any number other than 0 to have your bombs explode after a certain amount of ticks instead than on contact
 		#Range: 0 ~ 100000
 		bomb_fuse = 0
@@ -492,7 +492,7 @@
 			explosion_radius = 5.15
 			#Do bombs break blocks like tnt?
 			#Allowed Values: ALL, WEAK, NONE
-			break_blocks = "WEAK"
+			break_blocks = "NONE"
 
 	[tools.slingshot]
 		enabled = true
@@ -572,7 +572,7 @@
 
 	[tweaks.throwable_bricks]
 		#Throw bricks at your foes! Might break glass blocks
-		enabled = true
+		enabled = false
 
 	[tweaks.placeable_sticks]
 		#Allow placeable sticks

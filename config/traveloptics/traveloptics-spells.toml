@@ -5,24 +5,24 @@
 
 	[spells.annihilation]
 		#If Annihilation spell can cause blocks to break/create explosion || Default: true
-		cause_explosion = true
+		cause_explosion = false
 		#If Annihilation spell can cause fire || Automatically disabled if cause_explosion is disabled || Default: true
 		cause_fire = true
 
 	[spells.aerial_collapse]
 		#Should bosses take less percent-based damage from Aerial Collapse? || less than 1.0 will make them take less damage || Default 1.0
 		#Range: 0.1 ~ 1.0
-		bosses_take_less_damage = 1.0
+		bosses_take_less_damage = 0.3
 
 	[spells.death_laser]
 		#Should DeathLaser break blocks || Default: true
-		should_break_blocks = true
+		should_break_blocks = false
 		#Should DeathLaser spell deal magic damage (default boss behavior/Ignore armor/less integration with spell power & resist attributes) || Default: false
 		should_deal_magic_damage = false
 
 	[spells.abyssal_blast]
 		#Should Abyssal Blast break blocks || Default: true
-		should_break_blocks = true
+		should_break_blocks = false
 		#Should Abyssal Blast spell deal magic damage (default boss behavior/Ignore armor/less integration with spell power & resist attributes) || Default: false
 		should_deal_magic_damage = false
 
@@ -76,7 +76,7 @@
 	[staff_spellbooks.stormEmpressStaff]
 		#Damage Multiplier || Default 1.0
 		#Range: 0.0 ~ 10.0
-		damage_multiplier = 1.0
+		damage_multiplier = 2.11
 		#Attack Speed Multiplier || Default 1.0
 		#Range: 0.0 ~ 10.0
 		attack_speed_multiplier = 1.0
@@ -96,10 +96,10 @@
 		max_mana_multiplier = 1.0
 		#Ender Spell Power Multiplier || MULTIPLY_BASE || Default 1.0
 		#Range: 0.0 ~ 10.0
-		ender_spell_power_multiplier = 1.0
+		ender_spell_power_multiplier = 2.0
 		#Eldritch Spell Power Multiplier || MULTIPLY_BASE || Default 1.0
 		#Range: 0.0 ~ 10.0
-		eldritch_spell_power_multiplier = 1.0
+		eldritch_spell_power_multiplier = 2.0
 
 	[staff_spellbooks.chronicles_of_the_firelord]
 		#Max Mana Multiplier || ADDITION || Default 1.0
@@ -107,7 +107,7 @@
 		max_mana_multiplier = 1.0
 		#Fire Spell Power Multiplier || MULTIPLY_BASE || Default 1.0
 		#Range: 0.0 ~ 10.0
-		fire_spell_power_multiplier = 1.0
+		fire_spell_power_multiplier = 2.0
 		#Cooldown Reduction Multiplier || MULTIPLY_BASE || Default 1.0
 		#Range: 0.0 ~ 10.0
 		cooldown_reduction_multiplier = 1.0
@@ -132,7 +132,7 @@
 		cooldown_reduction_multiplier = 1.0
 		#Ice Spell Power Multiplier || MULTIPLY_BASE || Default 1.0
 		#Range: 0.0 ~ 10.0
-		ice_spell_power_multiplier = 1.0
+		ice_spell_power_multiplier = 2.0
 
 	[staff_spellbooks.codec_of_crushing_depths]
 		#Max Mana Multiplier || ADDITION || Default 1.0
@@ -143,7 +143,7 @@
 		cooldown_reduction_multiplier = 1.0
 		#Aqua Spell Power Multiplier || MULTIPLY_BASE || Default 1.0
 		#Range: 0.0 ~ 10.0
-		aqua_spell_power_multiplier = 1.0
+		aqua_spell_power_multiplier = 2.0
 
 	[staff_spellbooks.guide_to_watery_whispers]
 		#Max Mana Multiplier || ADDITION || Default 1.0

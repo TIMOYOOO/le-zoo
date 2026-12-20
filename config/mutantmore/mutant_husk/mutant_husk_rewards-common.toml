@@ -8,7 +8,7 @@
 	"Shockwave Durability Consumption (default: 5)" = 5
 	"Durability (default: 500)" = 500
 	"Attack Speed (default: -3)" = -3.0
-	"Attack Damage (default: 8)" = 8.0
+	"Attack Damage (default: 8)" = 8.5
 
 ["SAND CANNON"]
 	"Durability (default: 75)" = 75

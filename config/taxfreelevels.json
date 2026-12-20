@@ -1,4 +1,4 @@
 {
-  "levelBase": 0,
-  "removeAnvilLimit": true
+  "levelBase": 1,
+  "removeAnvilLimit": false
 }

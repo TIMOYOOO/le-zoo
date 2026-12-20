@@ -1,7 +1,7 @@
 {
   "banPlayerAfterDeath": false,
   "bleeding": {
-    "bleedTime": 1200,
+    "bleedTime": 2147483647,
     "triggerForCreative": true,
     "bleedingMessage": true,
     "bleedingMessageTrackingOnly": true,
@@ -40,8 +40,26 @@
     "revivedEffects": [
       {
         "effect": "minecraft:slowness",
+        "amplifier": 0,
+        "duration": 400,
+        "hideParticles": true
+      },
+      {
+        "effect": "minecraft:weakness",
+        "amplifier": 0,
+        "duration": 600,
+        "hideParticles": true
+      },
+      {
+        "effect": "minecraft:blindness",
         "amplifier": 2,
-        "duration": 1,
+        "duration": 60,
+        "hideParticles": true
+      },
+      {
+        "effect": "minecraft:nausea",
+        "amplifier": 2,
+        "duration": 60,
         "hideParticles": true
       }
     ],

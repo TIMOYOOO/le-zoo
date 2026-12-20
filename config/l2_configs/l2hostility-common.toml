@@ -8,12 +8,12 @@ enableEquipmentDatapack = true
 [scaling]
 	#Health factor per level
 	#Range: 0.0 ~ 1000.0
-	healthFactor = 0.03
+	healthFactor = 0.01
 	#Use exponential health
 	exponentialHealth = false
 	#Damage factor per level
 	#Range: 0.0 ~ 1000.0
-	damageFactor = 0.02
+	damageFactor = 0.004
 	#Use exponential damage
 	exponentialDamage = false
 	#Experience drop factor per level
@@ -29,10 +29,10 @@ enableEquipmentDatapack = true
 	enchantmentFactor = 0.0
 	#Difficulty bonus per level visited
 	#Range: 0 ~ 1000
-	dimensionFactor = 10
+	dimensionFactor = 0
 	#Difficulty bonus per block from origin
 	#Range: 0.0 ~ 1000.0
-	distanceFactor = 0.003
+	distanceFactor = 0.01
 	#Chance for health/damage bonus and trait to apply
 	#Not applicable to mobs with minimum level.
 	#Range: 0.0 ~ 1.0
@@ -97,14 +97,14 @@ enableEquipmentDatapack = true
 	maxMobLevel = 3000
 	#Difficulty increment takes this many kills of same level mob
 	#Range: 1 ~ 100000
-	killsPerLevel = 30
+	killsPerLevel = 20
 	#Decay in player difficulty on death
 	#Range: 0.0 ~ 2.0
-	playerDeathDecay = 0.8
+	playerDeathDecay = 0.95
 	#Allow KeepInventory to keep difficulty as well
 	keepInventoryRuleKeepDifficulty = false
 	#On player death, clear dimension penalty
-	deathDecayDimension = true
+	deathDecayDimension = false
 	#On player death, reduce max trait spawned by 1
 	deathDecayTraitCap = true
 	#Mobs spawned within this range will use lowest player level in range instead of nearest player's level to determine mob level
@@ -160,7 +160,7 @@ enableEquipmentDatapack = true
 	ringOfCorrosionPenalty = 0.1
 	#Percentage of health to heal every second
 	#Range: 0.0 ~ 1.0
-	ringOfHealingRate = 0.05
+	ringOfHealingRate = 0.014
 	#Number of level to add when using Curse of Envy
 	#Range: 0 ~ 1000
 	envyExtraLevel = 50
@@ -187,10 +187,10 @@ enableEquipmentDatapack = true
 	wrathDamageBonus = 0.02
 	#Damage bonus per level when using Curse of Pride
 	#Range: 0.0 ~ 1.0
-	prideDamageBonus = 0.005
+	prideDamageBonus = 0.002
 	#Health boost per level in percentage when using Curse of Pride
 	#Range: 0.0 ~ 1.0
-	prideHealthBonus = 0.005
+	prideHealthBonus = 0.002
 	#Trait cost multiplier when using Curse of Pride
 	#Range: 0.01 ~ 1.0
 	prideTraitFactor = 0.5

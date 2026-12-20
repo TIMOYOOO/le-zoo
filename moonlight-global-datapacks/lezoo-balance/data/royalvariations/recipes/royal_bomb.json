@@ -1,0 +1,27 @@
+{
+  "conditions": [
+    {
+      "type": "forge:false"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ngn",
+    "g#g",
+    " g "
+  ],
+  "key": {
+    "n": {
+      "tag": "forge:nuggets/gold"
+    },
+    "g": {
+      "tag": "forge:ingots/gold"
+    },
+    "#": {
+      "item": "royalvariations:royal_gunpowder"
+    }
+  },
+  "result": {
+    "item": "royalvariations:royal_bomb"
+  }
+}

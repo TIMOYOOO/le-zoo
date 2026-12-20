@@ -1,0 +1,5 @@
+{
+  "irons_spellbooks:min_rarity": "legendary",
+  "irons_spellbooks:cooldown_in_seconds": 600,
+  "irons_spellbooks:power_multiplier": 0.1
+}

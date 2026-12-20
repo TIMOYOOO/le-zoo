@@ -11,6 +11,23 @@
   "hudCompassY": -20,
   "lootChance": 0.025,
   "mobEntityUseImmersiveArmorChance": 0.5,
-  "overwriteValues": {},
+  "overwriteValues": {
+    "warrior:helmetProtection": 3.0,
+    "warrior:chestplateProtection": 8.0,
+    "warrior:leggingsProtection": 6.0,
+    "warrior:bootsProtection": 2.0,
+    "heavy:helmetProtection": 4.0,
+    "heavy:chestplateProtection": 7.0,
+    "heavy:leggingsProtection": 6.0,
+    "heavy:bootsProtection": 4.0,
+    "slime:helmetProtection": 2.0,
+    "slime:chestplateProtection": 7.0,
+    "slime:leggingsProtection": 6.0,
+    "slime:bootsProtection": 4.0,
+    "steampunk:helmetProtection": 2.0,
+    "steampunk:chestplateProtection": 6.0,
+    "steampunk:leggingsProtection": 7.0,
+    "steampunk:bootsProtection": 4.0
+  },
   "version": 1
 }

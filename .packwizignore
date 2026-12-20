@@ -4,6 +4,8 @@
 !config/**
 !defaultconfigs/
 !defaultconfigs/**
+!moonlight-global-datapacks/
+!moonlight-global-datapacks/**
 !kubejs/
 !kubejs/**
 kubejs/probe/

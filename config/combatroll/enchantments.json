@@ -8,7 +8,7 @@
   },
   "acrobat": {
     "enabled": true,
-    "max_level": 10,
+    "max_level": 3,
     "min_cost": 15,
     "step_cost": 14,
     "bonus_per_level": 0.1

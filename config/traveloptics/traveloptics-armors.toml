@@ -9,16 +9,16 @@
 	[armors.abyssal_hide]
 		#Armor value of Abyssal Hide armor helmet || Default 5
 		#Range: > 1
-		helmet_armor_value = 5
+		helmet_armor_value = 6
 		#Armor value of Abyssal Hide armor chestplate || Default 8
 		#Range: > 1
-		chestplate_armor_value = 8
+		chestplate_armor_value = 9
 		#Armor value of Abyssal Hide armor leggings || Default 8
 		#Range: > 1
-		leggings_armor_value = 8
+		leggings_armor_value = 9
 		#Armor value of Abyssal Hide armor boots || Default 5
 		#Range: > 1
-		boots_armor_value = 5
+		boots_armor_value = 6
 		#Toughness || Default 4.0
 		#Range: 0.0 ~ 20.0
 		armor_toughness = 4.0
@@ -43,16 +43,16 @@
 	[armors.tectonic_crest]
 		#Armor value of Tectonic Crest armor helmet || Default 5
 		#Range: > 1
-		helmet_armor_value = 5
+		helmet_armor_value = 6
 		#Armor value of Tectonic Crest armor chestplate || Default 8
 		#Range: > 1
-		chestplate_armor_value = 8
+		chestplate_armor_value = 9
 		#Armor value of Tectonic Crest armor leggings || Default 8
 		#Range: > 1
-		leggings_armor_value = 8
+		leggings_armor_value = 9
 		#Armor value of Tectonic Crest armor boots || Default 5
 		#Range: > 1
-		boots_armor_value = 5
+		boots_armor_value = 6
 		#Toughness || Default 4.0
 		#Range: 0.0 ~ 20.0
 		armor_toughness = 4.0
@@ -60,16 +60,16 @@
 	[armors.cursed_wraithguard]
 		#Armor value of Cursed Wraithguard armor helmet || Default 5
 		#Range: > 1
-		helmet_armor_value = 5
+		helmet_armor_value = 6
 		#Armor value of Cursed Wraithguard armor chestplate || Default 8
 		#Range: > 1
-		chestplate_armor_value = 8
+		chestplate_armor_value = 9
 		#Armor value of Cursed Wraithguard armor leggings || Default 8
 		#Range: > 1
-		leggings_armor_value = 8
+		leggings_armor_value = 9
 		#Armor value of Cursed Wraithguard armor boots || Default 5
 		#Range: > 1
-		boots_armor_value = 5
+		boots_armor_value = 6
 		#Toughness || Default 4.0
 		#Range: 0.0 ~ 20.0
 		armor_toughness = 4.0
@@ -128,16 +128,16 @@
 	[armors.riptideSovereign]
 		#Armor value of helmet || Default 5
 		#Range: > 1
-		helmet_armor_value = 5
+		helmet_armor_value = 6
 		#Armor value of chestplate || Default 8
 		#Range: > 1
-		chestplate_armor_value = 8
+		chestplate_armor_value = 9
 		#Armor value of leggings || Default 8
 		#Range: > 1
-		leggings_armor_value = 8
+		leggings_armor_value = 9
 		#Armor value of boots || Default 5
 		#Range: > 1
-		boots_armor_value = 5
+		boots_armor_value = 6
 		#Toughness || Default 4.0
 		#Range: 0.0 ~ 20.0
 		armor_toughness = 4.0

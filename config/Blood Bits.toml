@@ -7,7 +7,7 @@
 	"Particle Threshold" = 200.0
 	#Particles that spawn when a entity is hit while wearing armor.
 	"Sparkle Particles" = true
-	"Sparkle Amount" = 15.0
+	"Sparkle Amount" = 20.0
 
 [sound_effects]
 	"Hit Sound Effects" = true
@@ -22,7 +22,7 @@
 
 [screen_effects]
 	#Bloody screen effect when a mob is attacked
-	"Bloody Screen" = true
+	"Bloody Screen" = false
 	"Bloody Screen Mid Range" = 8.0
 	"Bloody Screen Close Range" = 3.0
 	#Control how fast blood dissapears from the screen (Default is -1% opacity per tick)
@@ -32,7 +32,7 @@
 	#Low health sound effect.
 	"Low Health Sound Effects" = true
 	#Low health screen pulse effect.
-	"Low Health Screen Overlay" = true
+	"Low Health Screen Overlay" = false
 
 [entity_list]
 	#List of entities that should not spawn any blood. Use the registry name (minecraft:skeleton)

@@ -1,0 +1,340 @@
+mod;id;nom;cat;solo;trio;zone;ecart;ttk;notes;statut;verdict_revu;palier_reel;explication_revue;correctif_revu;source_revue;certitude_revue
+minecraft;zombie;Zombie;monstre;0;0;0;0;3;;;;;;;;
+minecraft;husk;Husk;monstre;0;0;0;0;3;;;;;;;;
+minecraft;drowned;Drowned;monstre;0;0;1;-1;4;;;;;;;;
+minecraft;skeleton;Squelette;monstre;0;0;0;0;2;;;;;;;;
+minecraft;stray;Stray;monstre;0;0;1;-1;3;;;;;;;;
+minecraft;creeper;Creeper;monstre;0;0;0;0;2;;;;;;;;
+minecraft;spider;Araignée;monstre;0;0;0;0;2;;;;;;;;
+minecraft;cave_spider;Araignée venimeuse;monstre;0;0;1;-1;2;;;;;;;;
+minecraft;witch;Sorcière;monstre;0;0;1;-1;4;;;;;;;;
+minecraft;slime;Slime (grand);monstre;0;0;0;0;2;;;;;;;;
+minecraft;silverfish;Poisson d'argent;monstre;0;0;1;-1;1;;;;;;;;
+minecraft;phantom;Phantom;monstre;0;0;1;-1;3;;;;;;;;
+minecraft;pillager;Pillard;monstre;0;0;1;-1;4;;;;;;;;
+minecraft;vindicator;Vindicateur;monstre;0;0;1;-1;4;;;;;;;;
+minecraft;evoker;Évocateur;élite;2;1;2;0;4;;;;;;;;
+minecraft;vex;Vex;monstre;0;0;2;-2;5;;;;;;;;
+minecraft;ravager;Ravageur;élite;3;1;2;1;14;;;;;;;;
+minecraft;blaze;Blaze;monstre;0;0;2;-2;8;;;;;;;;
+minecraft;ghast;Ghast;monstre;0;0;2;-2;4;;;;;;;;
+minecraft;magma_cube;Cube de magma (grand);monstre;1;0;2;-1;9;;;;;;;;
+minecraft;wither_skeleton;Wither squelette;monstre;1;0;2;-1;5;;;;;;;;
+minecraft;piglin;Piglin;monstre;0;0;2;-2;7;;;;;;;;
+minecraft;piglin_brute;Piglin barbare;élite;3;1;2;1;10;;;;;;;;
+minecraft;hoglin;Hoglin;monstre;1;0;2;-1;10;;;;;;;;
+minecraft;zoglin;Zoglin;monstre;0;0;1;-1;6;;;;;;;;
+minecraft;guardian;Gardien;monstre;0;0;2;-2;12;;;;;;;;
+minecraft;elder_guardian;Gardien ancien;mini-boss;1;0;2;-1;22;;;;;;;;
+minecraft;shulker;Shulker;monstre;2;0;3;-1;41;;;;;;;;
+minecraft;endermite;Endermite;monstre;0;0;1;-1;1;;;;;;;;
+minecraft;warden;Warden;boss;6;4;2;4;51;;;confirmé;T5+;Le Deep Dark donne +50 niveaux L2H et compte 1,5 fois le niveau du joueur, et le Warden a +20 : un joueur T2 y croise un Warden niveau 169 avec 3 035 PV qui frappe à 131. Il reçoit 60 dégâts par coup alors qu'il a 34 PV : mort en un coup, même en T5 il faut 2 coups. Il reste évitable (discrétion) comme en vanilla.;Décision de Tim. Si on le veut combattable en T3–T4 : moonlight-global-datapacks/lezoo-balance/data/l2hostility/l2hostility_config/difficulty/overworld.json (copie) biome minecraft:deep_dark base 50 → 10, scale 0,5 → 0,2, et bosses.json warden base 20 → 0 : 1 865 PV, 34 reçus par coup en T2 (survit 1 coup), palier T4–T5 au lieu de T5+ [calc].;"l2hcfg difficulty/overworld.json deep_dark 50/0,5 ; entity/bosses.json warden base 20 ; MobDifficultyCollector";[lu]+[calc]
+minecraft;wither;Wither (Wither Reincarnated);invocation;6;5;4;2;102;;;confirmé;T5+;Invoqué par le joueur (3 crânes du Nether, faisable dès T2–T3). L2H lui donne +50 niveaux : en T4 il a 4 974 PV et son crâne (16) fait 34 reçus à un T4 de 70 PV, le crâne bleu (22) 53 et la charge (30) 79 : un T4 meurt en un coup de charge, alors qu'il faut 225 s pour le tuer.;Décision de Tim. Option : moonlight-global-datapacks/lezoo-balance/data/l2hostility/l2hostility_config/entity/bosses.json (copie) wither base 50 → 0 et healthScale 0,5 : 2 337 PV, combat 106 s en T4, palier T5 au lieu de T5+ [calc].;"config/witherreincarnated/common.toml Health 600, skull 16/22, charge 30 ; entity/bosses.json wither base 50";[lu]+[calc]
+minecraft;ender_dragon;Ender Dragon;boss;4;2;3;1;62;;;;;;;;
+minecraft;illusioner;Illusionniste;monstre;0;0;2;-2;11;;;;;;;;
+royalvariations;royal_zombie;Zombie royal;élite;1;0;1;0;13;;;;;;;;
+royalvariations;royal_skeleton;Squelette royal;élite;0;0;1;-1;16;;;;;;;;
+royalvariations;royal_creeper;Creeper royal;élite;0;0;1;-1;11;;;;;;;;
+cataclysm;ignis;Ignis;boss de structure;6;6;4;2;885;;;confirmé;T5+;Ignis (Burning Arena, Nether) a un niveau L2H d'au moins 200 (base 50 + minimum 200) : 292 pour un joueur T4, soit 3874 PV. Le mod limite les dégâts reçus à 14 par seconde AVANT l'armure, puis son armure (+12 du trait Tank) en retire encore les deux tiers : il faut 885 s même avec l'équipement T5, l'équipement ne change rien. Il invoque aussi 2 blazes (trait master).;Décision de Tim (un boss est un boss). Si on veut qu'il soit tuable en solo : moonlight-global-datapacks/lezoo-balance/data/cataclysm/l2hostility_config/entity/ignis.json (copie du fichier du jar) trait l2hostility:tank retiré + ajouté à blacklist, et config/cataclysm-common.toml dps_cap 14 → 28 : combat 173 s au lieu de 885 s [calc].;"config/cataclysm-common.toml damage_cap/dps_cap 20/14 ; IABoss_monster.m_6469_ (plafond avant armure) ; jar l2hostility_config/entity ignis.json min 200 base 50 tank 3";[lu]+[calc]
+cataclysm;netherite_monstrosity;Monstruosité de netherite;boss de structure;6;6;4;2;878;;;confirmé;T5+;La Monstruosité (Soul Black Smith, Nether) a un niveau L2H d'au moins 200 (base 50 + minimum 200) : 292 pour un joueur T4, soit 5165 PV. Le mod limite les dégâts reçus à 20 par seconde AVANT l'armure, puis son armure (+12 du trait Tank) en retire encore les deux tiers : il faut 878 s même avec l'équipement T5, l'équipement ne change rien. Ses coups (25 + 8 % PV max) font 60 reçus à un T4 de 70 PV.;Décision de Tim (un boss est un boss). Si on veut qu'il soit tuable en solo : moonlight-global-datapacks/lezoo-balance/data/cataclysm/l2hostility_config/entity/netherite_monstrosity.json (copie du fichier du jar) trait l2hostility:tank retiré + ajouté à blacklist, et config/cataclysm-common.toml dps_cap 20 → 40 : combat 230 s au lieu de 878 s [calc].;"config/cataclysm-common.toml damage_cap/dps_cap 25/20 ; IABoss_monster.m_6469_ (plafond avant armure) ; jar l2hostility_config/entity netherite_monstrosity.json min 200 base 50 tank 3";[lu]+[calc]
+cataclysm;ender_guardian;Gardien de l'Ender;boss de structure;6;6;4;2;1109;;;confirmé;T5+;Le Gardien de l'Ender (Ruined Citadel, End) a un niveau L2H d'au moins 200 (base 50 + minimum 200) : 363 pour un joueur T4, soit 3434 PV. Le mod limite les dégâts reçus à 13 par seconde AVANT l'armure, puis son armure (+12 du trait Tank) en retire encore les deux tiers : il faut 1109 s même avec l'équipement T5, l'équipement ne change rien. L'End ajoute +40 et compte 1,5 fois le niveau du joueur.;Décision de Tim (un boss est un boss). Si on veut qu'il soit tuable en solo : moonlight-global-datapacks/lezoo-balance/data/cataclysm/l2hostility_config/entity/ender_guardian.json (copie du fichier du jar) trait l2hostility:tank retiré + ajouté à blacklist, et config/cataclysm-common.toml dps_cap 13 → 26 : combat 248 s au lieu de 1109 s [calc].;"config/cataclysm-common.toml damage_cap/dps_cap 22/13 ; IABoss_monster.m_6469_ (plafond avant armure) ; jar l2hostility_config/entity ender_guardian.json min 200 base 50 tank 3";[lu]+[calc]
+cataclysm;the_harbinger;Harbinger;boss de structure;6;6;4;2;1369;;;;;;;;
+cataclysm;the_leviathan;Leviathan;boss de structure;6;5;4;2;714;;;confirmé;T5+;Le Leviathan (Sunken City, océan) a un niveau L2H d'au moins 200 (base 50 + minimum 200) : 282 pour un joueur T4, soit 3347 PV. Le mod limite les dégâts reçus à 15 par seconde AVANT l'armure, puis son armure (+12 du trait Tank) en retire encore les deux tiers : il faut 714 s même avec l'équipement T5, l'équipement ne change rien. Immunisé hors de l'eau : combat sous l'eau obligatoire.;Décision de Tim (un boss est un boss). Si on veut qu'il soit tuable en solo : moonlight-global-datapacks/lezoo-balance/data/cataclysm/l2hostility_config/entity/the_leviathan.json (copie du fichier du jar) trait l2hostility:tank retiré + ajouté à blacklist, et config/cataclysm-common.toml dps_cap 15 → 30 : combat 139 s au lieu de 714 s [calc].;"config/cataclysm-common.toml damage_cap/dps_cap 20/15 ; IABoss_monster.m_6469_ (plafond avant armure) ; jar l2hostility_config/entity the_leviathan.json min 200 base 50 tank 3";[lu]+[calc]
+cataclysm;ancient_remnant;Ancient Remnant;boss de structure;6;6;4;2;812;;;confirmé;T5+;L'Ancient Remnant (Cursed Pyramid, désert) a un niveau L2H d'au moins 200 (base 50 + minimum 200) : 243 pour un joueur T4, soit 3344 PV. Le mod limite les dégâts reçus à 14 par seconde AVANT l'armure, puis son armure (+12 du trait Tank) en retire encore les deux tiers : il faut 812 s même avec l'équipement T5, l'équipement ne change rien.;Décision de Tim (un boss est un boss). Si on veut qu'il soit tuable en solo : moonlight-global-datapacks/lezoo-balance/data/cataclysm/l2hostility_config/entity/ancient_remnant.json (copie du fichier du jar) trait l2hostility:tank retiré + ajouté à blacklist, et config/cataclysm-common.toml dps_cap 14 → 28 : combat 164 s au lieu de 812 s [calc].;"config/cataclysm-common.toml damage_cap/dps_cap 21/14 ; IABoss_monster.m_6469_ (plafond avant armure) ; jar l2hostility_config/entity ancient_remnant.json min 200 base 50 tank 3";[lu]+[calc]
+cataclysm;maledictus;Maledictus;boss de structure;6;6;4;2;768;;;confirmé;T5+;"Maledictus (Frosted Prison, neige) a un niveau L2H d'au moins 200 (base 50 + minimum 200) : 292 pour un joueur T4, soit 3615 PV. Le mod limite les dégâts reçus à 13 par seconde AVANT l'armure, puis son armure (+12 du trait Tank) en retire encore les deux tiers : il faut 890 s même avec l'équipement T5, l'équipement ne change rien. Le modèle lui donne la zone « froid » +20 ; en plaine enneigée (+0) il reste à 768 s.";Décision de Tim (un boss est un boss). Si on veut qu'il soit tuable en solo : moonlight-global-datapacks/lezoo-balance/data/cataclysm/l2hostility_config/entity/maledictus.json (copie du fichier du jar) trait l2hostility:tank retiré + ajouté à blacklist, et config/cataclysm-common.toml dps_cap 13 → 26 : combat 174 s au lieu de 890 s [calc].;"config/cataclysm-common.toml damage_cap/dps_cap 20/13 ; IABoss_monster.m_6469_ (plafond avant armure) ; jar l2hostility_config/entity maledictus.json min 200 base 50 tank 3";[lu]+[calc]
+cataclysm;scylla;Scylla;boss de structure;6;6;4;2;854;;;confirmé;T5+;Scylla (Acropolis, océan) a un niveau L2H d'au moins 200 (base 50 + minimum 200) : 282 pour un joueur T4, soit 3264 PV. Le mod limite les dégâts reçus à 13 par seconde AVANT l'armure, puis son armure (+12 du trait Tank) en retire encore les deux tiers : il faut 854 s même avec l'équipement T5, l'équipement ne change rien.;Décision de Tim (un boss est un boss). Si on veut qu'il soit tuable en solo : moonlight-global-datapacks/lezoo-balance/data/cataclysm/l2hostility_config/entity/scylla.json (copie du fichier du jar) trait l2hostility:tank retiré + ajouté à blacklist, et config/cataclysm-common.toml dps_cap 13 → 26 : combat 173 s au lieu de 854 s [calc].;"config/cataclysm-common.toml plafonds 21/13 repris du modèle, non relus ; IABoss_monster.m_6469_ (plafond avant armure) ; jar l2hostility_config/entity scylla.json min 200 base 50 tank 3";[sup]+[calc]
+cataclysm;clawdian;Clawdian;mini-boss;6;6;3;3;238;;;confirmé;T5+;Mini-boss Cataclysm (minimum L2H 100, base 30) : 1 300 PV en T3, et ses dégâts reçus sont plafonnés à 12 par seconde avant l'armure. Il faut 238 s pour le tuer quel que soit l'équipement, deux fois la limite d'un monstre (120 s).;config/cataclysm-common.toml [mobs.clawdian] dps_cap 12 → 24 : 122 s [calc]. Nerf du temps de combat, pas des dégâts.;"config/cataclysm-common.toml clawdian 21/12 ; jar entity/clawdian.json min 100 base 30";[lu]+[calc]
+cataclysm;amethyst_crab;Crabe d'améthyste;mini-boss;3;2;2;1;60;;;exagéré;T3;Rare (poids 1) et dans les nids d'améthyste. Son minimum L2H 100 le met à 699 PV en T2 : il faut 79 s pour le tuer contre 9 s pour qu'il nous tue, donc l'équipement T3 suffit, pas T4.;moonlight-global-datapacks/lezoo-balance/data/cataclysm/l2hostility_config/entity/amethyst_crab.json (copie) healthScale 0,8 → 0,4 et attackScale 0,8 → 0,5 : palier T2 [calc].;"config/cataclysm-common.toml amethyst_crab_spawn_weight 1 ; jar entity/amethyst_crab.json min 100 base 30";[lu]+[calc]
+cataclysm;aptrgangr;Aptrgangr;mini-boss;5;3;3;2;21;;;;;;;;
+cataclysm;kobolediator;Kobolediator;mini-boss;4;2;3;1;59;;;;;;;;
+cataclysm;wadjet;Wadjet;mini-boss;3;2;3;0;49;;;;;;;;
+cataclysm;ender_golem;Golem de l'Ender;mini-boss;4;3;3;1;79;;;;;;;;
+cataclysm;the_prowler;Prowler;mini-boss;4;2;3;1;54;;;;;;;;
+cataclysm;coralssus;Coralssus;mini-boss;2;1;2;0;51;;;;;;;;
+cataclysm;coral_golem;Golem de corail;monstre;3;2;2;1;26;;;exagéré;T3;Océans chauds, rare (poids 1). En T2 il a 410 PV et frappe à 8 reçus : il faut l'équipement T3, pas T4.;nouveau fichier moonlight-global-datapacks/lezoo-balance/data/cataclysm/l2hostility_config/entity/coral_golem.json : healthScale 0.5, attackScale 0.6 (aujourd'hui 1 / 1) : palier T2 [calc].;config/cataclysm-common.toml coral_golem_spawn_weight 1;[lu]+[calc]
+cataclysm;ignited_revenant;Revenant embrasé;élite;4;2;3;1;36;;;;;;;;
+cataclysm;ignited_berserker;Berserker embrasé;élite;4;2;3;1;23;;;;;;;;
+cataclysm;hippocamtus;Hippocamtus;élite;5;3;3;2;16;;;;;;;;
+cataclysm;cindaria;Cindaria;élite;3;1;3;0;16;;;;;;;;
+cataclysm;deepling;Deepling;monstre;0;0;1;-1;5;;;;;;;;
+cataclysm;deepling_brute;Deepling brute;élite;2;0;2;0;23;;;;;;;;
+cataclysm;deepling_angler;Deepling pêcheur;monstre;0;0;1;-1;5;;;;;;;;
+cataclysm;deepling_priest;Deepling prêtre;élite;1;0;2;-1;10;;;;;;;;
+cataclysm;deepling_warlock;Deepling sorcier;élite;1;0;2;-1;10;;;;;;;;
+cataclysm;draugr;Draugr;monstre;0;0;1;-1;7;;;;;;;;
+cataclysm;elite_draugr;Draugr d'élite;élite;1;0;2;-1;10;;;;;;;;
+cataclysm;royal_draugr;Draugr royal;élite;1;0;2;-1;11;;;;;;;;
+cataclysm;koboleton;Koboleton;monstre;0;0;1;-1;4;;;;;;;;
+cataclysm;the_watcher;Watcher;monstre;0;0;2;-2;13;;;;;;;;
+cataclysm;endermaptera;Endermaptera;monstre;2;0;3;-1;12;;;;;;;;
+mowziesmobs;ferrous_wroughtnaut;Ferrous Wroughtnaut;boss de structure;4;3;1;3;17;;;confirmé;T4;Il dort dans une salle souterraine (une tous les ~240 blocs) et se réveille si on approche à 4,5 blocs. Son minimum L2H 100 triple ses dégâts : 90 bruts, 50 reçus par un joueur en diamant (20 PV) : mort en un coup dès le début de partie. On ne peut le toucher que de dos après un coup raté.;moonlight-global-datapacks/lezoo-balance/data/mowziesmobs/l2hostility_config/entity/ferrous_wroughtnaut.json (copie) difficulty min 100 → 0 et base 30 → 0 : 62 PV, 16 reçus, palier T1 [calc]. Nerf.;"mowziesmobs-common.toml generation 15/5 ; EntityWroughtnaut.java:154 (30 dégâts, 40 PV), :233-240 (réveil ≤4,5 b), :171-190 (vulnérable de dos) ; jar entity/ferrous_wroughtnaut.json";[lu]+[calc]
+mowziesmobs;frostmaw;Frostmaw;boss de structure;3;1;2;1;43;;;exagéré;T3;"Il vit en biome enneigé hors forêts et taïgas, surtout en plaine enneigée (+0 niveau), pas seulement sur les pics (+20) comme le croit le modèle. Avec son minimum L2H 100 : 1 030 PV en T2, 8 reçus par coup ; l'équipement T3 suffit.";moonlight-global-datapacks/lezoo-balance/data/mowziesmobs/l2hostility_config/entity/frostmaw.json (copie) min 100 → 0, base 30 → 0 : palier T2 [calc].;"mowziesmobs-common.toml [mobs.frostmaw] biome_tags forge:is_snowy !forest !taiga ; jar entity/frostmaw.json";[lu]+[calc]
+mowziesmobs;umvuthi;Umvuthi;boss de structure;2;1;2;0;98;;;;;;;;
+mowziesmobs;sculptor;Sculptor;boss de structure;3;1;3;0;36;;;;;;;;
+mowziesmobs;naga;Naga;monstre;0;0;2;-2;12;;;;;;;;
+mowziesmobs;foliaath;Foliaath;monstre;0;0;1;-1;2;;;;;;;;
+mowziesmobs;umvuthana_raptor;Umvuthana raptor;élite;0;0;2;-2;3;;;;;;;;
+mowziesmobs;umvuthana;Umvuthana;monstre;0;0;2;-2;3;;;;;;;;
+mowziesmobs;bluff;Bluff;monstre;3;1;2;1;6;;;;;;;;
+iceandfire;fire_dragon;Dragon de feu;boss;6;5;4;2;∞;;;confirmé;T5+;L2H donne aux dragons le trait Régénération rang 3 : ils regagnent 3 % de leurs PV par seconde, soit 124 PV/s sur 4 145 PV en T4, plus que les dégâts d'un T5 (59,5/s) : intuables sans un effet Malédiction qui bloque le soin. Le modèle surestimait leur souffle (il ne fait que stade × config = 8–10 de base, pas 17 × config), mais ça ne change pas le verdict.;Décision de Tim. Option : moonlight-global-datapacks/lezoo-balance/data/iceandfire/l2hostility_config/entity/fire_dragon.json (copie) trait l2hostility:regenerate retiré + ajouté à blacklist : 134 s en T4, 70 s en T5, palier T5 [calc].;"jar entity/fire_dragon.json regenerate free 2 min 3 ; RegenerateTrait (1 %×rang /20 t) ; iceandfire-common.toml Dragon Health 500, Attack 17, breath 2,0 ; IafDragonDestructionManager.java:90 (stade × config)";[lu]+[calc]
+iceandfire;ice_dragon;Dragon de glace;boss;6;5;4;2;∞;;;confirmé;T5+;L2H donne aux dragons le trait Régénération rang 3 : ils regagnent 3 % de leurs PV par seconde, soit 124 PV/s sur 4 145 PV en T4, plus que les dégâts d'un T5 (59,5/s) : intuables sans un effet Malédiction qui bloque le soin. Le modèle surestimait leur souffle (il ne fait que stade × config = 10–12,5 de base, pas 17 × config), mais ça ne change pas le verdict.;Décision de Tim. Option : moonlight-global-datapacks/lezoo-balance/data/iceandfire/l2hostility_config/entity/ice_dragon.json (copie) trait l2hostility:regenerate retiré + ajouté à blacklist : 134 s en T4, 70 s en T5, palier T5 [calc].;"jar entity/ice_dragon.json regenerate free 2 min 3 ; RegenerateTrait (1 %×rang /20 t) ; iceandfire-common.toml Dragon Health 500, Attack 17, breath 2,5 ; IafDragonDestructionManager.java:90 (stade × config)";[lu]+[calc]
+iceandfire;lightning_dragon;Dragon de foudre;boss;6;6;4;2;∞;;;confirmé;T5+;L2H donne aux dragons le trait Régénération rang 3 : ils regagnent 3 % de leurs PV par seconde, soit 124 PV/s sur 4 145 PV en T4, plus que les dégâts d'un T5 (59,5/s) : intuables sans un effet Malédiction qui bloque le soin. Le modèle surestimait leur souffle (il ne fait que stade × config = 14–17,5 de base, pas 17 × config), mais ça ne change pas le verdict.;Décision de Tim. Option : moonlight-global-datapacks/lezoo-balance/data/iceandfire/l2hostility_config/entity/lightning_dragon.json (copie) trait l2hostility:regenerate retiré + ajouté à blacklist : 134 s en T4, 70 s en T5, palier T5 [calc].;"jar entity/lightning_dragon.json regenerate free 2 min 3 ; RegenerateTrait (1 %×rang /20 t) ; iceandfire-common.toml Dragon Health 500, Attack 17, breath 3,5 ; IafDragonDestructionManager.java:90 (stade × config)";[lu]+[calc]
+iceandfire;cyclops;Cyclope;boss de structure;5;3;3;2;27;;;;;;;;
+iceandfire;gorgon;Gorgone;boss de structure;2;1;3;-1;30;;;;;;;;
+iceandfire;siren;Sirène;élite;1;0;2;-1;11;;;;;;;;
+iceandfire;hydra;Hydre;boss;2;1;3;-1;82;;;;;;;;
+iceandfire;troll;Troll;élite;2;0;2;0;17;;;;;;;;
+iceandfire;deathworm;Ver de la mort (géant);élite;1;0;2;-1;10;;;;;;;;
+iceandfire;cockatrice;Cockatrice;monstre;1;0;2;-1;10;;;;;;;;
+iceandfire;amphithere;Amphithère;monstre;1;0;2;-1;10;;;;;;;;
+iceandfire;sea_serpent;Serpent de mer;élite;3;1;3;0;18;;;;;;;;
+iceandfire;ghost;Fantôme;monstre;0;0;2;-2;11;;;;;;;;
+iceandfire;dread_knight;Dread knight;élite;1;0;3;-2;39;;;;;;;;
+iceandfire;dread_lich;Dread lich;élite;0;0;3;-3;32;;;;;;;;
+iceandfire;dread_scuttler;Dread scuttler;élite;3;1;3;0;18;;;;;;;;
+iceandfire;stymphalian_bird;Oiseau stymphalien;monstre;0;0;2;-2;8;;;;;;;;
+alexscaves;luxtructosaurus;Luxtructosaurus;boss;5;5;4;1;139;;;;;;;;
+alexscaves;hullbreaker;Hullbreaker;boss;5;4;4;1;45;;;;;;;;
+alexscaves;forsaken;Forsaken;boss;4;2;4;0;54;;;faux;T4;Le « boss trivial T1 » vient d'une erreur du modèle : il recalcule le Forsaken au niveau d'un joueur T1 (L2H suit le joueur). Au vrai niveau de sa zone (T4, niveau 188) il a 1 660 PV et 13 reçus par coup : 54 s de combat, juste ce qu'il faut pour un T4.;;"ForsakenEntity.java (gen2) ; f_v2.py need_fixed";[calc]
+alexscaves;gum_worm;Gum Worm;élite;4;3;3;1;49;;;;;;;;
+alexscaves;tremorsaurus;Tremorsaurus;élite;4;2;2;2;27;;;exagéré;T3–T4;Grottes primordiales (Alex's Caves) : en T2 il a 460 PV, frappe à 9 reçus, et il faut 47 s pour le tuer contre 4 s pour mourir. C'est l'équipement T3–T4, pas T5.;nouveau fichier moonlight-global-datapacks/lezoo-balance/data/alexscaves/l2hostility_config/entity/tremorsaurus.json : healthScale 0.5, attackScale 0.6 (aujourd'hui 1 / 1) : palier T3 [calc].;menace/merged.json 150 PV 14 dégâts 8 armure;[lu]+[calc]
+alexscaves;relicheirus;Relicheirus;élite;3;1;2;1;16;;;;;;;;
+alexscaves;deep_one_mage;Deep One mage;élite;2;0;3;-1;23;;;;;;;;
+alexscaves;deep_one_knight;Deep One chevalier;élite;1;0;2;-1;12;;;;;;;;
+alexscaves;deep_one;Deep One;monstre;0;0;2;-2;10;;;;;;;;
+alexscaves;nucleeper;Nucleeper;élite;0;0;3;-3;29;;;;;;;;
+alexscaves;brainiac;Brainiac;élite;1;0;2;-1;14;;;;;;;;
+alexscaves;licowitch;Licowitch;élite;1;0;3;-2;13;;;;;;;;
+alexscaves;watcher;Watcher (AC);élite;0;0;2;-2;10;;;;;;;;
+alexscaves;boundroid;Boundroid;monstre;1;0;2;-1;12;;;;;;;;
+alexscaves;magnetron;Magnetron;élite;0;0;2;-2;15;;;;;;;;
+alexscaves;vallumraptor;Vallumraptor;monstre;0;0;2;-2;9;;;;;;;;
+alexscaves;vesper;Vesper;monstre;0;0;2;-2;5;;;;;;;;
+alexscaves;underzealot;Underzealot;monstre;0;0;2;-2;6;;;;;;;;
+alexscaves;corrodent;Corrodent;monstre;0;0;2;-2;6;;;;;;;;
+alexscaves;caniac;Caniac;monstre;0;0;2;-2;12;;;;;;;;
+alexscaves;gummy_bear;Gummy bear;monstre;0;0;2;-2;12;;;;;;;;
+alexscaves;gumbeeper;Gumbeeper;monstre;0;0;2;-2;6;;;;;;;;
+alexsmobs;void_worm;Void Worm;invocation;5;3;4;1;34;;;;;;;;
+alexsmobs;warped_mosco;Warped Mosco;boss;4;2;3;1;41;;;;;;;;
+alexsmobs;bone_serpent;Serpent d'os;élite;1;0;2;-1;6;;;;;;;;
+alexsmobs;centipede_head;Mille-pattes des grottes;monstre;0;0;1;-1;9;;;;;;;;
+alexsmobs;crocodile;Crocodile;monstre;0;0;1;-1;9;;;;;;;;
+alexsmobs;tiger;Tigre;monstre;0;0;1;-1;8;;;;;;;;
+alexsmobs;farseer;Farseer;élite;2;1;3;-1;33;;;;;;;;
+alexsmobs;anaconda;Anaconda;monstre;0;0;1;-1;6;;;;;;;;
+alexsmobs;komodo_dragon;Komodo;monstre;0;0;1;-1;5;;;;;;;;
+alexsmobs;rattlesnake;Serpent à sonnette;monstre;0;0;0;0;1;;;;;;;;
+alexsmobs;crimson_mosquito;Moustique carmin;monstre;0;0;2;-2;4;;;;;;;;
+alexsmobs;soul_vulture;Vautour des âmes;monstre;0;0;2;-2;5;;;;;;;;
+alexsmobs;dropbear;Dropbear;monstre;0;0;2;-2;9;;;;;;;;
+alexsmobs;guster;Guster;monstre;0;0;1;-1;3;;;;;;;;
+alexsmobs;skelewag;Skelewag;monstre;0;0;2;-2;8;;;;;;;;
+alexsmobs;murmur;Murmur;monstre;0;0;2;-2;10;;;;;;;;
+alexsmobs;skreecher;Skreecher;monstre;0;0;2;-2;6;;;;;;;;
+alexsmobs;enderiophage;Enderiophage;monstre;1;0;3;-2;10;;;;;;;;
+alexsmobs;mimicube;Mimicube;monstre;1;0;3;-2;15;;;;;;;;
+alexsmobs;hammerhead_shark;Requin marteau;monstre;0;0;1;-1;5;;;;;;;;
+alexsmobs;giant_squid;Calmar géant;monstre;1;0;2;-1;9;;;;;;;;
+alexsmobs;straddler;Straddler;monstre;0;0;2;-2;18;;;;;;;;
+alexsmobs;tarantula_hawk;Tarantula hawk;monstre;0;0;1;-1;4;;;;;;;;
+alexsmobs;snow_leopard;Léopard des neiges;monstre;0;0;1;-1;4;;;;;;;;
+born_in_chaos_v1;lord_pumpkinhead;Lord Pumpkinhead;boss de structure;5;4;3;2;121;;;exagéré;T4–T5;Il n'apparaît pas seul : on l'invoque avec la Lanterne de Lord Pumpkinhead (LordPumpkinheadsLampclicProcedure), donc on choisit le moment. En T3 il a 3 463 PV : 444 s de combat, et sa fin de combat (bombe vivante + flamme ≈ 205 dégâts bruts) tue un T3.;Décision de Tim. Option : nouveau fichier moonlight-global-datapacks/lezoo-balance/data/born_in_chaos_v1/l2hostility_config/entity/lord_the_headless.json : healthScale 0.5, attackScale 0.6 (aujourd'hui 1 / 1) et lord_pumpkinhead : palier T4 [calc].;"LordPumpkinheadsLampclicProcedure ; gen2 lord_the_headless";[lu]+[calc]
+born_in_chaos_v1;lord_the_headless;Lord the Headless;boss;5;3;3;2;54;;;;;;;;
+born_in_chaos_v1;krampus;Krampus;boss;2;0;1;1;39;;;exagéré;T2;Il n'apparaît qu'à partir du jour 11,4 et dans un biome à température ≤ 0, surtout en plaine ou taïga enneigée, où L2H ne donne que +0 à +5 (le +20 « froid » du modèle ne vaut que pour les pics). Un joueur T1 y croise un Krampus de 385 PV qui frappe à 5 reçus : l'équipement T2 suffit.;"Le seul vrai problème est sa durée (48 s pour un T1). Option : nouveau fichier moonlight-global-datapacks/lezoo-balance/data/born_in_chaos_v1/l2hostility_config/entity/krampus.json : healthScale 0.5, attackScale 1 (aujourd'hui 1 / 1) (−17 % de PV) ; ne change pas le palier T2 [calc] : on peut aussi le laisser.";"KrampusSpawnProProcedure (dayTime ≥ 228400, température ≤ 0) ; l2h overworld.json biomes";[lu]+[calc]
+born_in_chaos_v1;missioner;Missioner;élite;2;0;1;1;26;;;faux;T2;Il apparaît dès le jour 11,4 (et non 20) avec un poids 4. En T1 il a 231 PV et frappe à 3 reçus : un joueur T1 le bat de justesse, T2 confortablement. Écart +1, normal pour un élite.;;"MissionerSpawn… (dayTime ≥ 228400) ; borninconfiguration-general.toml";[lu]+[calc]
+born_in_chaos_v1;lifestealer;Lifestealer;élite;2;0;1;1;27;;;faux;T1–T2;Dès le jour 11,4, poids 3. 154 PV, 3 reçus par coup pour un T1 : 30 s de combat, sans danger de mort. Sur la courbe.;;prédicat dayTime ≥ 228400;[lu]+[calc]
+born_in_chaos_v1;dire_hound_leader;Chef des chiens funestes;élite;0;0;0;0;12;;;faux;T0–T1;Dès le jour 1 la nuit (lumière ≤ 4). En T0 : 118 PV, 4 reçus par coup, 12 s de combat contre 5 s pour mourir sous ses coups : un joueur en fer s'en sort, mais pas si toute la meute de chiens attaque en même temps.;;DreadHoundSpProcedure (poids 4, jour 1, lumière ≤ 4);[lu]+[calc]
+born_in_chaos_v1;glutton_fish;Poisson glouton;élite;1;0;1;0;13;;;faux;T1;Océans à ruines, épaves ou monuments (poids 2). En T1 : 158 PV, 5 reçus par coup, 13 s de combat. Sur la courbe.;;GluttonFishPriProcedure;[lu]+[calc]
+born_in_chaos_v1;mother_spider;Mère araignée;élite;0;0;1;-1;14;;;;;;;;
+born_in_chaos_v1;nightmare_stalker;Nightmare stalker;élite;0;0;1;-1;16;;;;;;;;
+born_in_chaos_v1;supreme_bonescaller;Bonescaller suprême;élite;0;0;1;-1;16;;;;;;;;
+born_in_chaos_v1;zombie_bruiser;Zombie bruiser;monstre;0;0;0;0;7;;;;;;;;
+born_in_chaos_v1;skeleton_thrasher;Skeleton thrasher;monstre;1;0;1;0;10;;;;;;;;
+born_in_chaos_v1;seared_spirit;Seared spirit;monstre;0;0;1;-1;10;;;;;;;;
+born_in_chaos_v1;fallen_chaos_knight;Chevalier du chaos déchu;élite;0;0;1;-1;19;;;;;;;;
+born_in_chaos_v1;swarmer;Swarmer;monstre;0;0;1;-1;9;;;;;;;;
+born_in_chaos_v1;barrel_zombie;Zombie tonneau;monstre;0;0;0;0;6;;;;;;;;
+born_in_chaos_v1;decaying_zombie;Zombie décomposé;monstre;0;0;0;0;3;;;;;;;;
+born_in_chaos_v1;zombie_fisherman;Zombie pêcheur;monstre;0;0;0;0;3;;;;;;;;
+born_in_chaos_v1;dread_hound;Chien funeste;monstre;0;0;0;0;2;;;;;;;;
+born_in_chaos_v1;door_knight;Door knight;monstre;0;0;1;-1;8;;;;;;;;
+born_in_chaos_v1;bone_imp;Bone imp;monstre;0;0;0;0;3;;;;;;;;
+born_in_chaos_v1;skeleton_demoman;Skeleton demoman;monstre;0;0;1;-1;3;;;;;;;;
+born_in_chaos_v1;phantom_creeper;Phantom creeper;monstre;0;0;1;-1;3;;;;;;;;
+born_in_chaos_v1;restless_spirit;Restless spirit;monstre;0;0;0;0;2;;;;;;;;
+born_in_chaos_v1;dark_vortex;Dark vortex;monstre;0;0;1;-1;6;;;;;;;;
+born_in_chaos_v1;krampus_henchman;Krampus henchman;monstre;0;0;1;-1;4;;;;;;;;
+eeeabsmobs;immortal_boss;The Immortal;boss de structure;4;3;4;0;176;;;;;;;;
+eeeabsmobs;nameless_guardian;Nameless Guardian;boss de structure;6;4;4;2;149;;;;;;;;
+eeeabsmobs;realm_warden;Realmwarden;boss de structure;6;5;4;2;212;;;;;;;;
+eeeabsmobs;relic_annihilator;Relic Annihilator;mini-boss;4;3;3;1;101;;;;;;;;
+eeeabsmobs;corpse_warlock;Corpse warlock;élite;2;0;2;0;27;;;;;;;;
+eeeabsmobs;relic_earthshaker;Relic earthshaker;élite;5;3;3;2;24;;;;;;;;
+eeeabsmobs;immortal_executioner;Immortal executioner;élite;4;2;3;1;32;;;;;;;;
+eeeabsmobs;immortal_shaman;Immortal shaman;élite;2;0;2;0;18;;;;;;;;
+irons_spellbooks;fire_boss;Tyros (Fire Boss);invocation;6;5;4;2;206;;;;;;;;
+irons_spellbooks;dead_king;Dead King;boss de structure;4;3;3;1;210;;;;;;;;
+irons_spellbooks;citadel_keeper;Keeper;élite;4;2;3;1;12;;;;;;;;
+irons_spellbooks;ice_spider;Araignée de glace;élite;2;1;2;0;27;;;;;;;;
+irons_spellbooks;necromancer;Nécromancien;monstre;0;0;1;-1;4;;;;;;;;
+irons_spellbooks;pyromancer;Pyromancer (Iron's);élite;0;0;2;-2;20;;;;;;;;
+irons_spellbooks;cryomancer;Cryomancer (Iron's);élite;0;0;2;-2;20;;;;;;;;
+irons_spellbooks;archevoker;Archevoker (Iron's);élite;0;0;2;-2;20;;;;;;;;
+irons_spellbooks;priest;Priest (Iron's);élite;0;0;2;-2;20;;;;;;;;
+irons_spellbooks;apothecarist;Apothecarist (Iron's);élite;0;0;2;-2;20;;;;;;;;
+irons_spellbooks;cultist;Cultist (Iron's);élite;0;0;2;-2;20;;;;;;;;
+traveloptics;nightwarden;Nightwarden;boss de structure;6;6;5;1;329;;;;;;;;
+traveloptics;zaevorath;Zaevorath;boss;6;6;5;1;88;;;;;;;;
+traveloptics;enraged_dead_king;Dead King enragé;boss;6;5;5;1;184;;;;;;;;
+traveloptics;confluct_acid;Confluct;élite;6;4;4;2;21;;;exagéré;T5;"Le modèle lui donne 100 dégâts par coup ; en réalité 100 est sa base et ses attaques n'en prennent que 20 à 25 % (+ 5 à 15 % des PV max de la cible). En T4 (niveau 193) il fait environ 67 reçus à un joueur de 70 PV : il ne tue pas en un coup, mais il faut le T5. On le réveille soi-même à la statue du laboratoire.";Décision de Tim (boss). Option : nouveau fichier moonlight-global-datapacks/lezoo-balance/data/traveloptics/l2hostility_config/entity/confluct_acid.json : healthScale 0.5, attackScale 0.6 (aujourd'hui 1 / 1) : palier T5 confortable (41 reçus) [calc].;"ConfluctAcidEntity.java:147-151 (120 PV, 100 att., 10 arm.) ; ConfluctAcidAttackGoal$AttackType (0,25/0,2/0,25 + 10/15/5 % PV)";[lu]+[calc]
+traveloptics;aqua_grandmaster;Aqua Grandmaster;mini-boss;1;0;2;-1;28;;;;;;;;
+traveloptics;aquamancer;Aquamancer;élite;1;0;2;-1;29;;;;;;;;
+traveloptics;voidshelf_golem;Voidshelf golem;élite;1;0;3;-2;20;;;;;;;;
+block_factorys_bosses;kraken;Kraken;boss de structure;5;4;3;2;106;;;exagéré;T4–T5;Le Kraken (navire, océan) n'a aucune config L2H propre : il suit le niveau de zone. En T3 : 3035 PV, 389 s de combat. Il faut l'équipement T4 (T5 si le joueur a un niveau L2H élevé), pas T5 d'office.;Décision de Tim (boss). Option : nouveau fichier moonlight-global-datapacks/lezoo-balance/data/block_factorys_bosses/l2hostility_config/entity/kraken.json : healthScale 0.5, attackScale 0.6 (aujourd'hui 1 / 1) : palier T4 [calc].;saves/New World/serverconfig/block_factorys_bosses-server.toml;[lu]+[calc]
+block_factorys_bosses;infernal_dragon;Ashlord (dragon infernal);boss de structure;5;4;3;2;51;;;exagéré;T4–T5;Ashlord (tour du dragon) n'a aucune config L2H propre : il suit le niveau de zone. En T3 : 1300 PV, 194 s de combat. Il faut l'équipement T4 (T5 si le joueur a un niveau L2H élevé), pas T5 d'office.;Décision de Tim (boss). Option : nouveau fichier moonlight-global-datapacks/lezoo-balance/data/block_factorys_bosses/l2hostility_config/entity/infernal_dragon.json : healthScale 0.5, attackScale 0.6 (aujourd'hui 1 / 1) : palier T4 [calc].;saves/New World/serverconfig/block_factorys_bosses-server.toml;[lu]+[calc]
+block_factorys_bosses;underworld_knight;Chevalier des enfers;boss de structure;5;4;3;2;46;;;exagéré;T4–T5;Le Chevalier des enfers (arène du Nether) n'a aucune config L2H propre : il suit le niveau de zone. En T3 : 1784 PV, 152 s de combat. Il faut l'équipement T4 (T5 si le joueur a un niveau L2H élevé), pas T5 d'office.;Décision de Tim (boss). Option : nouveau fichier moonlight-global-datapacks/lezoo-balance/data/block_factorys_bosses/l2hostility_config/entity/underworld_knight.json : healthScale 0.5, attackScale 0.6 (aujourd'hui 1 / 1) : palier T4 [calc].;saves/New World/serverconfig/block_factorys_bosses-server.toml;[lu]+[calc]
+block_factorys_bosses;yeti;Skor (yéti);boss de structure;4;2;2;2;39;;;exagéré;T3–T4;Repaire en biome enneigé. En T2 : 805 à 1 007 PV (selon plaine ou pic), coup de 14 à 19 reçus pour 34 PV. Il faut le T3–T4, pas T5.;Décision de Tim (boss). Option : nouveau fichier moonlight-global-datapacks/lezoo-balance/data/block_factorys_bosses/l2hostility_config/entity/yeti.json : healthScale 0.5, attackScale 0.6 (aujourd'hui 1 / 1) : palier T3 [calc].;block_factorys_bosses-server.toml Yeti 250/5/18;[lu]+[calc]
+block_factorys_bosses;sandworm;Sirok (ver des sables);boss de structure;4;2;3;1;101;;;;;;;;
+block_factorys_bosses;pirate_captain;Capitaine pirate;élite;2;0;2;0;14;;;;;;;;
+fdbosses;chesed;Chesed;boss de structure;3;2;4;-1;200;;;;;;;;
+fdbosses;malkuth;Malkuth;boss de structure;4;3;4;0;200;;;;;;;;
+fdbosses;geburah;Geburah;boss de structure;4;3;4;0;200;;;;;;;;
+darkdoppelganger;dark_doppelganger;Dark Doppelganger;invocation;6;6;4;2;403;;;confirmé;T5+;Autel de l'End seulement : l'End compte +40 niveaux et 1,5 fois le niveau du joueur. En T4 il est niveau 313 avec 15 585 PV (1 500 de base ×10) : 1 009 s en T4, 403 s en T5, et il copie l'armure et l'arme du joueur.;Décision de Tim. Option : config/darkdoppelganger-common.toml health 1500 → 600 et nouveau fichier moonlight-global-datapacks/lezoo-balance/data/darkdoppelganger/l2hostility_config/entity/dark_doppelganger.json : healthScale 0.5, attackScale 1 (aujourd'hui 1 / 1) : environ 200 s en T5 [calc approx].;config/darkdoppelganger-common.toml health 1500, attack 10, armor 10;[lu]+[calc]
+wrathofpaimon;paimon;Paimon;boss de structure;6;5;3;3;104;;;confirmé;T5;Château (overworld). 900 PV sur 2 phases, ×5,2 par L2H en T3 = 4 680 PV, 320 s de combat. Son « Kneel » (1 000 000 de dégâts) se fuit en s'accroupissant, mais l'explosion Crimson Horizon (34) fait 57 reçus à un T3 de 50 PV : mort en un coup.;Décision de Tim. Option : nouveau fichier moonlight-global-datapacks/lezoo-balance/data/wrathofpaimon/l2hostility_config/entity/paimon.json : healthScale 0.5, attackScale 0.6 (aujourd'hui 1 / 1) : 2 790 PV, palier T4–T5 [calc].;gen2 paimon (PaimonEntity.java:184-189, KneelHandler);[lu]+[calc]
+cultofazazel;azazel;Azazel;boss de structure;6;5;4;2;111;;;exagéré;T5;Autel du labyrinthe (Nether). En T4 : 6 608 PV (800 + forme humaine 1 000), 214 s de combat, coups de 15 à 30 de base ×5,8. Il faut le T5, pas plus.;Décision de Tim. Option : nouveau fichier moonlight-global-datapacks/lezoo-balance/data/cultofazazel/l2hostility_config/entity/azazel.json : healthScale 0.5, attackScale 1 (aujourd'hui 1 / 1) : 120 s en T4 [calc].;config/netherman-common.toml [Azazel] maxHealth 800, humanMaxHealth 1000, attaques 10–30;[lu]+[calc]
+cultofazazel;bell_guardian;Gardien de la cloche;mini-boss;5;3;3;2;21;;;;;;;;
+cultofazazel;gilded_golem;Golem doré;élite;5;3;3;2;11;;;;;;;;
+call_of_yucutan;kukulkan;Kukulkan;boss de structure;5;4;3;2;262;;;exagéré;T4 à distance, T5 au corps à corps;"Il ne prend que 20 % des coups portés directement par un joueur (mêlée) mais 100 % des flèches et sorts. À l'arc ou en mage, il faut 133 s en T3 et l'équipement T4 ; à l'épée, 5 fois plus.";"Décision de Tim. Rien à changer si l'on veut un boss « à distance » ; sinon nouveau fichier moonlight-global-datapacks/lezoo-balance/data/call_of_yucutan/l2hostility_config/entity/kukulkan.json : healthScale 0.5, attackScale 1 (aujourd'hui 1 / 1).";gen2 kukulkan (KukulkanEntity.java:156-182 réduction ×0,2);[lu]+[calc]
+call_of_yucutan;ah_puch;Ah Puch;boss de structure;5;4;3;2;73;;;exagéré;T4–T5;Crypte (overworld), invoqué à l'idole. En T3 : 2 080 PV, 19 reçus par coup, 267 s de combat, plus une aura poison IV / wither II. T4–T5, pas T5+.;Décision de Tim. Option : nouveau fichier moonlight-global-datapacks/lezoo-balance/data/call_of_yucutan/l2hostility_config/entity/ah_puch.json : healthScale 0.5, attackScale 0.6 (aujourd'hui 1 / 1) : palier T4 [calc].;menace/data.py ah_puch 400 PV 20 arm. 15 dégâts;[sup]+[calc]
+call_of_yucutan;golden_guard;Garde doré;élite;4;2;2;2;21;;;exagéré;T3–T4;Gardes des temples Yucutan. En T2 : 644 PV, 12 reçus par coup sur 34 PV, 37 s de combat contre 3 s pour mourir : il faut l'équipement T3–T4.;nouveau fichier moonlight-global-datapacks/lezoo-balance/data/call_of_yucutan/l2hostility_config/entity/golden_guard.json : healthScale 0.5, attackScale 0.6 (aujourd'hui 1 / 1) : palier T3 [calc].;menace/merged.json 200 PV 16 dégâts;[lu]+[calc]
+nordic_structure;giant_spider;Broodmother;mini-boss;2;0;2;0;53;;;;;;;;
+mna;council_warden;Council Warden;invocation;6;6;4;2;201;;;confirmé;T5+;Council Island ou rituel. En T4 : 5 772 PV, séisme 30 (+projection), et sa Disjonction retire jusqu'à 6 niveaux d'enchantement par pièce d'armure. 560 s de combat en T4, 201 s en T5, et le séisme fait 62 reçus à un T4 de 70 PV.;"Décision de Tim. Option : nouveau fichier moonlight-global-datapacks/lezoo-balance/data/mna/l2hostility_config/entity/council_warden.json : healthScale 0.5, attackScale 1 (aujourd'hui 1 / 1) : 321 s en T4 ; ne suffit pas seul (dégâts) [calc].";"gen2 council_warden (CouncilWarden.java:222,362-376 ; EffectDisjunction)";[lu]+[calc]
+mna;odin;Odin (Allfather);invocation;6;6;5;1;455;;;;;;;;
+mna;faerie_queen;Reine des fées;invocation;4;3;4;0;356;;;;;;;;
+mna;pig_dragon;Pig Dragon;invocation;6;6;5;1;235;;;;;;;;
+mna;demon_lord;Seigneur démon (MNA);invocation;6;6;4;2;91;;;confirmé;T5+;"Arène du Nether ou rituel. En T4 : 3 098 PV ; sa saisie (non échappable, 3 s) inflige environ 36 dégâts de base ×5,8 : 98 reçus, plus que les 70 PV d'un T4. Le feu le soigne.";Décision de Tim. Option : nouveau fichier moonlight-global-datapacks/lezoo-balance/data/mna/l2hostility_config/entity/demon_lord.json : healthScale 0.5, attackScale 0.6 (aujourd'hui 1 / 1) : 135 s, palier T5 [calc].;gen2 demon_lord (DemonLord.java:813-830,1075-1095);[lu]+[calc]
+mna;hulking_zombie;Hulking zombie;monstre;0;0;1;-1;5;;;;;;;;
+mna;spell_breaker;Spellbreaker;élite;0;0;1;-1;5;;;;;;;;
+realmrpg_demons;ancient_demon_lord;Ancien seigneur démon;mini-boss;4;2;3;1;41;;;;;;;;
+realmrpg_demons;demon_lord;Seigneur démon;élite;3;1;2;1;17;;;;;;;;
+realmrpg_demons;demon;Démon;monstre;2;0;2;0;11;;;;;;;;
+realmrpg_demons;imp_guard;Garde imp;monstre;1;0;2;-1;14;;;;;;;;
+saintsdragons;varasuchus;Varasuchus;boss de structure;4;2;2;2;38;;;exagéré;T3–T4;Agressif (aggressive_wild true), nid tous les 20 chunks. Le modèle oubliait son armure 8 : en T2 il a 644 PV, morsure 15 puis 25 en phase 2, 66 s de combat : il faut le T3–T4.;nouveau fichier moonlight-global-datapacks/lezoo-balance/data/saintsdragons/l2hostility_config/entity/varasuchus.json : healthScale 0.5, attackScale 0.6 (aujourd'hui 1 / 1) : palier T3 [calc].;saintsdragons/server/attributes.toml [varasuchus] 200 PV, armor 8, bite 15/25, aggressive_wild true;[lu]+[calc]
+saintsdragons;volitans;Volitans;boss;3;1;2;1;22;;;;;;;;
+goblins_tyranny;champion_goblin;Gobelin champion;élite;0;0;1;-1;16;;;;;;;;
+goblins_tyranny;leader_goblin;Chef gobelin;élite;0;0;1;-1;13;;;;;;;;
+goblins_tyranny;knight_goblin;Chevalier gobelin;monstre;0;0;1;-1;10;;;;;;;;
+goblins_tyranny;cave_goblin;Gobelin des cavernes;monstre;0;0;0;0;1;;;;;;;;
+raidsenhanced;golem_of_last_resort;Golem de dernier recours;élite;4;3;2;2;38;;;confirmé;T4;"Il vient dans la dernière vague d'un raid de niveau 3 seulement (Mauvais présage III), donc par choix. Le modèle lui donnait 7 dégâts : c'est un golem de fer (15, tiré entre 7,5 et 22,5). En T2 : 644 PV, 11 reçus, 66 s de combat ; et il ne prend aucun dégât d'un attaquant à plus de 10 blocs.";nouveau fichier moonlight-global-datapacks/lezoo-balance/data/raidsenhanced/l2hostility_config/entity/golem_of_last_resort.json : healthScale 0.5, attackScale 0.6 (aujourd'hui 1 / 1) : 422 PV, 7 reçus, palier T3 [calc].;"REMixinHandler.raidMixin (raidLevel == 3, dernière vague) ; REEntities.java:89-95 (IronGolem, 200 PV, 8 arm.) ; GolemOfLastResort.java:283-285 (<10 b)";[lu]+[calc]
+raidsenhanced;engineer;Zapper (ingénieur);élite;2;0;2;0;33;;;;;;;;
+raidsenhanced;raid_blimp;Dirigeable de raid;élite;2;0;2;0;37;;;;;;;;
+raidsenhanced;raid_drill;Foreuse de raid;monstre;0;0;2;-2;3;;;;;;;;
+netherexp;stampede;Stampede;élite;2;0;2;0;18;;;;;;;;
+netherexp;banshee;Banshee;monstre;0;0;2;-2;8;;;;;;;;
+netherexp;apparition;Apparition;monstre;0;0;2;-2;10;;;;;;;;
+companions;sacred_pontiff;Sacred Pontiff;boss;3;2;3;0;128;;;;;;;;
+companions;hostile_puppet_glove;Magic glove;élite;2;0;2;0;29;;;;;;;;
+mobs_of_mythology;wendigo;Wendigo;élite;1;0;1;0;12;;;faux;T1;Il vit en forêt, taïga et cerisaie (poids 20, dès le jour 1), où L2H donne +5, pas la zone « froid » +20 ×1,2 du modèle. En T0 : 94 PV, 4 reçus par coup, 16 s : un T1 le bat. Écart +1.;;"mobs_of_mythology wendigos_spawn_in.json ; mobs_of_mythology.properties wendigoHealth 80, damage 10, armor 6";[lu]+[calc]
+mobs_of_mythology;drake;Drake;monstre;0;0;1;-1;5;;;;;;;;
+mobs_of_mythology;kobold_warrior;Kobold guerrier;monstre;0;0;0;0;4;;;;;;;;
+artifacts;mimic;Mimic;monstre;0;0;1;-1;10;;;;;;;;
+quark;forgotten;Forgotten;élite;0;0;2;-2;20;;;;;;;;
+quark;wraith;Wraith;monstre;0;0;2;-2;8;;;;;;;;
+incendium;hovering_inferno;Hovering Inferno;invocation;6;6;4;2;202;;;confirmé;T5+;Autel d'Incendium (Nether). Aucune config L2H propre : en T4 il est niveau 242, 5 782 PV, 20 d'armure et 12 de robustesse : 561 s en T4, 202 s en T5, et 46 reçus par coup.;Décision de Tim. Option : nouveau fichier moonlight-global-datapacks/lezoo-balance/data/incendium/l2hostility_config/entity/hovering_inferno.json : healthScale 0.5, attackScale 0.6 (aujourd'hui 1 / 1) : 315 s en T4, palier T5 [calc].;menace/data.py hovering_inferno 700 PV 20 arm.;[sup]+[calc]
+incendium;castle_knight;Chevalier du château (piglin brute);élite;5;3;3;2;11;;;;;;;;
+incendium;castle_pyro;Pyro du château;élite;3;1;3;0;28;;;;;;;;
+incendium;pipeline_sentry;Sentry (blaze à totems);élite;2;0;3;-1;7;;;;;;;;
+mutantmore;mutant_blaze;Mutant Blaze;mutant (créé par joueur);5;4;3;2;34;;;exagéré;T4–T5;Créé par le joueur en lançant Formula Y (10 %) ou Compound Z (100 %, demande un cristal de l'End) sur un blaze : c'est un combat choisi, ou une arme déposée chez un adversaire. En T3 : 1 300 PV, 111 s.;Décision de Tim. Option : config/mutantmore/mutant_blaze/mutant_blaze-common.toml Max Health 250 → 150 : palier T4 [calc approx].;"config/mutantmore/mutation-common.toml ; mutant_blaze-common.toml Max Health 250";[lu]+[calc]
+mutantmore;mutant_frozen_zombie;Mutant Frozen Zombie;mutant (créé par joueur);3;1;3;0;22;;;;;;;;
+mutantmore;mutant_hoglin;Mutant Hoglin;mutant (créé par joueur);4;3;3;1;93;;;;;;;;
+mutantmore;mutant_husk;Mutant Husk;mutant (créé par joueur);3;1;3;0;40;;;;;;;;
+mutantmore;mutant_jungle_zombie;Mutant Jungle Zombie;mutant (créé par joueur);3;1;3;0;13;;;;;;;;
+mutantmore;mutant_phantom;Mutant Phantom;mutant (créé par joueur);3;1;3;0;33;;;;;;;;
+mutantmore;mutant_shulker;Mutant Shulker;mutant (créé par joueur);5;3;3;2;26;;;;;;;;
+mutantmore;mutant_wither_skeleton;Mutant Wither Skeleton;mutant (créé par joueur);4;3;3;1;54;;;;;;;;
+gateways;gatewaysmg:cataclysm_ignis;Porte Ignis (vague 3);porte;6;6;4;2;1147;;;confirmé;impossible;"La porte donne 300 s ; Ignis y a 5 017 PV et ne peut perdre que 14 PV par seconde avant armure (environ 4 après armure). Il faut 1 147 s : la porte est perdue à coup sûr, quel que soit l'équipement, et l'échec fait une explosion.";"Retirer la porte (recette ou butin) ; même avec le correctif Cataclysm (sans Tank, dps_cap ×2) il faut 224 s pour Ignis seul, plus les vagues : trop juste [calc].";"gatewaysmg cataclysm_ignis (limite 300 s) ; cataclysm-common.toml Ignis 20/14";[lu]+[calc]
+gateways;gatewaysmg:cataclysm_ender;Porte Ender (vague 3);porte;6;6;4;2;1201;;;confirmé;impossible;Même problème : 3 716 PV, plafond 13 PV/s avant armure, 1 201 s pour une limite de 300 s.;"Retirer la porte ; avec le correctif Cataclysm il faudrait encore 268 s [calc].";"gatewaysmg cataclysm_ender (300 s) ; Ender Guardian 22/13";[lu]+[calc]
+gateways;gatewaysmg:alexs_hell;Porte Alex's Hell (vague 4);porte;2;1;2;0;64;;;;;;;;
+gateways;gatewaysmg:born_zombie;Porte BiC zombies (vague 4);porte;3;1;2;1;77;;;;;;;;
+gateways;even_more_gateways:born_in_chaos_v1_krampus;Porte Krampus (vague 3);porte;3;2;2;1;72;;;exagéré;T3;Porte fabriquée par le joueur. Le Krampus de la porte apparaît là où on la pose (souvent un biome normal), pas en zone « froid ». En T2 : 837 PV + 4 serviteurs, 95 s : il faut le T3.;Option : nouveau fichier moonlight-global-datapacks/lezoo-balance/data/born_in_chaos_v1/l2hostility_config/entity/krampus.json : healthScale 0.5, attackScale 0.6 (aujourd'hui 1 / 1) : palier T2 [calc] (vaut aussi pour le Krampus naturel).;even_more_gateways born_in_chaos_v1_krampus;[lu]+[calc]
+gateways;even_more_gateways:born_in_chaos_v1_skeletons;Porte BiC squelettes (vague 3);porte;0;0;1;-1;16;;;;;;;;
+gateways;even_more_gateways:alexsmobs_underground;Porte AM souterrain (vague 4);porte;0;0;1;-1;13;;;;;;;;
+gateways;gateways:hellish_fortress;Porte forteresse infernale (vague 4);porte;2;1;2;0;18;;;;;;;;
+gateways;gateways:overworldian_nights;Porte nuits (vague 4);porte;0;0;1;-1;5;;;;;;;;
+minecraft;raid;Raid vanilla (Normal);événement;3;2;2;1;14;;;;;;;;
+caravans;caravan_small;Caravane pillarde small;événement;1;0;1;0;2;;;;;;;;
+caravans;caravan_medium;Caravane pillarde medium;événement;2;1;2;0;4;;;;;;;;
+caravans;caravan_large;Caravane pillarde large;événement;3;2;2;1;14;;;;;;;;
+netherexp;carcass;Carcass;autre (rôle non vérifié);1;0;2;-1;8;;;;;;;;
+cataclysm;drowned_host;Drowned Host;autre (rôle non vérifié);1;0;4;-3;12;;;;;;;;
+cataclysm;symbiocto;Symbiocto;autre (rôle non vérifié);1;0;4;-3;8;;;;;;;;
+cataclysm;urchinkin;Urchinkin;autre (rôle non vérifié);1;0;4;-3;6;;;;;;;;
+alexscaves;caramel_cube;Caramel Cube;autre (rôle non vérifié);0;0;2;-2;1;;;;;;;;
+alexscaves;ferrouslime;Ferrouslime;autre (rôle non vérifié);0;0;2;-2;3;;;;;;;;
+alexscaves;gingerbread_man;Gingerbread Man;autre (rôle non vérifié);0;0;2;-2;3;;;;;;;;
+alexscaves;mine_guardian;Mine Guardian;autre (rôle non vérifié);0;0;3;-3;11;;;;;;;;
+alexscaves;teletor;Teletor;autre (rôle non vérifié);0;0;2;-2;6;;;;;;;;
+block_factorys_bosses;crossbow_pirate;Crossbow Pirate;autre (rôle non vérifié);2;1;3;-1;6;;;;;;;;
+block_factorys_bosses;dragon_guard_sword;Ashlord Guard;autre (rôle non vérifié);2;0;3;-1;11;;;;;;;;
+block_factorys_bosses;flaming_skeleton_guard_sword;Flaming Ashlord Guard;autre (rôle non vérifié);3;1;3;0;9;;;;;;;;
+block_factorys_bosses;pile_of_bones;Pile Of Bones;autre (rôle non vérifié);0;0;3;-3;5;;;;;;;;
+block_factorys_bosses;pirate_rook;Pirate Rook;autre (rôle non vérifié);2;0;3;-1;11;;;;;;;;
+block_factorys_bosses;soul_knight_wither_skeleton;Wither Knight;autre (rôle non vérifié);3;1;3;0;13;;;;;;;;
+block_factorys_bosses;soul_skeleton;Soul Skeleton;autre (rôle non vérifié);2;0;3;-1;10;;;;;;;;
+born_in_chaos_v1;baby_skeleton;Baby Skeleton;autre (rôle non vérifié);0;0;1;-1;2;;;;;;;;
+born_in_chaos_v1;baby_spider;Baby Spider;autre (rôle non vérifié);0;0;1;-1;2;;;;;;;;
+born_in_chaos_v1;bloody_gadfly;Bloody Gadfly;autre (rôle non vérifié);0;0;1;-1;3;;;;;;;;
+born_in_chaos_v1;bonescaller;Bonescaller;autre (rôle non vérifié);0;0;1;-1;4;;;;;;;;
+born_in_chaos_v1;corpse_fish;Corpse Fish;autre (rôle non vérifié);0;0;1;-1;2;;;;;;;;
+born_in_chaos_v1;corpse_fly;Corpse Fly;autre (rôle non vérifié);0;0;1;-1;2;;;;;;;;
+born_in_chaos_v1;decrepit_skeleton;Decrepit Skeleton;autre (rôle non vérifié);0;0;1;-1;2;;;;;;;;
+born_in_chaos_v1;firelight;Firelight;autre (rôle non vérifié);0;0;2;-2;6;;;;;;;;
+born_in_chaos_v1;maggot;Corpse Maggot;autre (rôle non vérifié);0;0;1;-1;1;;;;;;;;
+born_in_chaos_v1;missionary_raider;Missionary;autre (rôle non vérifié);3;1;2;1;41;;;faux;T3;Vient dans les raids (1 en vague 6, 1 en vague 8). En T2 : 483 PV, 5 reçus par coup, 55 s : l'équipement T3 est confortable, T2 possible. Écart +1.;;gen2 (RaiderType.create, vagues 6 et 8);[lu]+[calc]
+born_in_chaos_v1;mr_pumpkin;Mr. Pumpkin;autre (rôle non vérifié);0;0;1;-1;2;;;;;;;;
+born_in_chaos_v1;mrs_pumpkin;Mrs Pumpkin;autre (rôle non vérifié);0;0;1;-1;5;;;;;;;;
+born_in_chaos_v1;phantom_creeper_copy;Phantom Creeper;autre (rôle non vérifié);0;0;1;-1;4;;;;;;;;
+born_in_chaos_v1;pumpkin_dunce;Pumpkin Dunce;autre (rôle non vérifié);0;0;3;-3;11;;;;;;;;
+born_in_chaos_v1;scarlet_persecutor;Scarlet Persecutor;autre (rôle non vérifié);0;0;1;-1;6;;;;;;;;
+born_in_chaos_v1;senor_pumpkin;Senor Pumpkin;autre (rôle non vérifié);0;0;1;-1;7;;;;;;;;
+born_in_chaos_v1;siamese_skeletons;Siamese Skeletons;autre (rôle non vérifié);0;0;1;-1;4;;;;;;;;
+born_in_chaos_v1;spirit_guide;Spirit Guide;autre (rôle non vérifié);0;0;1;-1;7;;;;;;;;
+born_in_chaos_v1;spirit_guide_assistant;Spirit Guide Assistant;autre (rôle non vérifié);0;0;1;-1;3;;;;;;;;
+born_in_chaos_v1;spiritof_chaos;Spirit of Chaos;autre (rôle non vérifié);0;0;1;-1;2;;;;;;;;
+born_in_chaos_v1;thornshell_crab;Thornshell Crab;autre (rôle non vérifié);0;0;1;-1;10;;;;;;;;
+born_in_chaos_v1;zombie_clown;Zombie Clown;autre (rôle non vérifié);0;0;1;-1;8;;;;;;;;
+born_in_chaos_v1;zombie_lumberjack;Zombie Lumberjack;autre (rôle non vérifié);0;0;1;-1;6;;;;;;;;
+call_of_yucutan;blowgun_huracan;Huracán;autre (rôle non vérifié);0;0;3;-3;9;;;;;;;;
+call_of_yucutan;mitnal_monkey;Mitnal Monkey;autre (rôle non vérifié);0;0;3;-3;8;;;;;;;;
+call_of_yucutan;updater;Updater;autre (rôle non vérifié);0;0;3;-3;5;;;;;;;;
+companions;hostile_imp;Wild Imp;autre (rôle non vérifié);0;0;1;-1;6;;;;;;;;
+companions;illager_golem;Illager Tesla Golem;autre (rôle non vérifié);1;0;2;-1;8;;;;;;;;
+companions;wild_antlion;Wild Antlion;autre (rôle non vérifié);0;0;1;-1;8;;;;;;;;
+netherman;bell_guardian;Bellemoth;autre (rôle non vérifié);6;5;4;2;28;;;confirmé;T4–T5;Labyrinthe du Nether, il se réveille quand un joueur active l'œil de Samsonite. Aucune config L2H : en Nether (+20, ×1,2) un joueur T2 le trouve niveau 101, 806 PV, coup de 20 → 22 reçus sur 34 PV. Il faut le T4–T5.;nouveau fichier moonlight-global-datapacks/lezoo-balance/data/netherman/l2hostility_config/entity/bell_guardian.json : healthScale 0.5, attackScale 0.6 (aujourd'hui 1 / 1) : 503 PV, 14 reçus, palier T3–T4 [calc].;"gen2 bell_guardian (SamsonitEyeBlock) ; 200 PV 20 dégâts";[lu]+[calc]
+netherman;gilded_golem;Gilded Golem;autre (rôle non vérifié);5;3;3;2;11;;;;;;;;
+eeeabsmobs;corpse;Corpse;autre (rôle non vérifié);0;0;2;-2;10;;;;;;;;
+eeeabsmobs;relic_observer;Relic Observer;autre (rôle non vérifié);3;1;3;0;22;;;;;;;;
+dungeonsdelight;monster_yam;Monster Yam;autre (rôle non vérifié);0;0;1;-1;8;;;;;;;;
+goblins_tyranny;gobs;Gobs;autre (rôle non vérifié);0;0;1;-1;1;;;;;;;;
+iceandfire;dread_beast;Dread Beast;autre (rôle non vérifié);1;0;3;-2;11;;;;;;;;
+iceandfire;dread_ghoul;Dread Ghoul;autre (rôle non vérifié);2;0;3;-1;12;;;;;;;;
+iceandfire;dread_thrall;Dread Thrall;autre (rôle non vérifié);0;0;3;-3;13;;;;;;;;
+iceandfire;myrmex_swarmer;Myrmex Swarmer;autre (rôle non vérifié);0;0;2;-2;2;;;;;;;;
+irons_spellbooks;cursed_armor_stand;Cursed Armor Stand;autre (rôle non vérifié);1;0;3;-2;20;;;;;;;;
+mna;barkling;Barkling;autre (rôle non vérifié);0;0;1;-1;2;;;;;;;;
+mna;chatterer;Chatterer;autre (rôle non vérifié);0;0;1;-1;2;;;;;;;;
+mna;demon_imp;Imp;autre (rôle non vérifié);0;0;1;-1;4;;;;;;;;
+mna;lantern_wraith;Lantern Wraith;autre (rôle non vérifié);0;0;1;-1;1;;;;;;;;
+mna;living_ward;Living Ward;autre (rôle non vérifié);0;0;1;-1;1;;;;;;;;
+mna;pixie;Pixie;autre (rôle non vérifié);0;0;1;-1;1;;;;;;;;
+mna;skeleton_assassin;Crypt Stalker;autre (rôle non vérifié);0;0;1;-1;1;;;;;;;;
+mna;witch_hunter;Witch Hunter;autre (rôle non vérifié);0;0;1;-1;2;;;;;;;;
+mna;wither_lich;Wither Lich;autre (rôle non vérifié);6;5;4;2;170;;;exagéré;T5;Cathédrale (overworld) ou rituel. En T4 : 5 772 PV, souffle de givre 15 sur un cône de 20 blocs, 448 s de combat : il faut le T5 (le modèle d'origine le classait en zone T1, d'où son écart de +5).;Décision de Tim. Option : nouveau fichier moonlight-global-datapacks/lezoo-balance/data/mna/l2hostility_config/entity/wither_lich.json : healthScale 0.5, attackScale 1 (aujourd'hui 1 / 1) : 257 s en T4 [calc].;gen2 wither_lich (Cathedral, boss_structures);[lu]+[calc]
+mowziesmobs;elokosa_howler;Elokosa Howler;autre (rôle non vérifié);0;0;2;-2;7;;;;;;;;
+realmrpg_demons;chort;Chort;autre (rôle non vérifié);0;0;1;-1;2;;;;;;;;
+realmrpg_demons;imp;Imp;autre (rôle non vérifié);0;0;1;-1;5;;;;;;;;
+saintsdragons;latcher;Latcher;autre (rôle non vérifié);0;0;2;-2;4;;;;;;;;
+saintsdragons;whettled;Whettled;autre (rôle non vérifié);0;0;2;-2;5;;;;;;;;
+saintsdragons;winged;Winged;autre (rôle non vérifié);0;0;2;-2;2;;;;;;;;
+traveloptics;void_tome;Void Tome;autre (rôle non vérifié);2;0;5;-3;20;;;;;;;;

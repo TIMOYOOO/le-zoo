@@ -112,5 +112,11 @@
     "name": "Particle Dragon Frost",
     "mod": "iceandfire",
     "class": "com.github.alexthe666.iceandfire.client.particle.ParticleDragonFrost"
+  },
+  {
+    "key": "class:net.minecraft.client.particle.HeartParticle",
+    "name": "Heart Particle",
+    "mod": "minecraft",
+    "class": "net.minecraft.client.particle.HeartParticle"
   }
 ]

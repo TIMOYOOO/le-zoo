@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le ZOO — Tableau de bord de l'équilibrage</title>
+<style>
+:root{--bg:#14161b;--card:#1c1f26;--bd:#2c313b;--tx:#e4e7ec;--mu:#9099a8;--ac:#6ea8fe}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+header{padding:18px 24px 6px}
+h1{margin:0;font-size:22px}h2{margin:0 0 4px;font-size:17px}
+.sub{color:var(--mu);font-size:12px}
+nav{position:sticky;top:0;z-index:5;background:#14161bee;border-bottom:1px solid var(--bd);padding:6px 24px;display:flex;gap:14px;flex-wrap:wrap}
+nav a{color:var(--ac);text-decoration:none;font-size:13px}
+section{margin:18px 24px;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:14px 16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:12px 24px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px 12px}
+.kpi b{display:block;font-size:22px}.kpi span{color:var(--mu);font-size:12px}
+.kpi small{display:block;font-size:12px;margin-top:2px}
+.help{color:var(--mu);font-size:12.5px;margin:2px 0 8px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0}
+button,select,input[type=text]{background:#252a33;color:var(--tx);border:1px solid var(--bd);border-radius:5px;padding:4px 8px;font:inherit}
+button.on{background:var(--ac);color:#0b1220;border-color:var(--ac)}
+label{color:var(--mu);font-size:13px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mu);font-size:11px;font-family:inherit}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:4px 0}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.lg span{cursor:pointer;user-select:none}.lg span.off{opacity:.3}
+#tip{position:fixed;pointer-events:none;background:#0d0f13;border:1px solid #444c5a;border-radius:6px;padding:7px 9px;font-size:12px;max-width:380px;z-index:20;display:none;box-shadow:0 4px 14px #0008}
+#tip b{color:#fff}#tip .mu{color:var(--mu)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:4px 8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#232831;cursor:pointer;white-space:nowrap}
+.tw{max-height:460px;overflow:auto;border:1px solid var(--bd);border-radius:6px}
+.badge{padding:1px 7px;border-radius:9px;font-size:11.5px;white-space:nowrap}
+.s-proposé{background:#5c4a12;color:#ffd866}.s-appliqué{background:#14532d;color:#86efac}.s-refusé{background:#5b1c1c;color:#fca5a5}
+.scroll{max-height:640px;overflow-y:auto}
+.rb{display:flex;height:20px;border-radius:4px;overflow:hidden;background:#232831;min-width:0}
+.rb i{display:block;height:100%;font-style:normal;font-size:11px;line-height:20px;text-align:center;color:#0b1220;overflow:hidden}
+.rrow{display:grid;grid-template-columns:150px 1fr 60px;gap:8px;align-items:center;margin:4px 0;font-size:13px}
+.vr{padding:1px 7px;border-radius:9px;font-size:11.5px;white-space:nowrap;color:#0b1220}
+#r-tab td:nth-child(6),#r-tab td:nth-child(7){min-width:260px}
+</style></head><body>
+<header><h1>Le ZOO — Tableau de bord de l'équilibrage</h1>
+<div class="sub">Généré le __DATE__ · Forge 1.20.1 · sources : balance/donnees/*.csv et balance/journal.csv · régénérer : <code>python balance/tableau.py</code></div></header>
+<div class="kpis" id="kpis"></div>
+<nav><a href="#s-revue">Revue ligne par ligne</a><a href="#s-courbe">Courbe puissance/effort</a><a href="#s-pics">Pics par voie et mod</a><a href="#s-verdicts">Verdicts par palier</a><a href="#s-eco">Économie</a><a href="#s-menaces">Menaces</a><a href="#s-fix">À corriger</a><a href="#s-journal">Journal</a></nav>
+
+<section id="s-revue"><h2>Revue ligne par ligne</h2>
+<div class="help">Chaque ligne du modèle a été relue à la main (code, configs, recalcul). Le verdict revu dit ce que vaut le verdict du modèle : <b>confirmé</b> (le défaut est réel), <b>exagéré</b> (réel mais moins grave : voir le palier réel), <b>faux</b> (le modèle se trompe), <b>artefact</b> (effet du calcul, pas du jeu), <b>utilitaire</b> (pas de puissance à juger). Faux, artefact et utilitaire n'ont plus de correctif proposé.</div>
+<div id="r-bars"></div><div class="lg" id="lg-r"></div>
+<div class="bar"><select id="rdom"></select><select id="rver"></select><input type="text" id="rq" placeholder="rechercher (nom, mod, explication)…"><span class="sub" id="rcount"></span></div>
+<div class="tw" style="max-height:620px"><table id="r-tab"></table></div></section>
+
+<section id="s-courbe"><h2>Puissance en fonction de l'effort</h2>
+<div class="help">Chaque point est un objet ou un sort. À gauche le coût d'obtention (palier d'effort T0 à T5), en hauteur sa puissance réelle, sur la même échelle. Un objet bien réglé suit la diagonale ; la bande verte est la zone « sur la courbe ». Au-dessus de la bande l'objet est trop fort pour son prix, en dessous il ne vaut pas son effort. Le plafond voulu est 5 (T5). Cliquer sur la légende masque un verdict.</div>
+<div class="bar"><span id="lens1"></span>
+<select id="fmod"></select><select id="fsrc"></select><input type="text" id="fq" placeholder="rechercher un nom…">
+<label><input type="checkbox" id="futil"> inclure les utilitaires (sans score)</label><span class="sub" id="fcount"></span></div>
+<div class="lg" id="lg1"></div><div class="sub">Contour pointillé : point dont la revue dit « faux » ou « artefact » (le score du modèle ne vaut pas).</div><div id="c1"></div><div class="sub" id="bande"></div></section>
+
+<section id="s-pics"><h2>Pic de puissance par voie et par mod</h2>
+<div class="help">Le meilleur score atteignable. La zone verte (4 à 6) est la cible autour du plafond T5 = 5 : au-delà, la voie dépasse ce que le pack veut ; en dessous, elle n'atteint pas le sommet.</div>
+<div class="bar"><span id="lens2"></span><span id="kind"></span></div><div class="scroll" id="c2"></div></section>
+
+<section id="s-verdicts"><h2>Répartition des verdicts par palier d'effort</h2>
+<div class="help">Pour chaque palier d'effort, combien d'entrées tombent dans chaque verdict. Suit les filtres et la bascule PvE/JcJ de la première courbe.</div>
+<div id="c3"></div><div class="lg" id="lg3"></div></section>
+
+<section id="s-eco"><h2>Économie : heures réelles contre heures prévues</h2>
+<div class="help">Chaque point est une source (marchand, coffre, prime, portail…). Abscisse : heures de jeu que la grille de prix prévoit ; ordonnée : heures réellement nécessaires pour la première unité. Sous la diagonale la source rapporte plus vite que prévu ; sous la ligne orange elle va plus de 3 fois plus vite (à corriger). Les boucles (gain qui se réinvestit) sont en rouge.</div>
+<div class="bar"><select id="etype"></select><span class="sub" id="ecount"></span></div>
+<div class="lg" id="lg4"></div><div id="c4"></div></section>
+
+<section id="s-menaces"><h2>Menaces : zone et palier requis</h2>
+<div class="help">Chaque cercle regroupe les monstres d'une zone (colonne, T0 à T5) dont le palier de matériel requis est celui de la ligne. La taille compte le nombre. Rouge : requis ≥ 2 paliers au-dessus de la zone, orange : +1, vert : cohérent, bleu : trivial. Cliquer un cercle liste ses menaces. Trio : calcul provisoire (trois joueurs frappent chacun 2,5 fois/s), qui surestime le trio face aux élites ; la vue Solo fait foi.</div>
+<div class="bar"><span id="lens5"></span></div><div id="c5"></div>
+<div class="sub" id="m-titre"></div><div class="tw" style="max-height:320px"><table id="m-tab"></table></div></section>
+
+<section id="s-fix"><h2>À corriger</h2>
+<div class="help">Toutes les lignes pour lesquelles un correctif existe. Clic sur un en-tête pour trier. Le statut se règle dans la colonne <code>statut</code> des CSV (proposé, appliqué, refusé).</div>
+<div class="bar"><select id="gdom"></select><select id="gst"></select><input type="text" id="gq" placeholder="filtrer…"><span class="sub" id="gcount"></span></div>
+<div class="tw"><table id="g-tab"></table></div></section>
+
+<section id="s-journal"><h2>Journal des changements</h2>
+<div class="tw"><table id="j-tab"></table></div></section>
+<div id="tip"></div>
+
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const fr=(v,n=1)=>v==null?'—':(+v).toFixed(n).replace('.',',').replace('-','−');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const VC={'god':'#ff4d6d','au-dessus':'#ffa94d','sur la courbe':'#51cf66','en dessous':'#74c0fc','garbage':'#868e99','utilitaire':'#4b5260'};
+const VORD=Object.keys(VC);
+const Tn=v=>v==null?'—':v>=6?'T5+':'T'+v;
+function el(tag,at,par,txt){const e=document.createElementNS(NS,tag);for(const k in at)(k==='fill'&&tag==='text')?e.style.fill=at[k]:e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;if(par)par.appendChild(e);return e}
+const tip=$('tip');
+function tipOn(html,ev){tip.innerHTML=html;tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;
+ tip.style.left=Math.min(ev.clientX+14,innerWidth-w-8)+'px';tip.style.top=Math.min(ev.clientY+14,innerHeight-h-8)+'px'}
+const tipOff=()=>tip.style.display='none';
+function hover(g,fn){g.addEventListener('mousemove',e=>{const d=e.target.__d;d?tipOn(fn(d),e):tipOff()});g.addEventListener('mouseleave',tipOff)}
+function toggle(host,opts,cur,cb){host.innerHTML='';opts.forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;if(k===cur)b.className='on';
+ b.onclick=()=>{[...host.children].forEach(c=>c.className='');b.className='on';cb(k)};host.appendChild(b)})}
+function legend(host,items,hidden,cb){host.innerHTML='';items.forEach(([k,c,l])=>{const s=document.createElement('span');s.innerHTML=`<i style="background:${c}"></i>${esc(l||k)}`;
+ if(hidden&&hidden.has(k))s.className='off';s.onclick=()=>{if(!hidden)return;hidden.has(k)?hidden.delete(k):hidden.add(k);s.className=hidden.has(k)?'off':'';cb()};host.appendChild(s)})}
+
+/* ---------- graphique générique (axes, grille, points) ---------- */
+function plot(host,o){
+ const W=o.w||980,H=o.h||520,ml=54,mr=18,mt=14,mb=42;host.innerHTML='';
+ const svg=el('svg',{viewBox:`0 0 ${W} ${H}`},host);
+ const f=(v,a,b,l)=>l?(Math.log(v)-Math.log(a))/(Math.log(b)-Math.log(a)):(v-a)/(b-a);
+ const sx=v=>ml+f(v,o.x0,o.x1,o.xlog)*(W-ml-mr), sy=v=>H-mb-f(v,o.y0,o.y1,o.ylog)*(H-mt-mb);
+ o.xt.forEach(([v,l])=>{el('line',{x1:sx(v),x2:sx(v),y1:mt,y2:H-mb,stroke:'#2c313b'},svg);el('text',{x:sx(v),y:H-mb+15,'text-anchor':'middle'},svg,l)});
+ o.yt.forEach(([v,l])=>{el('line',{x1:ml,x2:W-mr,y1:sy(v),y2:sy(v),stroke:'#2c313b'},svg);el('text',{x:ml-6,y:sy(v)+4,'text-anchor':'end'},svg,l)});
+ el('text',{x:(ml+W-mr)/2,y:H-6,'text-anchor':'middle'},svg,o.xl);
+ el('text',{transform:`translate(13 ${(mt+H-mb)/2}) rotate(-90)`,'text-anchor':'middle'},svg,o.yl);
+ if(o.under)o.under(svg,sx,sy,W-mr,ml,mt,H-mb);
+ const g=el('g',{},svg);
+ for(const p of o.pts){const c=el('circle',{cx:sx(p.x).toFixed(1),cy:sy(p.y).toFixed(1),r:p.r||4,fill:p.c,'fill-opacity':p.dash?.06:.55,stroke:p.c,'stroke-opacity':.9,'stroke-width':p.dash?1.3:.6},g);if(p.dash)c.setAttribute('stroke-dasharray','2 2');c.__d=p.d}
+ hover(g,o.tip);return svg}
+
+/* ---------- état et filtres ---------- */
+const S={lens:'pve',hid:new Set(['utilitaire']),pic:'pve',kind:'voies',mlens:'solo',mcell:null};
+const P=D.P,RINV=new Set(['faux','artefact']);
+const dom=r=>r.s==='Equipement2'?'Equipement':r.s;
+const vk=r=>S.lens==='pve'?r.vv:r.vp, sk=r=>S.lens==='pve'?r.sv:r.sp, ek=r=>S.lens==='pve'?r.ev:r.ep;
+const hashj=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return ((h>>>0)%1000)/1000-.5};
+function filt(){const m=$('fmod').value,s=$('fsrc').value,q=$('fq').value.toLowerCase(),u=$('futil').checked;
+ return P.filter(r=>(m==='*'||r.m===m)&&(s==='*'||r.s===s)&&(!q||(r.n+' '+r.i).toLowerCase().includes(q))&&(u||vk(r)!=='utilitaire')&&!S.hid.has(vk(r)))}
+function opts(sel,vals,all){sel.innerHTML=`<option value="*">${all}</option>`+vals.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('')}
+function counts(key){const c={};P.forEach(r=>c[key(r)]=(c[key(r)]||0)+1);return c}
+const cm=counts(r=>r.m),cs=counts(r=>r.s);
+opts($('fmod'),Object.keys(cm).sort().map(k=>[k,`${k} (${cm[k]})`]),'tous les mods');
+opts($('fsrc'),Object.keys(cs).sort().map(k=>[k,`${k} (${cs[k]})`]),'toutes les sources');
+
+/* ---------- 1. courbe ---------- */
+function drawCourbe(){
+ const rows=filt(),[lo,hi]=D.bandes[S.lens];const T=[0,1,2,3,4,5];
+ const pts=rows.filter(r=>sk(r)!=null&&r.p!=null).map(r=>({x:r.p+hashj(r.i+r.n)*.6,y:sk(r),c:VC[vk(r)],dash:RINV.has(r.vr),d:r}));
+ $('fcount').textContent=`${pts.length} points affichés`;
+ plot($('c1'),{x0:-.5,x1:5.5,y0:-9,y1:10.2,xt:T.map(t=>[t,'T'+t]),yt:[-8,-6,-4,-2,0,2,4,5,6,8,10].map(v=>[v,String(v).replace('-','−')]),
+  xl:'palier d\'effort (coût d\'obtention)',yl:'score de puissance (échelle des paliers)',pts,
+  under:(svg,sx,sy)=>{
+   el('polygon',{points:`${sx(-.5)},${sy(-.5+hi)} ${sx(5.5)},${sy(5.5+hi)} ${sx(5.5)},${sy(5.5+lo)} ${sx(-.5)},${sy(-.5+lo)}`,fill:'#51cf66','fill-opacity':.14},svg);
+   el('line',{x1:sx(-.5),y1:sy(-.5),x2:sx(5.5),y2:sy(5.5),stroke:'#51cf66','stroke-dasharray':'5 4',opacity:.7},svg);
+   el('line',{x1:sx(-.5),x2:sx(5.5),y1:sy(5),y2:sy(5),stroke:'#ff4d6d','stroke-dasharray':'2 4'},svg);
+   el('text',{x:sx(-.45),y:sy(5)-4,fill:'#ff8da1'},svg,'plafond T5 = 5')},
+  tip:r=>`<b>${esc(r.n)}</b><br><span class="mu">${esc(r.m)} · ${esc(r.s)} · ${esc(r.c)}</span><br>palier d'effort T${r.p} · score ${fr(sk(r))} (écart ${fr(ek(r))})<br>PvE : ${esc(r.vv)} · JcJ : ${esc(r.vp)}`+(r.vr?`<br><b>revue : ${esc(r.vr)}</b>${r.pr?' · '+esc(r.pr):''}<br>${esc(r.ex.slice(0,320))}`:'')+(r.fx&&valide(r)?`<br><span class="mu">correctif [${esc(r.st||'proposé')}] :</span> ${esc((r.cr||r.fx).slice(0,260))}`:'')});
+ $('bande').textContent=`Bande verte « sur la courbe » (déduite des verdicts, ${S.lens==='pve'?'PvE':'JcJ'}) : écart entre ${fr(lo,2)} et +${fr(hi,2)} palier par rapport à la diagonale. Au-dessus : « au-dessus » puis « god » ; en dessous : « en dessous » puis « garbage ».`;
+ drawVerdicts()}
+toggle($('lens1'),[['pve','PvE'],['pvp','JcJ']],'pve',k=>{S.lens=k;drawCourbe();drawPics()});
+['fmod','fsrc','futil'].forEach(i=>$(i).onchange=drawCourbe);$('fq').oninput=drawCourbe;
+legend($('lg1'),VORD.map(k=>[k,VC[k]]),S.hid,drawCourbe);
+
+/* ---------- 2. pics ---------- */
+function drawPics(){
+ const L=S.lens;let rows;
+ if(S.kind==='voies')rows=D.V.map(v=>({l:v.v,v:L==='pve'?v.pv:v.pp,t:esc(v.n)}));
+ else{const best={};P.forEach(r=>{const s=sk(r);if(s!=null&&(!best[r.m]||s>best[r.m].s))best[r.m]={s,n:r.n}});
+  rows=Object.entries(best).map(([m,b])=>({l:m,v:b.s,t:'pic : '+esc(b.n)}))}
+ rows=rows.filter(r=>r.v!=null).sort((a,b)=>b.v-a.v);
+ const W=980,ml=230,mr=50,rh=20,mt=8,mb=30,H=mt+mb+rows.length*rh,x0=Math.min(0,...rows.map(r=>r.v))-.3,x1=Math.max(10,...rows.map(r=>r.v))+.3;
+ const sx=v=>ml+(v-x0)/(x1-x0)*(W-ml-mr);const host=$('c2');host.innerHTML='';const svg=el('svg',{viewBox:`0 0 ${W} ${H}`},host);
+ el('rect',{x:sx(4),y:mt,width:sx(6)-sx(4),height:rows.length*rh,fill:'#51cf66','fill-opacity':.14},svg);
+ for(let v=Math.ceil(x0);v<=x1;v++){el('line',{x1:sx(v),x2:sx(v),y1:mt,y2:H-mb,stroke:'#2c313b'},svg);el('text',{x:sx(v),y:H-mb+14,'text-anchor':'middle'},svg,String(v).replace('-','−'))}
+ el('line',{x1:sx(5),x2:sx(5),y1:mt,y2:H-mb,stroke:'#ff4d6d','stroke-width':1.5},svg);el('text',{x:sx(5)+4,y:H-mb+26,fill:'#ff8da1'},svg,'plafond T5 = 5');
+ const g=el('g',{},svg);
+ rows.forEach((r,i)=>{const y=mt+i*rh,c=r.v>6?'#ffa94d':r.v>=4?'#51cf66':'#74c0fc';
+  el('text',{x:ml-6,y:y+14,'text-anchor':'end'},svg,r.l.length>34?r.l.slice(0,33)+'…':r.l);
+  const b=el('rect',{x:Math.min(sx(0),sx(r.v)),y:y+2,width:Math.abs(sx(r.v)-sx(0)),height:rh-5,fill:c,'fill-opacity':.8,rx:2},g);b.__d=r;
+  el('text',{x:sx(Math.max(r.v,0))+4,y:y+14},svg,fr(r.v))});
+ hover(g,r=>`<b>${esc(r.l)}</b> : ${fr(r.v)}<br><span class="mu">${r.t}</span>`)}
+toggle($('lens2'),[['pve','PvE'],['pvp','JcJ']],'pve',k=>{S.lens=k;drawCourbe();drawPics();[...$('lens1').children].forEach((b,i)=>b.className=(i===(k==='pve'?0:1))?'on':'')});
+toggle($('kind'),[['voies','Voies'],['mods','Mods']],'voies',k=>{S.kind=k;drawPics()});
+
+/* ---------- 3. verdicts par palier ---------- */
+function drawVerdicts(){
+ const rows=filt(),W=980,H=380,ml=54,mr=18,mt=14,mb=36;const cnt=[0,1,2,3,4,5].map(()=>({}));
+ rows.forEach(r=>{if(r.p!=null)cnt[r.p][vk(r)]=(cnt[r.p][vk(r)]||0)+1});
+ const tot=cnt.map(c=>Object.values(c).reduce((a,b)=>a+b,0)),mx=Math.max(1,...tot);
+ const host=$('c3');host.innerHTML='';const svg=el('svg',{viewBox:`0 0 ${W} ${H}`},host);
+ const sy=v=>H-mb-v/mx*(H-mt-mb),bw=(W-ml-mr)/6;
+ for(let i=0;i<=4;i++){const v=Math.round(mx*i/4);el('line',{x1:ml,x2:W-mr,y1:sy(v),y2:sy(v),stroke:'#2c313b'},svg);el('text',{x:ml-6,y:sy(v)+4,'text-anchor':'end'},svg,v)}
+ const g=el('g',{},svg);
+ cnt.forEach((c,p)=>{let a=0;const x=ml+p*bw+bw*.15;VORD.forEach(v=>{const n=c[v]||0;if(!n)return;
+  const r=el('rect',{x,y:sy(a+n),width:bw*.7,height:sy(a)-sy(a+n),fill:VC[v],'fill-opacity':.85},g);r.__d={v,n,p,t:tot[p]};
+  if(sy(a)-sy(a+n)>13)el('text',{x:x+bw*.35,y:sy(a+n/2)+4,'text-anchor':'middle',fill:'#0b1220','pointer-events':'none'},svg,n);a+=n});
+  el('text',{x:x+bw*.35,y:H-mb+16,'text-anchor':'middle'},svg,'T'+p+' ('+tot[p]+')')});
+ hover(g,d=>`<b>T${d.p}</b> · ${esc(d.v)} : ${d.n} sur ${d.t}`);
+ legend($('lg3'),VORD.map(k=>[k,VC[k]]),null)}
+
+/* ---------- 4. économie ---------- */
+const E=D.E,HF=/UNDERCOSTED|ABONDANT|MAL PRIX|DUPE|BOUCLE|hors fourchette/;
+const ecat=r=>r.b?'boucle':HF.test(r.v)?'hors fourchette':r.v.startsWith('OK')?'OK':'autre';
+const EC={'boucle':'#ff4d6d','hors fourchette':'#ffa94d','OK':'#4dabf7','autre':'#868e99'};
+const eh=r=>r.h1??r.hu;
+const ety=[...new Set(E.map(r=>r.t))].sort();
+opts($('etype'),ety.map(t=>[t,t]),'tous les types');$('etype').onchange=drawEco;
+const EH=new Set();legend($('lg4'),Object.keys(EC).map(k=>[k,EC[k]]),EH,drawEco);
+function drawEco(){
+ const t=$('etype').value,rows=E.filter(r=>(t==='*'||r.t===t)&&!EH.has(ecat(r))&&eh(r)>0);const fl=.2;
+ const pts=rows.map(r=>({x:Math.max(fl,r.hg||0)*(1+hashj(r.id)*.12),y:Math.max(.035,eh(r)),c:EC[ecat(r)],r:5,d:r}));
+ $('ecount').textContent=`${pts.length} sources affichées (grille à 0 h placée à ${fl} h)`;
+ const dec=[.1,1,10,100,1000];
+ plot($('c4'),{x0:.1,x1:300,y0:.03,y1:300,xlog:1,ylog:1,xt:dec.map(v=>[v,v+' h']),yt:dec.map(v=>[v,v+' h']),
+  xl:'heures prévues par la grille de prix',yl:'heures réelles (première unité)',pts,
+  under:(svg,sx,sy)=>{el('line',{x1:sx(.1),y1:sy(.1),x2:sx(300),y2:sy(300),stroke:'#51cf66','stroke-dasharray':'5 4',opacity:.7},svg);
+   el('line',{x1:sx(.1),y1:sy(.1/3),x2:sx(300),y2:sy(100),stroke:'#ffa94d','stroke-dasharray':'2 4'},svg);
+   el('text',{x:sx(.12),y:sy(.12)-6,fill:'#7bd88f'},svg,'prévu = réel');el('text',{x:sx(30),y:sy(30/3)+16,fill:'#ffc078'},svg,'3× plus rapide que prévu')},
+  tip:r=>`<b>${esc(r.n.slice(0,90))}</b><br><span class="mu">${esc(r.t)} · ${esc(r.m)} · ${esc(r.id.slice(0,70))}</span><br>grille ${fr(r.hg)} h · réel ${fr(eh(r),2)} h · rendement ${fr(r.re,2)}${r.b?' · <b style="color:#ff8da1">boucle '+esc(r.b)+'</b>':''}<br>${esc(r.v)}`+(r.vr?`<br><b>revue : ${esc(r.vr)}</b> · ${esc(r.ex.slice(0,260))}`:'')+(r.fi&&r.st?`<br><span class="mu">correctif [${esc(r.st)}] :</span> ${esc(r.k?r.k+' : '+r.av.slice(0,80)+' → '+r.ap.slice(0,120):r.fi)}`:'')})}
+
+/* ---------- 5. menaces ---------- */
+const M=D.M,mkey=m=>S.mlens==='solo'?m.so:m.tr;
+const mcol=e=>e>=2?'#ff4d6d':e===1?'#ffa94d':e>=-1?'#51cf66':'#74c0fc';
+function drawMenaces(){
+ const cell={};M.forEach(m=>{const k=m.z+'|'+mkey(m);(cell[k]=cell[k]||[]).push(m)});
+ const W=980,H=470,ml=60,mr=18,mt=14,mb=40,cw=(W-ml-mr)/6,ch=(H-mt-mb)/7,host=$('c5');host.innerHTML='';const svg=el('svg',{viewBox:`0 0 ${W} ${H}`},host);
+ for(let z=0;z<6;z++)el('text',{x:ml+(z+.5)*cw,y:H-mb+16,'text-anchor':'middle'},svg,'zone T'+z);
+ for(let r=0;r<7;r++)el('text',{x:ml-8,y:H-mb-(r+.5)*ch+4,'text-anchor':'end'},svg,Tn(r));
+ el('text',{x:(ml+W-mr)/2,y:H-4,'text-anchor':'middle'},svg,'palier de la zone');
+ el('text',{transform:`translate(13 ${(mt+H-mb)/2}) rotate(-90)`,'text-anchor':'middle'},svg,'palier requis '+(S.mlens==='solo'?'en solo':'à trois'));
+ for(let r=0;r<7;r++)for(let z=0;z<6;z++)el('rect',{x:ml+z*cw,y:H-mb-(r+1)*ch,width:cw,height:ch,fill:r===z?'#51cf66':'none','fill-opacity':.07,stroke:'#2c313b'},svg);
+ const mx=Math.max(...Object.values(cell).map(a=>a.length)),g=el('g',{},svg);
+ for(const k in cell){const [z,r]=k.split('|').map(Number),a=cell[k],R=6+Math.sqrt(a.length/mx)*Math.min(cw,ch)*.4;
+  const c=el('circle',{cx:ml+(z+.5)*cw,cy:H-mb-(r+.5)*ch,r:R,fill:mcol(r-z),'fill-opacity':.6,stroke:mcol(r-z),'stroke-width':S.mcell===k?3:1},g);c.__d={k,a,z,r};
+  c.style.cursor='pointer';c.onclick=()=>{S.mcell=k;drawMenaces()};
+  el('text',{x:ml+(z+.5)*cw,y:H-mb-(r+.5)*ch+4,'text-anchor':'middle',fill:'#fff','font-weight':600,'pointer-events':'none'},svg,a.length)}
+ hover(g,d=>`<b>${d.a.length} menace(s)</b> · zone T${d.z}, requis ${Tn(d.r)}<br><span class="mu">${esc(d.a.slice(0,6).map(m=>m.n).join(', '))}${d.a.length>6?'…':''}</span>`);
+ let L,t;if(S.mcell){const [z,r]=S.mcell.split('|').map(Number);L=cell[S.mcell]||[];t=`Zone T${z}, requis ${Tn(r)} : ${L.length} menace(s)`}
+ else{L=M.filter(m=>m.so-m.z>=2);t=`Hors palier (requis solo ≥ 2 paliers au-dessus de la zone) : ${L.length} menace(s) — cliquer un cercle pour une case précise`}
+ $('m-titre').textContent=t;
+ L=L.slice().sort((a,b)=>(b.so-b.z)-(a.so-a.z)||a.n.localeCompare(b.n));
+ $('m-tab').innerHTML='<tr><th>Menace</th><th>Mod</th><th>Catégorie</th><th>Zone</th><th>Solo</th><th>Trio</th><th>TTK solo</th></tr>'+
+  L.map(m=>`<tr><td>${esc(m.n)}</td><td>${esc(m.m)}</td><td>${esc(m.c)}</td><td>T${m.z}</td><td>${Tn(m.so)}</td><td>${Tn(m.tr)}</td><td>${m.tt?esc(m.tt)+' s':'—'}</td></tr>`).join('')}
+toggle($('lens5'),[['solo','Solo'],['trio','Trio']],'solo',k=>{S.mlens=k;S.mcell=null;drawMenaces()});
+
+/* ---------- 6. à corriger ---------- */
+const G=[];
+/* correctif encore valide : non revu, confirmé ou exagéré (ou déjà décidé : appliqué/refusé) ; correctif_revu prime */
+const valide=r=>!['faux','artefact','utilitaire'].includes(r.vr)||r.st==='appliqué'||r.st==='refusé';
+P.filter(r=>(r.fx||r.cr)&&valide(r)).forEach(r=>{const e=[r.ev,r.ep].filter(x=>x!=null).sort((a,b)=>Math.abs(b)-Math.abs(a))[0];
+ G.push({dom:dom(r),obj:r.n+' ('+r.m+')',ver:r.vr?r.vv+' / '+r.vp+' → revu : '+r.vr+(r.pr?' ('+r.pr+')':''):r.vv+' / '+r.vp,ec:e??null,fx:r.cr||r.fx,st:r.st||'proposé'})});
+E.filter(r=>(r.st||r.cr)&&valide(r)).forEach(r=>G.push({dom:'Économie',obj:r.n.slice(0,100),ver:r.vr?r.v+' → revu : '+r.vr:r.v,ec:r.ec,fx:r.cr||(r.k?r.k+' : '+r.av+' → '+r.ap+(r.se&&r.se!=='—'?' | '+r.se:''):r.co)+' ['+r.fi.split('/').slice(-1)[0]+']',st:r.st||'proposé'}));
+M.filter(r=>r.cr&&valide(r)).forEach(r=>G.push({dom:'Menaces',obj:r.n+' ('+r.m+')',ver:`solo ${Tn(r.so)} / zone T${r.z} → revu : ${r.vr}${r.pr?' ('+r.pr+')':''}`,ec:r.so-r.z,fx:r.cr,st:r.st||'proposé'}));
+const COLS=[['dom','Domaine'],['obj','Objet'],['ver','Verdict'],['ec','Écart'],['fx','Correctif'],['st','Statut']];
+const GS={k:'ec',d:-1};
+opts($('gdom'),[...new Set(G.map(r=>r.dom))].sort().map(d=>[d,d]),'tous les domaines');
+opts($('gst'),[...new Set(G.map(r=>r.st))].sort().map(d=>[d,d]),'tous les statuts');
+function drawFix(){
+ const d=$('gdom').value,s=$('gst').value,q=$('gq').value.toLowerCase();
+ const L=G.filter(r=>(d==='*'||r.dom===d)&&(s==='*'||r.st===s)&&(!q||Object.values(r).join(' ').toLowerCase().includes(q)));
+ L.sort((a,b)=>{const x=a[GS.k],y=b[GS.k];if(x==null||y==null)return (x==null)-(y==null);return GS.d*(GS.k==='ec'?Math.abs(x)-Math.abs(y):typeof x==='number'?x-y:String(x).localeCompare(y))});
+ $('gcount').textContent=L.length+' ligne(s)';
+ const th=COLS.map(([k,l])=>`<th data-k="${k}">${l}${GS.k===k?(GS.d>0?' ▲':' ▼'):''}</th>`).join('');
+ $('g-tab').innerHTML=`<tr>${th}</tr>`+L.map(r=>`<tr><td>${esc(r.dom)}</td><td>${esc(r.obj)}</td><td>${esc(r.ver)}</td><td>${r.ec==null?'—':(r.ec>0?'+':'')+fr(r.ec)}</td><td>${esc(r.fx.slice(0,420))}</td><td><span class="badge s-${esc(r.st)}">${esc(r.st)}</span></td></tr>`).join('');
+ $('g-tab').querySelectorAll('th').forEach(h=>h.onclick=()=>{const k=h.dataset.k;GS.d=GS.k===k?-GS.d:-1;GS.k=k;drawFix()})}
+['gdom','gst'].forEach(i=>$(i).onchange=drawFix);$('gq').oninput=drawFix;
+
+/* ---------- revue ligne par ligne ---------- */
+const RV=[];
+P.forEach(r=>r.vr&&RV.push({dom:dom(r),n:r.n,m:r.m,vm:r.vv+' / '+r.vp,vr:r.vr,pr:r.pr,ex:r.ex,fx:r.cr,sr:r.sr,ce:r.ce2}));
+E.forEach(r=>r.vr&&RV.push({dom:'Économie',n:r.n.slice(0,100),m:r.m,vm:r.v,vr:r.vr,pr:r.pr,ex:r.ex,fx:r.cr,sr:r.sr,ce:r.ce2}));
+M.forEach(r=>r.vr&&RV.push({dom:'Menaces',n:r.n,m:r.m,vm:`solo ${Tn(r.so)} / zone T${r.z}`,vr:r.vr,pr:r.pr,ex:r.ex,fx:r.cr,sr:r.sr,ce:r.ce2}));
+const RORD=['confirmé','exagéré','faux','artefact','utilitaire'],rk=v=>{const i=RORD.indexOf(v);return i<0?99:i};
+const RC={'confirmé':'#ff6b6b','exagéré':'#ffa94d','faux':'#74c0fc','artefact':'#9aa3b2','utilitaire':'#5b6474','non vérifié':'#b197fc'};
+const RDOM=[...new Set(RV.map(r=>r.dom))];
+(function(){
+ let h='';
+ RDOM.concat('*').forEach(d=>{const L=RV.filter(r=>d==='*'||r.dom===d),n=L.length;
+  const seg=RORD.concat([...new Set(L.map(r=>r.vr))].filter(v=>!RORD.includes(v))).map(v=>{const c=L.filter(r=>r.vr===v).length;
+   return c?`<i style="width:${c/n*100}%;background:${RC[v]||'#b197fc'}" title="${esc(v)} : ${c}">${c/n>.04?c:''}</i>`:''}).join('');
+  h+=`<div class="rrow"><span>${d==='*'?'<b>Total</b>':esc(d)}</span><div class="rb">${seg}</div><span class="sub">${n} lignes</span></div>`});
+ $('r-bars').innerHTML=h;
+ legend($('lg-r'),Object.keys(RC).map(k=>[k,RC[k]]),null)})();
+opts($('rdom'),RDOM.map(d=>[d,d]),'tous les domaines');
+opts($('rver'),Object.keys(RC).filter(v=>RV.some(r=>r.vr===v)).map(v=>[v,v]),'tous les verdicts revus');
+function drawRevue(){
+ const d=$('rdom').value,v=$('rver').value,q=$('rq').value.toLowerCase();
+ const L=RV.filter(r=>(d==='*'||r.dom===d)&&(v==='*'||r.vr===v)&&(!q||(r.n+' '+r.m+' '+r.ex+' '+r.fx).toLowerCase().includes(q)))
+  .sort((a,b)=>rk(a.vr)-rk(b.vr)||a.n.localeCompare(b.n));
+ $('rcount').textContent=L.length+' ligne(s)';
+ $('r-tab').innerHTML='<tr>'+['Nom','Mod','Verdict modèle → revu','Palier réel','Domaine','Explication','Correctif','Source','Certitude'].map(k=>`<th>${k}</th>`).join('')+'</tr>'+
+  L.map(r=>`<tr><td>${esc(r.n)}</td><td>${esc(r.m)}</td><td>${esc(r.vm)} → <span class="vr" style="background:${RC[r.vr]||'#b197fc'}">${esc(r.vr)}</span></td><td>${esc(r.pr)}</td><td>${esc(r.dom)}</td><td>${esc(r.ex)}</td><td>${esc(r.fx)}</td><td>${esc(r.sr)}</td><td>${esc(r.ce)}</td></tr>`).join('')}
+['rdom','rver'].forEach(i=>$(i).onchange=drawRevue);$('rq').oninput=drawRevue;
+
+/* ---------- journal ---------- */
+const J=D.J.slice().sort((a,b)=>b.date.localeCompare(a.date));
+$('j-tab').innerHTML='<tr>'+['date','domaine','cible','fichier','cle','avant','apres','raison','sens'].map(k=>`<th>${k}</th>`).join('')+'</tr>'+
+ J.map(r=>'<tr>'+['date','domaine','cible','fichier','cle','avant','apres','raison','sens'].map(k=>`<td>${esc(r[k])}</td>`).join('')+'</tr>').join('');
+
+/* ---------- chiffres clés ---------- */
+(function(){
+ const noted=P.filter(r=>r.vv!=='utilitaire'||r.vp!=='utilitaire').length;
+ const c=(k,v)=>P.filter(r=>r[k]===v).length;
+ const fx=G.filter(r=>r.st==='proposé').length,ap=G.filter(r=>r.st==='appliqué').length;
+ const hf=E.filter(r=>HF.test(r.v)).length,bo=E.filter(r=>r.b).length,hp=M.filter(m=>m.so-m.z>=2).length;
+ const K=[[P.length,'entrées de puissance',`dont ${noted} notées (reste : utilitaires)`],
+  [c('vv','god')+' / '+c('vp','god'),'god PvE / JcJ','trop fort pour son palier'],
+  [c('vv','au-dessus')+' / '+c('vp','au-dessus'),'au-dessus PvE / JcJ',''],
+  [c('vv','en dessous')+' / '+c('vp','en dessous'),'en dessous PvE / JcJ',''],
+  [c('vv','garbage')+' / '+c('vp','garbage'),'garbage PvE / JcJ','ne vaut pas son effort'],
+  [E.length,'sources économiques',hf+' hors fourchette'],[bo,'boucles économiques','gain qui se réinvestit'],
+  [RV.length,'lignes revues',`dont ${RV.filter(r=>r.vr==='confirmé').length} confirmées`],
+  [hp,'menaces hors palier',`sur ${M.length} menaces (requis ≥ zone + 2)`],[fx,'correctifs proposés',ap+' appliqué(s)']];
+ $('kpis').innerHTML=K.map(([b,l,s])=>`<div class="kpi"><b>${b}</b><span>${l}</span><small class="sub">${s}</small></div>`).join('')})();
+
+drawCourbe();drawPics();drawEco();drawMenaces();drawFix();drawRevue();
+</script></body></html>

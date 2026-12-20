@@ -3,8 +3,8 @@
 	"Shield Durability" = 672
 	"Shield Bullet Damage" = 8.0
 	"Shield Bullet Explosion Size" = 2.0
-	"Shield Bullet Levitation Length" = 100
-	"Shield Bullet Levitation Level" = 3
+	"Shield Bullet Levitation Length" = 40
+	"Shield Bullet Levitation Level" = 0
 	"Shield Shoot Cooldown" = 200
 	"Shield Bullet Griefing" = false
 	"Shield Bullet Griefing Drops Blocks" = true

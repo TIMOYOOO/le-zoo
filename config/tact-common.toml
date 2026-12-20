@@ -166,7 +166,7 @@ subterranodonFlightMeterUsageSpeed = 1.0
 	# Damage amount for melee attack with Ortholance.
 	#
 	#Range: 0.0 ~ 10000.0
-	ortholanceMeleeDamage = 5.0
+	ortholanceMeleeDamage = 9.0
 
 ["Extinction Spear Options"]
 	#----------------------------------
@@ -216,13 +216,13 @@ subterranodonFlightMeterUsageSpeed = 1.0
 	# Rate of damage for Raygun normally.
 	#
 	#Range: 0.0 ~ 1000.0
-	raygunNormalDamage = 1.5
+	raygunNormalDamage = 2.25
 	#----------------------------------
 	#
 	# Rate of damage for Raygun when gamma enchanted.
 	#
 	#Range: 0.0 ~ 1000.0
-	raygunGammaDamage = 2.0
+	raygunGammaDamage = 3.0
 
 ["Shot Gum Options"]
 	#----------------------------------

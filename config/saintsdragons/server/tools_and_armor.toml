@@ -9,7 +9,7 @@
 	#Range: 0.0 ~ 100.0
 	worldrootPickaxeAttackSpeed = 1.2
 	#Range: 0.0 ~ 100000.0
-	worldrootAxeAttackDamage = 9.8
+	worldrootAxeAttackDamage = 10.0
 	#Range: 0.0 ~ 100.0
 	worldrootAxeAttackSpeed = 1.0
 	#Range: 0.0 ~ 100000.0
@@ -27,7 +27,7 @@
 	#Range: 0.0 ~ 100000.0
 	bloodTempestKatanaAttackDamage = 9.0
 	#Range: 0.0 ~ 100.0
-	bloodTempestKatanaAttackSpeed = 3.0
+	bloodTempestKatanaAttackSpeed = 2.0
 	#Range: 0.0 ~ 100.0
 	bloodTempestKatanaEntityReach = 5.0
 	#Range: 0.0 ~ 1000.0
@@ -55,7 +55,7 @@
 	bloodTempestKnockbackResistance = 0.15
 	bloodTempestDodgeEnabled = true
 	#Range: 0 ~ 72000
-	bloodTempestDodgeCooldownTicks = 30
+	bloodTempestDodgeCooldownTicks = 60
 	#Range: 0.0 ~ 100.0
 	bloodTempestForwardDodgeSpeed = 4.0
 	#Range: 0.0 ~ 100.0
@@ -91,17 +91,17 @@
 	#Range: 0.0 ~ 1.0
 	dragonlordBootsKnockbackResistance = 0.1
 	#Range: 0.0 ~ 10000.0
-	dragonlordHelmetMaxHealthBonusPercent = 10.0
+	dragonlordHelmetMaxHealthBonusPercent = 5.0
 	#Range: 0.0 ~ 10000.0
-	dragonlordChestplateMaxHealthBonusPercent = 15.0
+	dragonlordChestplateMaxHealthBonusPercent = 5.0
 	#Range: 0.0 ~ 10000.0
-	dragonlordLeggingsMaxHealthBonusPercent = 15.0
+	dragonlordLeggingsMaxHealthBonusPercent = 5.0
 	#Range: 0.0 ~ 10000.0
-	dragonlordBootsMaxHealthBonusPercent = 10.0
+	dragonlordBootsMaxHealthBonusPercent = 5.0
 	#Range: 0.0 ~ 100000.0
-	dragonlordFireResistancePerPiece = 25.0
+	dragonlordFireResistancePerPiece = 15.0
 	#Range: 0.0 ~ 100000.0
-	dragonlordBlastResistancePerPiece = 25.0
+	dragonlordBlastResistancePerPiece = 15.0
 	dragonlordSwordAbilityEnabled = true
 	#Range: 0.0 ~ 100000.0
 	dragonlordSwordAbilityBaseDamage = 18.0
@@ -113,7 +113,7 @@
 	dragonlordSwordAbilityKnockbackPerPillar = 0.2
 	#Range: 0 ~ 72000
 	dragonlordSwordAbilityCooldownTicks = 50
-	dragonlordFlightEnabled = true
+	dragonlordFlightEnabled = false
 	#Range: 0.0 ~ 10.0
 	dragonlordDoubleJumpVerticalVelocity = 0.85
 	#Range: 0.0 ~ 1000.0
@@ -123,10 +123,10 @@
 	#Range: 0.0 ~ 100.0
 	dragonlordLandingKnockUpStrength = 0.75
 	#Range: 0.0 ~ 100000.0
-	dragonlordLandingImpactDamage = 20.0
+	dragonlordLandingImpactDamage = 12.0
 	dragonlordLavaFissureEnabled = true
 	#Range: 0.0 ~ 100000.0
-	dragonlordLavaFissureDamage = 10.0
+	dragonlordLavaFissureDamage = 5.0
 	#Range: 0.5 ~ 100.0
 	dragonlordLavaFissureRadius = 9.0
 	#Range: 1 ~ 72000

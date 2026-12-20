@@ -83,7 +83,7 @@
 		#Born in Chaos default: 20
 		#-1 keeps Born in Chaos's value
 		#Range: -1.0 ~ 1000000.0
-		ATTACK_DAMAGE = -1.0
+		ATTACK_DAMAGE = 30.0
 		#Born in Chaos default: 0.8
 		#-1 keeps Born in Chaos's value
 		#Range: -1.0 ~ 1000000.0
@@ -128,7 +128,7 @@
 		#Born in Chaos default: 6
 		#-1 keeps Born in Chaos's value
 		#Range: -1.0 ~ 1000000.0
-		ATTACK_DAMAGE = -1.0
+		ATTACK_DAMAGE = 10.0
 		#Born in Chaos default: 1.4
 		#-1 keeps Born in Chaos's value
 		#Range: -1.0 ~ 1000000.0
@@ -203,7 +203,7 @@
 		#Born in Chaos default: 7
 		#-1 keeps Born in Chaos's value
 		#Range: -1.0 ~ 1000000.0
-		ATTACK_DAMAGE = -1.0
+		ATTACK_DAMAGE = 9.0
 		#Born in Chaos default: 1.7
 		#-1 keeps Born in Chaos's value
 		#Range: -1.0 ~ 1000000.0
@@ -278,7 +278,7 @@
 		#Born in Chaos default: 6
 		#-1 keeps Born in Chaos's value
 		#Range: -1.0 ~ 1000000.0
-		ATTACK_DAMAGE = -1.0
+		ATTACK_DAMAGE = 7.0
 		#Born in Chaos default: 1.6
 		#-1 keeps Born in Chaos's value
 		#Range: -1.0 ~ 1000000.0
@@ -293,7 +293,7 @@
 		#Born in Chaos default: 5
 		#-1 keeps Born in Chaos's value
 		#Range: -1.0 ~ 1000000.0
-		ATTACK_DAMAGE = -1.0
+		ATTACK_DAMAGE = 6.0
 		#Born in Chaos default: 1.8
 		#-1 keeps Born in Chaos's value
 		#Range: -1.0 ~ 1000000.0
@@ -1337,7 +1337,7 @@
 			FOLLOW_RANGE = -1.0
 			#Days till Lifestealer spawns
 			#Range: 1 ~ 999999
-			DAYS_TILL_LIFESTEALER = 10
+			DAYS_TILL_LIFESTEALER = 20
 
 		#Applies to: born_in_chaos_v1:lord_pumpkinhead
 		[Weapons.Mobs."Lord Pumpkin Head"]
@@ -1624,7 +1624,7 @@
 			FOLLOW_RANGE = -1.0
 			#Days till The Missioner spawns
 			#Range: 1 ~ 999999
-			DAYS_TILL_MISSIONER = 10
+			DAYS_TILL_MISSIONER = 20
 			#Missioner can switch weather to rain
 			MISSIONER_RAIN_ENABLED = true
 			#Missioner can spawn in raids

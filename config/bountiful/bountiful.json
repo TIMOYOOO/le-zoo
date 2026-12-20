@@ -1,12 +1,16 @@
 {
-    "boardUpdateFrequency": 45,
+    "boardUpdateFrequency": 90,
     "boardGenFrequency": 2,
     "flatBonusTimePerBounty": 0,
     "shouldBountiesHaveTimersAndExpire": true,
     "dataPackExclusions": [
         "bounty_pools/bountiful/example_pool",
         "bounty_pools/*/another_example",
-        "bounty_decrees/other/*"
+        "bounty_decrees/other/*",
+        "bounty_pools/extrabounties/gateways_rew",
+        "bounty_pools/extrabounties/mob_drop",
+        "bounty_pools/extrabounties/farmersdelight_buy",
+        "bounty_pools/extrabounties/farmersdelight_trade"
     ],
     "objectiveModifier": 0,
     "maxNumRewards": 2,

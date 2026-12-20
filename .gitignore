@@ -4,8 +4,10 @@
 !/.gitattributes
 !/pack.toml
 !/index.toml
+!/balance/
 !/config/
 !/defaultconfigs/
+!/moonlight-global-datapacks/
 !/kubejs/
 /kubejs/probe/
 !/resourcepacks/

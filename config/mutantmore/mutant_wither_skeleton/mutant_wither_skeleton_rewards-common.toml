@@ -16,9 +16,9 @@
 	"Durability Multiplier (end result is D * this, (D is 11 for helmet, 16 for chestplate, 15 for leggings, or 13 for boots), default: 17)" = 17
 	"Helmet Armour Value (default: 3)" = 3
 	"Helmet Attack Speed Increase (default: 0.25)" = 0.25
-	"Chestplate Armour Value (default: 7)" = 7
+	"Chestplate Armour Value (default: 7)" = 8
 	"Chestplate Attack Damage Increase (default: 2)" = 2.0
-	"Leggings Armour Value (default: 6)" = 6
+	"Leggings Armour Value (default: 6)" = 7
 	"Boots Armour Value (default: 3)" = 3
 	"Enchantment Value (default: 15)" = 15
 	"Armour Toughness Value (default: 0)" = 0.0

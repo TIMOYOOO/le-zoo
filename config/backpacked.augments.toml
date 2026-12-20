@@ -10,7 +10,7 @@ disabledAugments = []
 	# The amount of ticks to wait after Immortal has been triggered for it to be able to be triggered again.
 	# By default, Immortal is set to 1 minute. Use the formula: ticks = 20 * <seconds>
 	# Valid range: 0 to 2147483647 (inclusive)
-	cooldown = 1200
+	cooldown = 6000
 
 # Funnelling related properties
 [funnelling]
