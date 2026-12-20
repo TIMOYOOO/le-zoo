@@ -237,6 +237,14 @@ class MainForm : Form
         p["lastVersionId"] = VersionId;
         p["gameDir"] = Game;
         p["lastUsed"] = now;
+        // The Forge installer adds its own "forge" profile on the same version but in .minecraft, without our mods:
+        // the launcher would pick it and the player would join with vanilla Forge.
+        var forge = profiles.TryGetValue("forge", out o) ? o as Dictionary<string, object> : null;
+        if (forge != null && VersionId.Equals(forge.ContainsKey("lastVersionId") ? forge["lastVersionId"] : null) && !forge.ContainsKey("gameDir"))
+        {
+            profiles.Remove("forge");
+            Log("Profil \"forge\" sans mods retiré du launcher.");
+        }
         string backup = Profiles + ".avant-lezoo";
         if (!File.Exists(backup)) File.Copy(Profiles, backup);
         File.WriteAllText(Profiles, ser.Serialize(root), new UTF8Encoding(false));
