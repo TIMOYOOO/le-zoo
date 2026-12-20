@@ -43,7 +43,9 @@ Write-Host 'Mise a jour des mods et des configs (la premiere fois peut prendre p
 Push-Location $instance
 try {
     & $java -jar $bootstrap -g -s client $PackUrl
-    if ($LASTEXITCODE -ne 0) { throw "packwiz-installer a echoue (code $LASTEXITCODE)." }
+    if ($LASTEXITCODE -ne 0) {
+        throw "Echec (code $LASTEXITCODE). Si un message 'Please go to ... and save this file to ...' est au-dessus : ce mod refuse les telechargements automatiques, ouvre le lien, telecharge le fichier et mets-le a l'endroit indique, puis relance."
+    }
 } finally { Pop-Location }
 
 # Jars absent from the pack (old versions, mods removed or added by hand) leave mods/ so they cannot clash.
