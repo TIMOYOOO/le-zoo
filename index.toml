@@ -938,7 +938,7 @@ hash = "24778eafab43d7a4d742572aee3e1b85ee04b5c3fdd88cd713139b3ca7e82760"
 
 [[files]]
 file = "config/fabric/indigo-renderer.properties"
-hash = "406127a78555536b173bd8daa9a5b012a8b0ba23800ec5db434b0134c8d574b6"
+hash = "e4c5fed2237e6cb426646ec0af86e529abae88eb2d0492c21bd8c078c1579016"
 
 [[files]]
 file = "config/fallingleaves-client.toml"
@@ -1887,6 +1887,10 @@ hash = "3c50708680c4552817198be750ff46ea57bc6d2a15221bfe0a5a1c1ae728922f"
 [[files]]
 file = "config/irons_spellbooks_spell_config/irons_spellbooks/wither_skull.json"
 hash = "c62126ff799a66658469638b05b0fffb00a4ae7ae3373d9bc9b8ea85d8b1cdf9"
+
+[[files]]
+file = "config/irons_spellbooks_spell_config/lezoospells/carrot_avatar.json"
+hash = "a08a10e7c558c388bab19e0d4af8b28d9eddd30f92b7c07ffadfdc726217ba88"
 
 [[files]]
 file = "config/irons_spellbooks_spell_config/lezoospells/holy_carrot.json"
@@ -3918,7 +3922,7 @@ hash = "de5d747fc322102367211d8ad7f3db3de79e884e92fafff71e1867ef5406b9f1"
 
 [[files]]
 file = "config/oculus.properties"
-hash = "a034bc0212c848ace529a3ca9454b08a63374ce3723bbf659003f71608882b11"
+hash = "e18f6f546d76975c97637b3940c703335ce2fbc54af39e66e576863d55401990"
 
 [[files]]
 file = "config/overflowingbars-client.toml"
@@ -3926,7 +3930,7 @@ hash = "95eff954328b6ce0d67ab9a0f6e6893f89c4b7784484ea49633a5b6231d846fa"
 
 [[files]]
 file = "config/packetfixer.properties"
-hash = "be9ea9cf3e6c2cb628ec66fd1443bbcdb14ca8935c9d7b36e9562b834f524375"
+hash = "1608bc46482c29225ad8f9f540d47594e2cfb1c8cb65103d09d890bb437afd7c"
 
 [[files]]
 file = "config/paraglider-common.toml"
@@ -4218,7 +4222,7 @@ hash = "e26b00784bb6239988759ed1a64551b9f301dc33c5a855d91e976ee4bf40ac8a"
 
 [[files]]
 file = "config/sound_physics_remastered/sound_rates.properties"
-hash = "f732570b747dd5c3db3f0324755c8a43a91b30a83d1efcd900add0afd1a57666"
+hash = "f40be0dc61090f90dcdbe01b14d772c912a3b51faa0ff4d174e7e838665d31f5"
 
 [[files]]
 file = "config/sound_physics_remastered/soundphysics.properties"
@@ -4773,12 +4777,16 @@ file = "kubejs/server_scripts/jsconfig.json"
 hash = "859b6113943be5159f47d22dacc6278c02a11f3383a60c342f8b481eca99acf6"
 
 [[files]]
+file = "kubejs/server_scripts/lezoo_avatar.js"
+hash = "d4d16f0920a411564cfc54ec9ab79dc3cc7fba2d516acdc17139fd0ea7641fa8"
+
+[[files]]
 file = "kubejs/server_scripts/lezoo_azazel.js"
 hash = "77fc32eb2f60a29352569301151b56f9cf298ce3604a0524d664ee8cf286e39b"
 
 [[files]]
 file = "kubejs/server_scripts/lezoo_flags.js"
-hash = "8f9747cabfac4ed3bb399bcd903d559c7cc71406437d92dfd9a84e672faf63ed"
+hash = "1044ca5763fd3dc8d2ffbb7eab96df8f40d4e29902d79877dbd5f6ba81421fca"
 
 [[files]]
 file = "kubejs/startup_scripts/example.js"
@@ -5969,7 +5977,7 @@ metafile = true
 
 [[files]]
 file = "mods/lezoospells.pw.toml"
-hash = "18d680d2a598f2e764817c930ce6ff213cd78a1542c6804ed1977af33be8155c"
+hash = "b7182a56d592606e0b66266ecb5297bd99fcd16223739cae72092c7c80095dfd"
 metafile = true
 
 [[files]]

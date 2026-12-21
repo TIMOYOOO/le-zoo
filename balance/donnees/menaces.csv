@@ -234,6 +234,7 @@ netherexp;stampede;Stampede;élite;2;0;2;0;18;;;;;;;;
 netherexp;banshee;Banshee;monstre;0;0;2;-2;8;;;;;;;;
 netherexp;apparition;Apparition;monstre;0;0;2;-2;10;;;;;;;;
 companions;sacred_pontiff;Sacred Pontiff;boss;3;2;3;0;128;;;;;;;;
+lezoospells;carrot_champion;Champion carotte;boss;6;5;5;1;106;;;;;;;;
 companions;hostile_puppet_glove;Magic glove;élite;2;0;2;0;29;;;;;;;;
 mobs_of_mythology;wendigo;Wendigo;élite;1;0;1;0;12;;;faux;T1;Il vit en forêt, taïga et cerisaie (poids 20, dès le jour 1), où L2H donne +5, pas la zone « froid » +20 ×1,2 du modèle. En T0 : 94 PV, 4 reçus par coup, 16 s : un T1 le bat. Écart +1.;;"mobs_of_mythology wendigos_spawn_in.json ; mobs_of_mythology.properties wendigoHealth 80, damage 10, armor 6";[lu]+[calc]
 mobs_of_mythology;drake;Drake;monstre;0;0;1;-1;5;;;;;;;;
