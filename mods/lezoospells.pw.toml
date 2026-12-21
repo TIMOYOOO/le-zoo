@@ -1,8 +1,8 @@
 name = "Le ZOO Spells"
-filename = "lezoospells-0.2.3.jar"
+filename = "lezoospells-0.2.4.jar"
 side = "both"
 
 [download]
-url = "https://github.com/TIMOYOOO/le-zoo/releases/download/jars/lezoospells-0.2.3.jar"
+url = "https://github.com/TIMOYOOO/le-zoo/releases/download/jars/lezoospells-0.2.4.jar"
 hash-format = "sha1"
-hash = "cbf4035078a4418a81030563a89643ab987d3354"
+hash = "6f5ac52fc852a59193bd290f446a98754bc32d05"
