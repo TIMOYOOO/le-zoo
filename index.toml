@@ -938,7 +938,7 @@ hash = "24778eafab43d7a4d742572aee3e1b85ee04b5c3fdd88cd713139b3ca7e82760"
 
 [[files]]
 file = "config/fabric/indigo-renderer.properties"
-hash = "a7b32f0be1db02c0e5b4e69b0c7ac31a6fee1bed1d6eda0a0439b9fb39015752"
+hash = "e4c5fed2237e6cb426646ec0af86e529abae88eb2d0492c21bd8c078c1579016"
 
 [[files]]
 file = "config/fallingleaves-client.toml"
@@ -3922,7 +3922,7 @@ hash = "de5d747fc322102367211d8ad7f3db3de79e884e92fafff71e1867ef5406b9f1"
 
 [[files]]
 file = "config/oculus.properties"
-hash = "3750bb311378a8792c23d2b09687587c2bbf389d374d4d86a89c4fc640909ef4"
+hash = "e18f6f546d76975c97637b3940c703335ce2fbc54af39e66e576863d55401990"
 
 [[files]]
 file = "config/overflowingbars-client.toml"
@@ -3930,7 +3930,7 @@ hash = "95eff954328b6ce0d67ab9a0f6e6893f89c4b7784484ea49633a5b6231d846fa"
 
 [[files]]
 file = "config/packetfixer.properties"
-hash = "d0e54d4d6f2807c33e38a502efef287d2eaf6cfdfb96aa82df93e02bde2a4a78"
+hash = "1608bc46482c29225ad8f9f540d47594e2cfb1c8cb65103d09d890bb437afd7c"
 
 [[files]]
 file = "config/paraglider-common.toml"
