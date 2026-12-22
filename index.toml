@@ -6174,6 +6174,11 @@ hash = "886f3722a29c459baaf5fc3608be5e2bb0fad98bf963b0b8a4a0cb495474f9d2"
 metafile = true
 
 [[files]]
+file = "mods/origins-forge.pw.toml"
+hash = "cb91a483997feae40c3edfc9d5a06dc44fdf2f562a62f065834e9e1a6a1c7f8f"
+metafile = true
+
+[[files]]
 file = "mods/overflowing-bars.pw.toml"
 hash = "460172a12bf51c500547b3b961785d8e036ce5e6f0318d6d20dad8d69deeae1b"
 metafile = true
