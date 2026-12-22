@@ -1,0 +1,8 @@
+name = "Le ZOO Origins"
+filename = "lezoorigins-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/TIMOYOOO/le-zoo/releases/download/jars/lezoorigins-1.0.0.jar"
+hash-format = "sha1"
+hash = "7285d5b73874f7bd4329833f9a60268277901e37"
