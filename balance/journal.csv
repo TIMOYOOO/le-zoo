@@ -357,3 +357,20 @@ date;domaine;cible;fichier;cle;avant;apres;raison;sens
 2026-12-22;magie;Mana commun (Iron's + MNA);config/unifiedmana-common.toml;global_mana_cap;5000;100000;tout mana au-delà de 5000 points communs était perdu (ex. MNA niveau 75 + plus de 1700 de mana Iron's);buff
 2026-12-22;magie;Greater Potion of Healing (irons_spellbooks:greater_healing_potion);config/item_obliterator.json5 + moonlight-global-datapacks/lezoo-balance;objet;disponible;retirée (objet interdit, 5 recettes, 2 tables de butin, prime ExtraBounties, échanges de PNJ);demande de Tim;retrait
 2026-12-22;général;Potion of Searing, Polar Boot, Roller Skates, Mimicream, Spellguns / Staffrifle / Spellrifle (Apprentice Codex);config/item_obliterator.json5 + alexsmobs_any.json;blacklisted_items;une seule chaîne, interdiction sans effet;une entrée par objet, interdiction active (prime Mimicream retirée);liste mal écrite;retrait
+2026-12-22;magie;Vitalité (Ensorcellation);defaultconfigs/ensorcellation-server.toml;[Enchantments.Vitality] Health / Level;4;2;réglage de l'équipe sur le serveur, repris dans le pack;nerf
+2026-12-22;magie;Sangsue (Ensorcellation);defaultconfigs/ensorcellation-server.toml;[Enchantments.Leech] Max Level;4;3;réglage de l'équipe sur le serveur, repris dans le pack;nerf
+2026-12-22;magie;Surcharges Fire Aspect, Frost Walker, Thorns (Ensorcellation);defaultconfigs/ensorcellation-server.toml;[Overrides] Enable;true;false;réglage de l'équipe sur le serveur, repris dans le pack;nerf
+2026-12-22;pve;Champions;defaultconfigs/champions-server.toml;growth.healthGrowth;0.35;0.25;réglage de l'équipe sur le serveur, repris dans le pack;nerf
+2026-12-22;pve;Champions;defaultconfigs/champions-server.toml;growth.attackGrowth;0.5;0.1;réglage de l'équipe sur le serveur, repris dans le pack;nerf
+2026-12-22;pve;Champions;defaultconfigs/champions-server.toml;growth.armorGrowth;2.0;1.2;réglage de l'équipe sur le serveur, repris dans le pack;nerf
+2026-12-22;pve;Champions;defaultconfigs/champions-server.toml;affixes.adaptable.adaptableDamageReductionIncrement;0.15;0.1;réglage de l'équipe sur le serveur, repris dans le pack;nerf
+2026-12-22;pve;Champions;defaultconfigs/champions-server.toml;affixes.adaptable.adaptableMaxDamageReduction;0.9;0.3;réglage de l'équipe sur le serveur, repris dans le pack;nerf
+2026-12-22;pve;Champions;defaultconfigs/champions-server.toml;affixes.arctic.arcticAttackInterval;1;5;réglage de l'équipe sur le serveur, repris dans le pack;nerf
+2026-12-22;pve;Champions;defaultconfigs/champions-server.toml;affixes.dampened.dampenedDamageReduction;0.8;0.5;réglage de l'équipe sur le serveur, repris dans le pack;nerf
+2026-12-22;pve;Champions;defaultconfigs/champions-server.toml;affixes.enkindling.enkindlingAttackInterval;1;5;réglage de l'équipe sur le serveur, repris dans le pack;nerf
+2026-12-22;pve;Champions;defaultconfigs/champions-server.toml;affixes.infested.infestedInterval;3;10;réglage de l'équipe sur le serveur, repris dans le pack;nerf
+2026-12-22;pve;Champions;defaultconfigs/champions-server.toml;affixes.lively.livelyHealAmount;1.0;0.25;réglage de l'équipe sur le serveur, repris dans le pack;nerf
+2026-12-22;progression;Réanimations L2Hostility;defaultconfigs/l2hostilityxups-server.toml;reviveLimit;3;1;réglage de l'équipe sur le serveur, repris dans le pack;nerf
+2026-12-22;magie;Contrôles MNA, Clignement, Hâte;world/serverconfig/mna-spells.toml;valeurs du 19/12;jamais actives (monde serveur resté en retard);alignées sur le pack;defaultconfigs/ ne s'applique pas à un monde existant;nerf
+2026-12-22;magie;Distributeur de sorts, Spellgun de fer;world/serverconfig/apprenticecodex-server.toml;"spellAllowlist ; overriddenSpellCooldownTicks";"sans liste ; 20 ticks";"127 sorts ; 13 ticks";valeurs du 19/12 jamais arrivées dans le monde serveur;—
+2026-12-22;equipement;Cheese Seal Stick et Cheese Seal Burger (alexsmobsdelight);kubejs/startup_scripts/lezoo_balance.js;effet minecraft:luck;stick : Chance V 10 s / burger : Chance III 90 s;Chance II pour les deux, durées inchangées;demande de Tim;nerf

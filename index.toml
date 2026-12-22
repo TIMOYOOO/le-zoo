@@ -4681,12 +4681,16 @@ file = "defaultconfigs/champions-ranks.toml"
 hash = "446714abc6b3dcdfc37c7719d377d45127e0fd13b375b7f425c386eb2d533164"
 
 [[files]]
+file = "defaultconfigs/champions-server.toml"
+hash = "b4cce7c5d15a973c43dc6f24c9c9eedc453f6e3519aaa0b396be2c9059f74c6e"
+
+[[files]]
 file = "defaultconfigs/doggytalents-server.toml"
 hash = "e69b72f49a26f63cb5ae4ca7f7204e84d1e25c0e3ee48d3624357eb895fff133"
 
 [[files]]
 file = "defaultconfigs/ensorcellation-server.toml"
-hash = "0cbdafe359747e6f3973e28eb52b7206e858d7889d9a36d135d28239c9023cc9"
+hash = "754c1f0ae6d57a723974c1838057570ea41c17cfebccf985cb0769ee86c87bd2"
 
 [[files]]
 file = "defaultconfigs/fantasy_armor-armor_effects.toml"
@@ -4707,6 +4711,10 @@ hash = "ab6bcad040f138406197f70cfe9a041832feaddf7e87954d9a5f4b13b6a962f9"
 [[files]]
 file = "defaultconfigs/gravestone-server.toml"
 hash = "c362ab08b0e3b68838e927721b765eedf2103d25fc89a910856f6ec881f6b51a"
+
+[[files]]
+file = "defaultconfigs/l2hostilityxups-server.toml"
+hash = "7fc9510430d37cdd55bd839bc5a7c952ab9af669c7d4c822c1155298d953c9b5"
 
 [[files]]
 file = "defaultconfigs/mna-general.toml"
@@ -4798,7 +4806,7 @@ hash = "a9e6912b8515be242dd76c6c9a536a8d7c73f6b8b949787f538436ebeafbb7ee"
 
 [[files]]
 file = "kubejs/startup_scripts/lezoo_balance.js"
-hash = "d8ead17f2e6d5ab7c50d5d3f5bd4f839a3ed442f1c812e64c2c9d36fd36eb2ff"
+hash = "1a423a4db8919bd3ce03924da0eed1cb3cdad7974cea8754f6659a142decb645"
 
 [[files]]
 file = "mods/accessories.pw.toml"

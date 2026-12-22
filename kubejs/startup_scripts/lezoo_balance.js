@@ -159,3 +159,14 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.living.MobEffectEvent$Appli
   e.setResult($Result.DENY)
   entity.addEffect(new $MobEffectInstance(effect, c.newDur, c.newAmp))
 })
+
+// ---- 6. Nourriture (Alex's Mobs Delight, effets codés en dur) : Chance ramenée au niveau II, durées inchangées.
+// setFoodProperties part des valeurs du mod (faim, saturation, Force I du burger gardées) ; `it.foodProperties = …` lève une erreur qui bloque le démarrage ----
+ItemEvents.modification(e => {
+  e.modify('alexsmobsdelight:cheese_seal_stick', it => {   // Chance V -> II, 10 s
+    it.setFoodProperties(f => f.removeEffect('minecraft:luck').effect('minecraft:luck', 200, 1, 1))
+  })
+  e.modify('alexsmobsdelight:cheese_seal_burger', it => {  // Chance III -> II, 90 s
+    it.setFoodProperties(f => f.removeEffect('minecraft:luck').effect('minecraft:luck', 1800, 1, 1))
+  })
+})
