@@ -2,7 +2,7 @@
 	"holdToCastChannelled": true,
 	"holdToCastCharged": true,
 	"spellHotbarHidesOffhand": true,
-	"spellHotbarUseKey": false,
+	"spellHotbarUseKey": true,
 	"spell_hotbar_1_defer": "NONE",
 	"spell_hotbar_2_defer": "HOTBAR_KEY_2",
 	"spell_hotbar_3_defer": "HOTBAR_KEY_3",

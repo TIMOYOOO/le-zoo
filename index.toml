@@ -4238,7 +4238,7 @@ hash = "992ba9f3a4a7ce3de112eb95575328956fdc3ce6781c455ebce7b23db7e7da42"
 
 [[files]]
 file = "config/spell_engine/client.json5"
-hash = "3382606259977d301339ada1499cc21cee366cd5e933dd1f0cb0406495d3b797"
+hash = "55f4ae5a30564ab7381d9400f90c1c16e2126213c86890c05fff17ef3d9e6973"
 
 [[files]]
 file = "config/spell_engine/elemental_weaknesses.json"
@@ -5945,7 +5945,7 @@ metafile = true
 
 [[files]]
 file = "mods/lezoofixes.pw.toml"
-hash = "7c88732775d68187c611ea41cfe461b40e183f64a174a0782ebc53d960e16970"
+hash = "5c93dca486fea2f8cb5efdf33242298bdbd0aa239896b6d52a19b4d283604aaa"
 metafile = true
 
 [[files]]
