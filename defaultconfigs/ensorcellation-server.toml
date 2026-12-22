@@ -98,7 +98,7 @@
 		"Max Level" = 3
 		#Adjust this value to set the health granted per level of the Enchantment. (There are 2 health per heart icon.)
 		#Range: 1 ~ 10
-		"Health / Level" = 4
+		"Health / Level" = 2
 
 	[Enchantments."Ender Disruption"]
 		#If TRUE, the Ender Disruption Enchantment is available for various Weapons.
@@ -160,7 +160,7 @@
 		Treasure = false
 		#This option adjusts the maximum allowable level for the Enchantment.
 		#Range: 1 ~ 10
-		"Max Level" = 4
+		"Max Level" = 3
 
 	[Enchantments."Magic Edge"]
 		#If TRUE, the Magic Edge Enchantment is available for various Weapons.
@@ -295,11 +295,11 @@
 
 	[Overrides."Fire Aspect"]
 		#If TRUE, the Fire Aspect Enchantment will now work on Axes.
-		Enable = true
+		Enable = false
 
 	[Overrides."Frost Walker"]
 		#If TRUE, the Frost Walker Enchantment will now work on Horse Armor.
-		Enable = true
+		Enable = false
 		#If TRUE, the Frost Walker Enchantment will also freeze Lava into Glossed Magma.
 		"Freeze Lava" = true
 
@@ -313,5 +313,5 @@
 
 	[Overrides.Thorns]
 		#If TRUE, the Thorns Enchantment will now work on Shields and Horse Armor.
-		Enable = true
+		Enable = false
 
