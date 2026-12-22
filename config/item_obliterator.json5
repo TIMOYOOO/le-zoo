@@ -16,7 +16,13 @@
   // Items here will be unusable completely
   //    Example: minecraft:diamond
   "blacklisted_items": [
-    "saintsdragons:potion_of_searing,raccompat:polar_boot,relics:roller_skates,alexsmobs:mimicream,!apprenticecodex:*_spellcaster_gun,apprenticecodex:multipurpose_staffrifle,apprenticecodex:fullauto_rapidcast_spellrifle",
+    "saintsdragons:potion_of_searing",
+    "raccompat:polar_boot",
+    "relics:roller_skates",
+    "alexsmobs:mimicream",
+    "!apprenticecodex:.*_spellcaster_gun",
+    "apprenticecodex:multipurpose_staffrifle",
+    "apprenticecodex:fullauto_rapidcast_spellrifle",
     "irons_spellbooks:greater_healing_potion"
   ],
   // -----------------------------------------------------------
