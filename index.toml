@@ -3534,7 +3534,7 @@ hash = "7886b2f19d0dd73c8fe2951f74881706d2cccf897bd181253d1b514b0a16329b"
 
 [[files]]
 file = "config/item_obliterator.json5"
-hash = "879b6d84f97fb7867544b0817586e9d586288d7b3b17a25fab1528a20cca2519"
+hash = "e1cba3cc30e9b1f359413772bf6565296f5559e41736e24e7e41a0a2e7f7bad2"
 
 [[files]]
 file = "config/jamlib/known_suspicious_jars.txt"
@@ -6726,6 +6726,10 @@ hash = "a9421a7a29ac8ee6e0598ea20025ad2c30e6198b796324184600621743437c91"
 metafile = true
 
 [[files]]
+file = "moonlight-global-datapacks/lezoo-balance/data/alshanex_familiars/loot_tables/chests/origin_island/workshop/potions.json"
+hash = "7f2b4fac251c2ee8be3a72f87735987e84bc8d6c020971623bb2c8ceccce8eb6"
+
+[[files]]
 file = "moonlight-global-datapacks/lezoo-balance/data/bosses_of_mass_destruction/l2hostility_config/entity/gauntlet.json"
 hash = "20e9b1aee671394fb95ad3b8fda7ebf624f316c57310b9324466ff74ee7dec97"
 
@@ -6799,7 +6803,7 @@ hash = "4db21c1f9edc732a7e79d8d308124348e694aca440bfa878446004a2347279f2"
 
 [[files]]
 file = "moonlight-global-datapacks/lezoo-balance/data/extrabounties/bounty_pools/extrabounties/irons_spellbooks_any.json"
-hash = "5ff646ccffeb7021d1d78de0097d9e6172f38f9f05af7efa980721adf70b1514"
+hash = "90c40a8ae299ce6a5fc8f2a5639ebe99b403b09b1148045e0f517e2757771333"
 
 [[files]]
 file = "moonlight-global-datapacks/lezoo-balance/data/extrabounties/bounty_pools/extrabounties/irons_spellbooks_rew.json"
@@ -6888,6 +6892,30 @@ hash = "df04ef43831ce12a05f441c7836d21f95da55a8f1dad31165479833de4925487"
 [[files]]
 file = "moonlight-global-datapacks/lezoo-balance/data/irons_spellbooks/loot_tables/chests/citadel/citadel_vault.json"
 hash = "4ac00ca5627282bc621c045d5cb1c2cbe8116a6357d3d2fe7052a477bc640a27"
+
+[[files]]
+file = "moonlight-global-datapacks/lezoo-balance/data/irons_spellbooks/loot_tables/magic_items/random_elixir.json"
+hash = "d645a043113847943f1adcb8135ee1fc2f84e4537fe0c5105d0bb683aa489f02"
+
+[[files]]
+file = "moonlight-global-datapacks/lezoo-balance/data/irons_spellbooks/recipes/alchemist_cauldron/brew_greater_healing_elixir.json"
+hash = "5704ef1229e9c7419171925aec12890622c22e0b45cc5a6f9b86b601dd54a12d"
+
+[[files]]
+file = "moonlight-global-datapacks/lezoo-balance/data/irons_spellbooks/recipes/alchemist_cauldron/empty_greater_healing_potion.json"
+hash = "a2bf569ebbfeae044f6f10255c0272d02a8bfd3916b91df3ea59bdbc87b48a08"
+
+[[files]]
+file = "moonlight-global-datapacks/lezoo-balance/data/irons_spellbooks/recipes/alchemist_cauldron/fill_greater_healing_potion.json"
+hash = "24b0e28a80af1e513102bf1fef85fccef249789cf175efd213443b445807f855"
+
+[[files]]
+file = "moonlight-global-datapacks/lezoo-balance/data/irons_spellbooks/recipes/create_compat/create_empty_greater_healing_potion.json"
+hash = "782b139488bf042267b7e9dfbe30ba26c9b83a820d1740a4acd72a1080d51ca8"
+
+[[files]]
+file = "moonlight-global-datapacks/lezoo-balance/data/irons_spellbooks/recipes/create_compat/create_fill_greater_healing_potion.json"
+hash = "a529ab6eee9620e407fe3f4e8354b864ec2cb9cc5ccbf0d7f77554c04fa3e223"
 
 [[files]]
 file = "moonlight-global-datapacks/lezoo-balance/data/netherman/loot_tables/chests/azazel_barrel.json"
