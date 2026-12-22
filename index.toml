@@ -4530,7 +4530,7 @@ hash = "fe0bed19bd0927b3d519816c73378730689080a8f07e66a6167c266ffde29dd2"
 
 [[files]]
 file = "config/unifiedmana-client.toml"
-hash = "e4e8c92e71781fe44d3a70be80deeb12057d58d5c78242cfb51dfdd930559142"
+hash = "1e0e132364ef46e3aa4d9a86a7eb1cfab23dbd156fece19398e88a3d75d02750"
 
 [[files]]
 file = "config/unifiedmana-common.toml"
@@ -5945,7 +5945,7 @@ metafile = true
 
 [[files]]
 file = "mods/lezoofixes.pw.toml"
-hash = "5c93dca486fea2f8cb5efdf33242298bdbd0aa239896b6d52a19b4d283604aaa"
+hash = "897e35d869f23d2e17c0bcacd2b808e483122b62537b729936f0eac86bab59bd"
 metafile = true
 
 [[files]]

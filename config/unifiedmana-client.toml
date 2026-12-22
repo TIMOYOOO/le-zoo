@@ -22,7 +22,7 @@
 	#Range: -100 ~ 100
 	numeric_extra_y = 0
 	#Range: -20 ~ 20
-	vanilla_status_offset_y = -4
+	vanilla_status_offset_y = 0
 	#Range: -20 ~ 20
-	health_food_extra_offset_y = -2
+	health_food_extra_offset_y = 0
 
