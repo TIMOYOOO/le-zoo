@@ -4238,7 +4238,7 @@ hash = "992ba9f3a4a7ce3de112eb95575328956fdc3ce6781c455ebce7b23db7e7da42"
 
 [[files]]
 file = "config/spell_engine/client.json5"
-hash = "cbbe02482b857f1d1c460649a935a6232ce6ad17680f52949330e4a3036eaf9d"
+hash = "3382606259977d301339ada1499cc21cee366cd5e933dd1f0cb0406495d3b797"
 
 [[files]]
 file = "config/spell_engine/elemental_weaknesses.json"
