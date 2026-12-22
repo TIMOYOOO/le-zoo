@@ -13,7 +13,7 @@ enableEquipmentDatapack = true
 	exponentialHealth = false
 	#Damage factor per level
 	#Range: 0.0 ~ 1000.0
-	damageFactor = 0.004
+	damageFactor = 0
 	#Use exponential damage
 	exponentialDamage = false
 	#Experience drop factor per level
@@ -40,11 +40,11 @@ enableEquipmentDatapack = true
 	#Chance for trait to apply
 	#Not applicable to mobs with minimum level.
 	#Range: 0.0 ~ 1.0
-	globalTraitChance = 1.0
+	globalTraitChance = 0.5
 	#Chance to stop adding traits after adding a trait
 	#Not applicable to mobs with minimum level.
 	#Range: 0.0 ~ 1.0
-	globalTraitSuppression = 0.1
+	globalTraitSuppression = 0.20
 	#Allow legendary traits
 	allowLegendary = true
 	#Allow chunk section to accumulate difficulty
@@ -61,7 +61,7 @@ enableEquipmentDatapack = true
 	defaultLevelVar = 16.0
 	#Default dimension difficulty scale for mod dimensions
 	#Range: 0.0 ~ 10.0
-	defaultLevelScale = 1.5
+	defaultLevelScale = 1
 	#Mobs at Lv.N will have N x k% chance to have trait
 	#Default k% = 0.01, so Lv.N mobs with have N% chance to have trait
 	#Mobs with entity config and trait chance of 1 will not be affected
@@ -84,7 +84,7 @@ enableEquipmentDatapack = true
 	equipmentDropRate = 0.085
 	#Max number of traits on mobs
 	#Range: 1 ~ 100
-	maxTraitCount = 9
+	maxTraitCount = 4
 	#Allow player to increase difficulty by killing mobs
 	enableAdaptiveLeveling = true
 
@@ -97,10 +97,10 @@ enableEquipmentDatapack = true
 	maxMobLevel = 3000
 	#Difficulty increment takes this many kills of same level mob
 	#Range: 1 ~ 100000
-	killsPerLevel = 20
+	killsPerLevel = 30
 	#Decay in player difficulty on death
 	#Range: 0.0 ~ 2.0
-	playerDeathDecay = 0.95
+	playerDeathDecay = 0.8
 	#Allow KeepInventory to keep difficulty as well
 	keepInventoryRuleKeepDifficulty = false
 	#On player death, clear dimension penalty
@@ -154,7 +154,7 @@ enableEquipmentDatapack = true
 	witchWandFactor = 4
 	#Factor of maximum durability to cost for ring of corrosion
 	#Range: 0.0 ~ 1.0
-	ringOfCorrosionFactor = 0.2
+	ringOfCorrosionFactor = 0.1
 	#Penalty of maximum durability to cost for ring of corrosion
 	#Range: 0.0 ~ 1.0
 	ringOfCorrosionPenalty = 0.1
@@ -242,7 +242,7 @@ enableEquipmentDatapack = true
 	regen = 0.01
 	#Damage factor for Adaptive. Higher means less reduction
 	#Range: 0.0 ~ 1000.0
-	adaptFactor = 0.5
+	adaptFactor = 0.1
 	#Reflect factor per level for Reflect. 0.5 means reflect 50% damage (then scaled by level bonus)
 	#Range: 0.0 ~ 1000.0
 	reflectFactor = 0.1
@@ -254,16 +254,16 @@ enableEquipmentDatapack = true
 	fieryTime = 5
 	#Duration in ticks for Weakness
 	#Range: 0 ~ 3000
-	weakTime = 200
+	weakTime = 40
 	#Duration in ticks for Slowness
 	#Range: 0 ~ 3000
-	slowTime = 160
+	slowTime = 40
 	#Duration in ticks for Poison
 	#Range: 0 ~ 3000
-	poisonTime = 200
+	poisonTime = 100
 	#Duration in ticks for Wither
 	#Range: 0 ~ 3000
-	witherTime = 200
+	witherTime = 100
 	#Duration in ticks for Levitation
 	#Range: 0 ~ 3000
 	levitationTime = 100
@@ -281,7 +281,7 @@ enableEquipmentDatapack = true
 	freezingTime = 100
 	#Duration in ticks for Cursed
 	#Range: 0 ~ 3000
-	curseTime = 200
+	curseTime = 100
 	#Interval in ticks for Teleport
 	#Range: 0 ~ 3000
 	teleportDuration = 100
@@ -305,7 +305,7 @@ enableEquipmentDatapack = true
 	erosionDurability = 0.05
 	#Damage bonus when nothing to erode
 	#Range: 0.0 ~ 1.0
-	erosionDamage = 0.25
+	erosionDamage = 0
 	#Seal time per level for Ragnarok
 	#Range: 1 ~ 1000
 	ragnarokTime = 20
@@ -366,11 +366,11 @@ enableEquipmentDatapack = true
 	#Damage Bonus Factor for killer aura damage
 	#Example: 0.5 means +2% per level damage bonus becoming +1% per level
 	#Range: 0.0 ~ 1.0
-	killerAuraDamageFactor = 0.5
+	killerAuraDamageFactor = 0.1
 	#Damage Bonus Factor for grenade damage
 	#Example: 0.5 means +2% per level damage bonus becoming +1% per level
 	#Range: 0.0 ~ 1.0
-	grenadeDamageFactor = 0.25
+	grenadeDamageFactor = 0.1
 	#Damage Reduction Base for Dispell
 	#Non-Magic damage will take a log with base of this config number
 	#Example: 1.1 means 100 -> 48, 1000 -> 72
@@ -398,10 +398,10 @@ enableEquipmentDatapack = true
 ["Trait toggle"]
 	allow_tank = true
 	allow_speedy = true
-	allow_protection = true
+	allow_protection = false
 	allow_invisible = true
 	allow_fiery = true
-	allow_regenerate = true
+	allow_regenerate = false
 	allow_adaptive = true
 	allow_reflect = true
 	allow_shulker = true
@@ -415,8 +415,8 @@ enableEquipmentDatapack = true
 	allow_gravity = true
 	allow_moonwalk = true
 	allow_arena = true
-	allow_dementor = true
-	allow_dispell = true
+	allow_dementor = false
+	allow_dispell = false
 	allow_undying = true
 	allow_teleport = true
 	allow_repelling = true

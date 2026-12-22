@@ -422,7 +422,7 @@ hash = "db50c9d0efe5385f7e3842344a8e87b2771aa8f796fee938872da6d5f975c8e8"
 
 [[files]]
 file = "config/alexsmobsdelight-common.toml"
-hash = "db50c9d0efe5385f7e3842344a8e87b2771aa8f796fee938872da6d5f975c8e8"
+hash = "d217df7c4051926b770b284e4fbd47723d628affedf1b6f60b0903295f8ac207"
 
 [[files]]
 file = "config/almanac/almanac.json5"
@@ -3590,7 +3590,7 @@ hash = "bd28c443621cfbc6dff89789c3ea3f099b7fda1f2a99e249a5e3d9df5ee589c3"
 
 [[files]]
 file = "config/l2_configs/l2hostility-common.toml"
-hash = "49f2b016ab82d9f7b63b2af0b852ad56895e6f03325d47102a170d6b9ca17361"
+hash = "947561004753379ef34b4d5b6c467e2c36ad50a9cfcdda141126ff2867946e56"
 
 [[files]]
 file = "config/l2_configs/l2itemselector-client.toml"
@@ -3914,7 +3914,7 @@ hash = "e604a3705ca2adf9499a412afefc61fb589448de43e4652db6232f94699e3950"
 
 [[files]]
 file = "config/obscuria/ancient_remnants-common.toml"
-hash = "ea449d4cd5f85241eca4f55214f8003aa7fec7cd89896e85647aa7dce227ceed"
+hash = "386537e769ef4cdf2872096d18d21d4f3e0905a50321529bcd4724369af3b142"
 
 [[files]]
 file = "config/obscuria/pillager_caravans-common.toml"
@@ -4394,7 +4394,7 @@ hash = "c487d2a35189af70efb48d1ebac177c18cfa60d74cafa1af1d058801be74d69f"
 
 [[files]]
 file = "config/structurify.json"
-hash = "b623fd2f88778407df75c58964eb851644e04fac6673691caf052bb616705435"
+hash = "58c8ed942dddc5274bc2c291dff5e85ce350da4c3b8d0fbb3e10ded915d9fae2"
 
 [[files]]
 file = "config/subtle_effects/blocks.toml"

@@ -1,9 +1,1378 @@
 {
   "config_version": "2.0.43",
-  "config_datetime": "2026-12-14_22-31-04",
-  "general": {},
+  "config_datetime": "2026-12-20_16-05-29",
+  "general": {
+    "prevent_structure_overlap": true,
+    "overlap_padding": 1,
+    "enable_global_spacing_and_separation_modifier": true,
+    "global_spacing_and_separation_modifier": 0.5
+  },
   "structure_namespaces": [],
   "structures": [],
-  "structure_sets": [],
+  "structure_sets": [
+    {
+      "name": "alshanex_familiars:end_laboratory",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "alshanex_familiars:end_laboratory": 3
+      }
+    },
+    {
+      "name": "alshanex_familiars:graveyard",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "alshanex_familiars:graveyard": 3
+      }
+    },
+    {
+      "name": "alshanex_familiars:hunter_campsite",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "alshanex_familiars:hunter_campsite": 3
+      }
+    },
+    {
+      "name": "alshanex_familiars:origin_island",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "alshanex_familiars:origin_island": 3
+      }
+    },
+    {
+        "name": "ancient_remnants:cherry_monument",
+        "override_global_spacing_and_separation_modifier": true,
+        "frequency": 1,
+        "placement_attempts": 15,
+        "structure_weights": {
+            "ancient_remnants:cherry_monument": 4
+        }
+    },
+    {
+      "name": "ancient_remnants:coniferous_monument",
+      "override_global_spacing_and_separation_modifier": true,
+      "placement_attempts": 9,
+      "structure_weights": {
+        "ancient_remnants:coniferous_monument": 4
+      }
+    },
+    {
+        "name": "ancient_remnants:hunter_monolith",
+        "override_global_spacing_and_separation_modifier": true,
+        "frequency": 1,
+        "placement_attempts": 15,
+        "structure_weights": {
+            "ancient_remnants:hunter_monolith": 4
+        }
+    },
+    {
+      "name": "ancient_remnants:oakwood_monument",
+      "override_global_spacing_and_separation_modifier": true,
+      "placement_attempts": 9,
+      "structure_weights": {
+        "ancient_remnants:oakwood_monument": 4
+      }
+    },
+    {
+        "name": "ancient_remnants:sentinel_monolith",
+        "override_global_spacing_and_separation_modifier": true,
+        "frequency": 1,
+        "placement_attempts": 15,
+        "structure_weights": {
+            "ancient_remnants:sentinel_monolith": 4
+        }
+    },
+    {
+        "name": "ancient_remnants:warrior_monolith",
+        "override_global_spacing_and_separation_modifier": true,
+        "frequency": 1,
+        "placement_attempts": 15,
+        "structure_weights": {
+            "ancient_remnants:warrior_monolith": 45
+        }
+    },
+    {
+      "name": "arcado:archaeology_desert_set",
+      "structure_weights": {
+        "arcado:archaeology_desert": 2
+      }
+    },
+    {
+      "name": "arcado:archaeology_snow_set",
+      "structure_weights": {
+        "arcado:archaeology_snow": 2
+      }
+    },
+    {
+      "name": "artificers_almanac:artificer_workshops",
+      "structure_weights": {
+        "artificers_almanac:artificer_workshop": 3
+      }
+    },
+    {
+      "name": "artificers_almanac:sealed_vaults",
+      "structure_weights": {
+        "artificers_almanac:sealed_vault": 2
+      }
+    },
+    {
+      "name": "betterdungeons:skeleton_dungeons",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "betterdungeons:skeleton_dungeon": 2
+      }
+    },
+    {
+      "name": "betterdungeons:zombie_dungeons",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "betterdungeons:zombie_dungeon": 2
+      }
+    },
+    {
+      "name": "betterfortresses:fortress",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "betterfortresses:fortress": 3
+      }
+    },
+    {
+      "name": "betterjungletemples:jungle_temples",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "betterjungletemples:jungle_temple": 2
+      }
+    },
+    {
+      "name": "betteroceanmonuments:ocean_monument",
+      "placement_attempts": 2
+    },
+    {
+      "name": "betterstrongholds:stronghold",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "betterstrongholds:stronghold": 5
+      }
+    },
+    {
+      "name": "block_factorys_bosses:dragon_tower",
+      "placement_attempts": 6,
+      "structure_weights": {
+        "block_factorys_bosses:dragon_tower": 5
+      }
+    },
+    {
+      "name": "block_factorys_bosses:kraken_ship",
+      "placement_attempts": 5,
+      "structure_weights": {
+        "block_factorys_bosses:kraken_ship": 5
+      }
+    },
+    {
+      "name": "block_factorys_bosses:sandworm_nest",
+      "placement_attempts": 6,
+      "structure_weights": {
+        "block_factorys_bosses:sandworm_nest": 3
+      }
+    },
+    {
+      "name": "block_factorys_bosses:underworld_arena",
+      "placement_attempts": 5,
+      "structure_weights": {
+        "block_factorys_bosses:underworld_arena": 4
+      }
+    },
+    {
+      "name": "block_factorys_bosses:yeti_hideout",
+      "structure_weights": {
+        "block_factorys_bosses:yeti_hideout": 2
+      }
+    },
+    {
+      "name": "born_in_chaos_v1:clown_caravan_plains",
+      "placement_attempts": 4
+    },
+    {
+      "name": "born_in_chaos_v1:clown_caravan_savanna",
+      "placement_attempts": 4
+    },
+    {
+      "name": "born_in_chaos_v1:clown_caravan_taiga",
+      "placement_attempts": 4
+    },
+    {
+      "name": "born_in_chaos_v1:dark_tower_forest",
+      "placement_attempts": 3
+    },
+    {
+      "name": "born_in_chaos_v1:dark_tower_plain",
+      "placement_attempts": 3
+    },
+    {
+      "name": "born_in_chaos_v1:dark_tower_taiga",
+      "placement_attempts": 3
+    },
+    {
+      "name": "born_in_chaos_v1:farm",
+      "placement_attempts": 4
+    },
+    {
+      "name": "born_in_chaos_v1:firewell",
+      "placement_attempts": 3
+    },
+    {
+      "name": "born_in_chaos_v1:grave_2003wise",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:grave_2_dling",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:grave_d_4rk_devil_x",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:grave_darktitan",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:grave_derivas",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:grave_euthymia",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:grave_feral",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:grave_fubuki_banzai",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:grave_memesus",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:grave_mike_and_rory",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:grave_nino_4416",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:grave_orion",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:grave_petasi",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:grave_plug",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:grave_rotborne",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:grave_somfunambulist",
+      "placement_attempts": 3
+    },
+    {
+      "name": "born_in_chaos_v1:grave_tem_187",
+      "placement_attempts": 4
+    },
+    {
+      "name": "born_in_chaos_v1:grave_the_gentleman_frog",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:gravecarrionexe",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:infernal_pumpkin",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "born_in_chaos_v1:infernal_pumpkin": 2
+      }
+    },
+    {
+      "name": "born_in_chaos_v1:mound_of_hounds",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "born_in_chaos_v1:mound_of_hounds": 2
+      }
+    },
+    {
+      "name": "born_in_chaos_v1:observation_tower_forest",
+      "placement_attempts": 2
+    },
+    {
+      "name": "born_in_chaos_v1:observation_tower_plains",
+      "placement_attempts": 6,
+      "structure_weights": {
+        "born_in_chaos_v1:observation_tower_plains": 3
+      }
+    },
+    {
+      "name": "brewery:brewfest_tent",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "brewery:brewfest_tent": 3
+      }
+    },
+    {
+      "name": "call_of_yucutan:deadly_crypt",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "call_of_yucutan:deadly_crypt": 4
+      }
+    },
+    {
+      "name": "call_of_yucutan:overgrown_temple",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "call_of_yucutan:overgrown_temple": 2
+      }
+    },
+    {
+      "name": "cataclysm:abandoned_structures",
+      "placement_attempts": 2
+    },
+    {
+      "name": "cataclysm:acropolis",
+      "placement_attempts": 6,
+      "structure_weights": {
+        "cataclysm:acropolis": 5
+      }
+    },
+    {
+      "name": "cataclysm:amethyst_nest",
+      "placement_attempts": 2
+    },
+    {
+      "name": "cataclysm:ancient_factory",
+      "placement_attempts": 7,
+      "structure_weights": {
+        "cataclysm:ancient_factory": 5
+      }
+    },
+    {
+      "name": "cataclysm:burning_arena",
+      "placement_attempts": 5,
+      "structure_weights": {
+        "cataclysm:burning_arena": 5
+      }
+    },
+    {
+      "name": "cataclysm:cursed_pyramid",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "cataclysm:cursed_pyramid": 4
+      }
+    },
+    {
+      "name": "cataclysm:desert_structures",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "cataclysm:desert_occupied_village": 2,
+        "cataclysm:desert_site": 2
+      }
+    },
+    {
+      "name": "cataclysm:frosted_prison",
+      "placement_attempts": 5,
+      "structure_weights": {
+        "cataclysm:frosted_prison": 4
+      }
+    },
+    {
+      "name": "cataclysm:ruined_citadel",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "cataclysm:ruined_citadel": 3
+      }
+    },
+    {
+      "name": "cataclysm:small_integrated_cataclysm",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "cataclysm:kobolediator_shrine": 3
+      }
+    },
+    {
+      "name": "cataclysm:soul_black_smith",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "cataclysm:soul_black_smith": 3
+      }
+    },
+    {
+      "name": "cataclysm:sunken_city",
+      "placement_attempts": 6,
+      "structure_weights": {
+        "cataclysm:sunken_city": 4
+      }
+    },
+    {
+      "name": "companions:companions_babayaga",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "companions:companions_babayaga": 3
+      }
+    },
+    {
+      "name": "companions:companions_factory",
+      "placement_attempts": 5,
+      "structure_weights": {
+        "companions:companions_factory": 3
+      }
+    },
+    {
+      "name": "companions:companions_monkey_temple",
+      "placement_attempts": 5,
+      "structure_weights": {
+        "companions:companions_monkey_temple": 4
+      }
+    },
+    {
+      "name": "companions:companions_teddytower",
+      "placement_attempts": 5,
+      "structure_weights": {
+        "companions:companions_teddytower": 4
+      }
+    },
+    {
+      "name": "companions:companions_tent",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "companions:companions_tent": 2
+      }
+    },
+    {
+      "name": "dimdoors:gateways",
+      "frequency": 0.80100006
+    },
+    {
+      "name": "dungeons_arise:major_structures",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "dungeons_arise:keep_kayra": 1,
+        "dungeons_arise:mushroom_village": 1,
+        "dungeons_arise:aviary": 1,
+        "dungeons_arise:typhon": 1,
+        "dungeons_arise:undead_pirate_ship": 1,
+        "dungeons_arise:coliseum": 3,
+        "dungeons_arise:monastery": 1,
+        "dungeons_arise:heavenly_challenger": 2,
+        "dungeons_arise:mushroom_house": 2,
+        "dungeons_arise:bandit_towers": 1,
+        "dungeons_arise:mining_system": 1,
+        "dungeons_arise:ceryneian_hind": 1,
+        "dungeons_arise:illager_windmill": 2,
+        "dungeons_arise:illager_corsair": 2,
+        "dungeons_arise:illager_galley": 2,
+        "dungeons_arise:foundry": 3,
+        "dungeons_arise:heavenly_conqueror": 1,
+        "dungeons_arise:merchant_campsite": 3,
+        "dungeons_arise:mechanical_nest": 2,
+        "dungeons_arise:infested_temple": 2,
+        "dungeons_arise:heavenly_rider": 1,
+        "dungeons_arise:illager_campsite": 3,
+        "dungeons_arise:illager_fort": 1,
+        "dungeons_arise:mushroom_mines": 2,
+        "dungeons_arise:plague_asylum": 3,
+        "dungeons_arise:bandit_village": 2,
+        "dungeons_arise:greenwood_pub": 2,
+        "dungeons_arise:scorched_mines": 2,
+        "dungeons_arise:small_blimp": 3,
+        "dungeons_arise:thornborn_towers": 2,
+        "dungeons_arise:shiraz_palace": 2
+      }
+    },
+    {
+      "name": "dungeons_arise:minor_structures",
+      "frequency": 0.72200006
+    },
+    {
+      "name": "dungeonsdelight:rotten_dungeons",
+      "frequency": 0.19700001,
+      "structure_weights": {
+        "dungeonsdelight:rotten_dungeon": 6
+      }
+    },
+    {
+      "name": "echoes_of_the_end__structures_:crying_obsidian_tower",
+      "placement_attempts": 7
+    },
+    {
+      "name": "echoes_of_the_end__structures_:end_camp",
+      "placement_attempts": 8,
+      "structure_weights": {
+        "echoes_of_the_end__structures_:end_camp": 3
+      }
+    },
+    {
+      "name": "echoes_of_the_end__structures_:end_dungeon_tower",
+      "placement_attempts": 7,
+      "structure_weights": {
+        "echoes_of_the_end__structures_:end_dungeon_tower": 3
+      }
+    },
+    {
+      "name": "echoes_of_the_end__structures_:end_enchanted_temple",
+      "placement_attempts": 9,
+      "structure_weights": {
+        "echoes_of_the_end__structures_:end_enchanted_temple": 4
+      }
+    },
+    {
+      "name": "echoes_of_the_end__structures_:end_pillar",
+      "placement_attempts": 9
+    },
+    {
+      "name": "echoes_of_the_end__structures_:end_shulker_tower",
+      "placement_attempts": 8,
+      "structure_weights": {
+        "echoes_of_the_end__structures_:end_shulker_tower": 2
+      }
+    },
+    {
+      "name": "echoes_of_the_end__structures_:end_temple",
+      "placement_attempts": 8,
+      "structure_weights": {
+        "echoes_of_the_end__structures_:end_temple": 4
+      }
+    },
+    {
+      "name": "echoes_of_the_end__structures_:end_warship",
+      "placement_attempts": 8,
+      "structure_weights": {
+        "echoes_of_the_end__structures_:end_warship": 4
+      }
+    },
+    {
+      "name": "echoes_of_the_end__structures_:end_well",
+      "placement_attempts": 9,
+      "structure_weights": {
+        "echoes_of_the_end__structures_:end_well": 2
+      }
+    },
+    {
+      "name": "eeeabsmobs:bloody_altar",
+      "placement_attempts": 7,
+      "structure_weights": {
+        "eeeabsmobs:bloody_altar": 2
+      }
+    },
+    {
+      "name": "eeeabsmobs:coreforge_ruins",
+      "placement_attempts": 8,
+      "structure_weights": {
+        "eeeabsmobs:coreforge_ruins": 3
+      }
+    },
+    {
+      "name": "endersdelight:end_house",
+      "placement_attempts": 3
+    },
+    {
+      "name": "explorify:badlands_pyramids",
+      "placement_attempts": 2
+    },
+    {
+      "name": "explorify:black_spirals",
+      "placement_attempts": 2
+    },
+    {
+      "name": "explorify:campsites",
+      "placement_attempts": 2
+    },
+    {
+      "name": "explorify:dark_forest_settlements",
+      "placement_attempts": 2
+    },
+    {
+      "name": "explorify:desert_shrines",
+      "placement_attempts": 2
+    },
+    {
+      "name": "explorify:end_shipwrecks",
+      "placement_attempts": 2
+    },
+    {
+      "name": "explorify:farmsteads",
+      "placement_attempts": 2
+    },
+    {
+      "name": "explorify:guide_posts",
+      "placement_attempts": 2
+    },
+    {
+      "name": "explorify:mangrove_huts",
+      "placement_attempts": 2
+    },
+    {
+      "name": "explorify:mausoleums",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "explorify:mausoleum": 2
+      }
+    },
+    {
+      "name": "explorify:ruins",
+      "placement_attempts": 2
+    },
+    {
+      "name": "explorify:supply_caches",
+      "placement_attempts": 2
+    },
+    {
+      "name": "explorify:taverns",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "explorify:tavern": 2
+      }
+    },
+    {
+      "name": "explorify:watchtowers",
+      "placement_attempts": 2
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeon_cave_miner",
+      "placement_attempts": 6,
+      "structure_weights": {
+        "feur_dungeon_spawner:dungeon_cave_miner": 4
+      }
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeon_curse",
+      "placement_attempts": 8,
+      "structure_weights": {
+        "feur_dungeon_spawner:dungeon_curse": 4
+      }
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeon_flame",
+      "placement_attempts": 5,
+      "structure_weights": {
+        "feur_dungeon_spawner:dungeon_flame": 3
+      }
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeon_jail",
+      "placement_attempts": 8,
+      "structure_weights": {
+        "feur_dungeon_spawner:dungeon_jail": 4
+      }
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeon_mineshaft",
+      "placement_attempts": 6,
+      "structure_weights": {
+        "feur_dungeon_spawner:dungeon_mineshaft": 2
+      }
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeon_spawner_crystal",
+      "placement_attempts": 8,
+      "structure_weights": {
+        "feur_dungeon_spawner:dungeon_spawner_crystal": 2
+      }
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeon_spawner_deepdark",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "feur_dungeon_spawner:dungeon_spawner_deepdark": 2
+      }
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeon_spawner_dripstone",
+      "placement_attempts": 3
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeon_spawner_forest",
+      "placement_attempts": 3
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeon_spawner_lush",
+      "placement_attempts": 3
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeon_spawner_mine",
+      "placement_attempts": 5,
+      "structure_weights": {
+        "feur_dungeon_spawner:dungeon_spawner_mine": 2
+      }
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeon_spawner_redstone",
+      "placement_attempts": 5,
+      "structure_weights": {
+        "feur_dungeon_spawner:dungeon_spawner_redstone": 2
+      }
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeon_spawner_skeleton",
+      "placement_attempts": 2
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeon_spawner_spiders",
+      "placement_attempts": 3
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeon_spawner_zombie",
+      "placement_attempts": 2
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeon_tower",
+      "placement_attempts": 3
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeon_tower_lush",
+      "placement_attempts": 3
+    },
+    {
+      "name": "feur_dungeon_spawner:dungeonrail",
+      "placement_attempts": 3
+    },
+    {
+      "name": "feur_extension_desert:anubis_arena",
+      "placement_attempts": 7,
+      "structure_weights": {
+        "feur_extension_desert:anubis_arena": 3
+      }
+    },
+    {
+      "name": "feur_extension_desert:anubis_road",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "feur_extension_desert:anubis_road": 2
+      }
+    },
+    {
+      "name": "feur_extension_desert:anubis_statue",
+      "placement_attempts": 5,
+      "structure_weights": {
+        "feur_extension_desert:anubis_statue": 2
+      }
+    },
+    {
+      "name": "feur_extension_desert:arena_oasis",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "feur_extension_desert:arena_oasis": 2
+      }
+    },
+    {
+      "name": "feur_extension_desert:pyramid",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "feur_extension_desert:pyramid": 3
+      }
+    },
+    {
+      "name": "feur_extension_desert:sphynx",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "feur_extension_desert:sphynx": 2
+      }
+    },
+    {
+      "name": "feur_extension_fossil:bones_tree",
+      "placement_attempts": 3
+    },
+    {
+      "name": "feur_extension_fossil:fossil_arc",
+      "placement_attempts": 2
+    },
+    {
+      "name": "feur_extension_fossil:fossil_chest",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "feur_extension_fossil:fossil_chest": 2
+      }
+    },
+    {
+      "name": "feur_extension_fossil:fossil_dragon",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "feur_extension_fossil:fossil_dragon": 2
+      }
+    },
+    {
+      "name": "feur_extension_fossil:fossil_fang",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "feur_extension_fossil:fossil_fang": 2
+      }
+    },
+    {
+      "name": "feur_extension_fossil:fossil_guardian",
+      "placement_attempts": 2
+    },
+    {
+      "name": "feur_extension_fossil:skull_camp",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "feur_extension_fossil:skull_camp": 2
+      }
+    },
+    {
+      "name": "forgotten_cantrips:old_wizard/house",
+      "structure_weights": {
+        "forgotten_cantrips:old_wizard/house": 2
+      }
+    },
+    {
+      "name": "goblins_tyranny:goblins_spot",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "goblins_tyranny:goblins_spot": 2
+      }
+    },
+    {
+      "name": "hexalia:herbalist_hut",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "hexalia:herbalist_hut": 2
+      }
+    },
+    {
+      "name": "incendium:lesser_structures",
+      "structure_weights": {
+        "incendium:piglin_village": 2,
+        "incendium:quartz_kitchen": 2,
+        "incendium:abandoned_tower": 2,
+        "incendium:ruined_lab": 2,
+        "incendium:pipeline": 1,
+        "incendium:infernal_altar": 3
+      }
+    },
+    {
+      "name": "integrated_seven_seas:minor_structures",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "integrated_seven_seas:corsair_corvette": 3,
+        "integrated_seven_seas:unicorn_galleon": 3,
+        "integrated_seven_seas:small_yacht": 1,
+        "integrated_seven_seas:pirate_junk": 1
+      }
+    },
+    {
+      "name": "integrated_stronghold:stronghold",
+      "placement_attempts": 5,
+      "structure_weights": {
+        "integrated_stronghold:stronghold": 5
+      }
+    },
+    {
+      "name": "integrated_villages:air_villages",
+      "placement_attempts": 4
+    },
+    {
+      "name": "irons_spellbooks:ancient_battleground",
+      "structure_weights": {
+        "irons_spellbooks:ancient_battleground": 2
+      }
+    },
+    {
+      "name": "irons_spellbooks:catacombs",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "irons_spellbooks:catacombs": 2
+      }
+    },
+    {
+      "name": "irons_spellbooks:citadel",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "irons_spellbooks:citadel": 3
+      }
+    },
+    {
+      "name": "irons_spellbooks:evoker_fort",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "irons_spellbooks:evoker_fort": 2
+      }
+    },
+    {
+      "name": "irons_spellbooks:ice_spider_den",
+      "placement_attempts": 2
+    },
+    {
+      "name": "irons_spellbooks:impaled_icebreaker",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "irons_spellbooks:impaled_icebreaker": 2
+      }
+    },
+    {
+      "name": "irons_spellbooks:mountain_tower",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "irons_spellbooks:mountain_tower": 2
+      }
+    },
+    {
+      "name": "irons_spellbooks:pyromancer_tower",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "irons_spellbooks:pyromancer_tower": 3
+      }
+    },
+    {
+      "name": "joshie:village_ocean",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "joshie:village_ocean": 3
+      }
+    },
+    {
+      "name": "mes:mega_ship",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "mes:mega_ship": 3
+      }
+    },
+    {
+      "name": "mes:mega_ship_basic",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "mes:mega_ship_basic": 3
+      }
+    },
+    {
+      "name": "mes:mega_ship_crashed",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "mes:mega_ship_crashed": 2
+      }
+    },
+    {
+      "name": "mes:mega_ship_crashed_2",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "mes:mega_ship_crashed_2": 2
+      }
+    },
+    {
+      "name": "mes:mega_ship_crashed_deepslate",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "mes:mega_ship_crashed_deepslate": 2
+      }
+    },
+    {
+      "name": "mes:mega_ship_deepslate",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "mes:mega_ship_deepslate": 2
+      }
+    },
+    {
+      "name": "mes:mega_ship_deepslate_2",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "mes:mega_ship_deepslate_2": 2
+      }
+    },
+    {
+      "name": "mes:mega_ship_deepslate_3",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "mes:mega_ship_deepslate_3": 2
+      }
+    },
+    {
+      "name": "mes:monolith",
+      "placement_attempts": 2
+    },
+    {
+      "name": "mes:mythic_garden",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "mes:mythic_garden": 2
+      }
+    },
+    {
+      "name": "mes:phantom_citadel",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "mes:phantom_citadel": 2
+      }
+    },
+    {
+      "name": "minecraft:woodland_mansions",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "minecraft:mansion": 3
+      }
+    },
+    {
+      "name": "mna:boss_structures",
+      "placement_attempts": 8,
+      "structure_weights": {
+        "mna:faction/boss/cathedral": 4,
+        "mna:faction/boss/council_island": 4,
+        "mna:faction/boss/fey_tree": 4,
+        "mna:faction/boss/demon_arena": 4
+      }
+    },
+    {
+      "name": "mna:manaweave_caches",
+      "placement_attempts": 2
+    },
+    {
+      "name": "mns:copper_tower",
+      "placement_attempts": 3
+    },
+    {
+      "name": "mns:crimson_forge",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "mns:crimson_forge": 2
+      }
+    },
+    {
+      "name": "mns:crimson_library",
+      "placement_attempts": 3
+    },
+    {
+      "name": "mns:crimson_manor",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "mns:crimson_manor": 3
+      }
+    },
+    {
+      "name": "mns:giant_ribcage",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "mns:giant_ribcage": 2
+      }
+    },
+    {
+      "name": "mns:giant_skull",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "mns:giant_skull": 3
+      }
+    },
+    {
+      "name": "mns:grave_yard",
+      "placement_attempts": 2
+    },
+    {
+      "name": "mns:mega_arenas",
+      "placement_attempts": 8,
+      "structure_weights": {
+        "mns:small_arena": 2,
+        "mns:dragon_arena": 3,
+        "mns:large_arena": 3
+      }
+    },
+    {
+      "name": "mns:mega_fortress",
+      "placement_attempts": 7,
+      "structure_weights": {
+        "mns:mega_fortress": 3
+      }
+    },
+    {
+      "name": "mns:nether_tower",
+      "placement_attempts": 7,
+      "structure_weights": {
+        "mns:nether_tower": 2
+      }
+    },
+    {
+      "name": "mns:nether_wart_farm",
+      "placement_attempts": 6
+    },
+    {
+      "name": "mns:ruined_portal",
+      "placement_attempts": 2
+    },
+    {
+      "name": "mns:sandy_skull",
+      "placement_attempts": 2
+    },
+    {
+      "name": "mns:soul_fire",
+      "placement_attempts": 2
+    },
+    {
+      "name": "mns:train",
+      "placement_attempts": 2
+    },
+    {
+      "name": "mns:warped_citadel",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "mns:warped_citadel": 2
+      }
+    },
+    {
+      "name": "mns:warped_dome",
+      "placement_attempts": 2
+    },
+    {
+      "name": "mns:warped_tower",
+      "placement_attempts": 2
+    },
+    {
+      "name": "mobs_of_mythology:automaton_structure",
+      "placement_attempts": 4
+    },
+    {
+      "name": "mowziesmobs:frostmaw_spawns",
+      "frequency": 0.845
+    },
+    {
+      "name": "mowziesmobs:monasteries",
+      "frequency": 0.85800004
+    },
+    {
+      "name": "mowziesmobs:umvuthana_groves",
+      "frequency": 0.85300004
+    },
+    {
+      "name": "mowziesmobs:wrought_chambers",
+      "frequency": 0.827
+    },
+    {
+      "name": "mss:arena",
+      "placement_attempts": 8,
+      "structure_weights": {
+        "mss:arena": 4
+      }
+    },
+    {
+      "name": "mss:castle_ruin",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "mss:castle_ruin": 2
+      }
+    },
+    {
+      "name": "mss:castle_tower",
+      "placement_attempts": 6,
+      "structure_weights": {
+        "mss:castle_tower": 3
+      }
+    },
+    {
+      "name": "mss:cherry_river",
+      "placement_attempts": 2
+    },
+    {
+      "name": "mss:desert_pyramid",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "mss:desert_pyramid": 2
+      }
+    },
+    {
+      "name": "mss:diorite_house",
+      "placement_attempts": 5,
+      "structure_weights": {
+        "mss:diorite_house": 2
+      }
+    },
+    {
+      "name": "mss:frozen_pond",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "mss:frozen_pond": 2
+      }
+    },
+    {
+      "name": "mss:jungle",
+      "structure_weights": {
+        "mss:jungle": 2
+      }
+    },
+    {
+      "name": "mss:large_tower",
+      "placement_attempts": 6,
+      "structure_weights": {
+        "mss:large_tower": 3
+      }
+    },
+    {
+      "name": "mss:leaf_hollow",
+      "placement_attempts": 3
+    },
+    {
+      "name": "mss:palm_island",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "mss:palm_island": 2
+      }
+    },
+    {
+      "name": "mss:red_sand",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "mss:red_sand": 2
+      }
+    },
+    {
+      "name": "mss:small_pond",
+      "placement_attempts": 2,
+      "structure_weights": {
+        "mss:small_pond": 2
+      }
+    },
+    {
+      "name": "mss:volcano",
+      "placement_attempts": 4,
+      "structure_weights": {
+        "mss:volcano": 3
+      }
+    },
+    {
+      "name": "mutantmore:derelict_laboratories",
+      "structure_weights": {
+        "mutantmore:derelict_laboratory": 3
+      }
+    },
+    {
+      "name": "netherexp:mega_fossils",
+      "frequency": 0.82400006
+    },
+    {
+      "name": "netherexp:sanctum",
+      "structure_weights": {
+        "netherexp:sanctum": 3
+      }
+    },
+    {
+      "name": "netherman:believer_house",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "netherman:believer_house": 2
+      }
+    },
+    {
+      "name": "netherman:head_altar",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "netherman:head_altar": 3
+      }
+    },
+    {
+      "name": "netherman:mansion_nether",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "netherman:mansion_nether": 2
+      }
+    },
+    {
+      "name": "netherman:maze",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "netherman:maze": 2
+      }
+    },
+    {
+      "name": "netherman:monument",
+      "structure_weights": {
+        "netherman:monument": 2
+      }
+    },
+    {
+      "name": "netherman:nether_geyser",
+      "frequency": 0.85
+    },
+    {
+      "name": "nordic_structure:stormborn_tomb",
+      "structure_weights": {
+        "nordic_structure:stormborn_tomb": 4
+      }
+    },
+    {
+      "name": "nordic_structures:bigvikingeatinghouse",
+      "placement_attempts": 2
+    },
+    {
+      "name": "nordic_structures:largevikingvillage",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "nordic_structures:largevikingvillage": 2
+      }
+    },
+    {
+      "name": "nordic_structures:specialvikinglongboat_1",
+      "placement_attempts": 2
+    },
+    {
+      "name": "nordic_structures:specialvikinglongboat_2",
+      "placement_attempts": 2
+    },
+    {
+      "name": "nordic_structures:specialvikinglongboat_3",
+      "placement_attempts": 3
+    },
+    {
+      "name": "nordic_structures:tyrfingrshrine",
+      "placement_attempts": 3
+    },
+    {
+      "name": "nordic_structures:vikingfarm",
+      "placement_attempts": 2
+    },
+    {
+      "name": "nordic_structures:vikingfort",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "nordic_structures:vikingfort": 2
+      }
+    },
+    {
+      "name": "nordic_structures:vikinglongboatboss",
+      "placement_attempts": 2
+    },
+    {
+      "name": "nordic_structures:vikingtower",
+      "placement_attempts": 2
+    },
+    {
+      "name": "skyarena:ice_arena",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "skyarena:ice_arena": 3
+      }
+    },
+    {
+      "name": "skyarena:sky_arena",
+      "placement_attempts": 3,
+      "structure_weights": {
+        "skyarena:sky_arena": 3
+      }
+    },
+    {
+      "name": "towns_and_towers:towns",
+      "placement_attempts": 2
+    },
+    {
+      "name": "wrathofpaimon:paimons_castle",
+      "frequency": 0.72400004,
+      "override_global_spacing_and_separation_modifier": true,
+      "placement_attempts": 2,
+      "structure_weights": {
+        "wrathofpaimon:paimons_castle": 5
+      }
+    }
+  ],
   "structure_template_pools": []
 }
