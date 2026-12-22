@@ -4896,11 +4896,6 @@ hash = "bb01fa80ed4f6bf9fe6ab73be703c771a01b4b87696beafaf6b219ffe530e5e0"
 metafile = true
 
 [[files]]
-file = "mods/artifacts.pw.toml"
-hash = "2f982c0cb4438a7a9e8506a44383cd051efefd342f3d339a4b3ef7077c34b2f3"
-metafile = true
-
-[[files]]
 file = "mods/artificiers-almanac.pw.toml"
 hash = "4f447d165c05e4ab4295531a887c183529ba7083aaf6b4414304d10da12907f4"
 metafile = true
@@ -5366,11 +5361,6 @@ hash = "47a8420045f261f7b8364b0ad8473b7fb37c07b5d1b0248cb3442034a8ba7f0d"
 metafile = true
 
 [[files]]
-file = "mods/eldritch-artifice.pw.toml"
-hash = "4599aeeebbb2fda22ba9ad31cf3c7a1eba4d8e19de7fa3b5a41f6e660dde86b5"
-metafile = true
-
-[[files]]
 file = "mods/elysium-api.pw.toml"
 hash = "2c0f573079d240b04d02a27f6c166a0cc683c8cb58fb4708c5c407e0b6c2a3f1"
 metafile = true
@@ -5738,31 +5728,6 @@ metafile = true
 [[files]]
 file = "mods/horseman.pw.toml"
 hash = "1a89588e21eefdb5714430ff2fcfd3f80d8aa050dcd42063efbf42b60605ae10"
-metafile = true
-
-[[files]]
-file = "mods/ice-and-fire-dragon-fix.pw.toml"
-hash = "27e28e6afccb6db89faeddda9714d1ad9f1f07798b997fb95503867bfb6b1166"
-metafile = true
-
-[[files]]
-file = "mods/ice-and-fire-dragons-x-better-combat.pw.toml"
-hash = "0e18a9efedbaa04822a68c2e46d48bf4ae182190f8b763ec9484afb028f9a027"
-metafile = true
-
-[[files]]
-file = "mods/ice-and-fire-dragons.pw.toml"
-hash = "94c7c45a70d0cea86695ecd467f8e5c22510442c53c44291a570986e234428e5"
-metafile = true
-
-[[files]]
-file = "mods/ice-and-fire-dragonseeker.pw.toml"
-hash = "8d1bb4431b06a0a6ee34458eb58093886815ad2e954760c5253a05c6ee7621a3"
-metafile = true
-
-[[files]]
-file = "mods/ice-and-fire-spellbooks.pw.toml"
-hash = "cc32aa4ef01da1b3f16b3bec4bba92ba0fa9de63e12ade47032f6d670df3bb6f"
 metafile = true
 
 [[files]]
