@@ -2,7 +2,7 @@
 [general]
 	#Maximum unified mana capacity available to one player, in UMP.
 	#Range: 0.0 ~ 1.0E9
-	global_mana_cap = 5000.0
+	global_mana_cap = 100000.0
 	#Minimum change from the last synchronized mana value, as a percent of maximum capacity.
 	#Range: 0.0 ~ 100.0
 	sync_threshold_percent = 1.5

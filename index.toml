@@ -4534,7 +4534,7 @@ hash = "e4e8c92e71781fe44d3a70be80deeb12057d58d5c78242cfb51dfdd930559142"
 
 [[files]]
 file = "config/unifiedmana-common.toml"
-hash = "1754095467b562f666b38c96e754dad82831f729876a3df1ad7c518584170d36"
+hash = "33dd022fa58b4110945ae507157f07754b942da0acbd261ff02913b30985cfe0"
 
 [[files]]
 file = "config/vanillin-client.toml"
